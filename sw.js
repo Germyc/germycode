@@ -1,9 +1,9 @@
-const CACHE_NAME = 'germycode-v8';
+const CACHE_NAME = 'germycode-v9';
 const OFFLINE_URLS = [
   './',
   './index.html',
-  './estilos.css?v=2.0.4',
-  './app.js?v=2.0.5',
+  './estilos.min.css?v=2.0.5',
+  './app.min.js?v=2.0.6',
   './manifest.json',
   './assets/logo-horizontal-transparent.png',
   './assets/fonts/plus-jakarta-sans-latin.woff2'

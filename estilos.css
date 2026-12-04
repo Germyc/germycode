@@ -1074,7 +1074,7 @@ footer {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center;
   padding: 20px;
@@ -1277,3 +1277,49 @@ footer {
   white-space: nowrap;
   border-width: 0;
 }
+
+/* Utilidades estructurales extraídas de estilos inline */
+.calc-step-block { margin-bottom: 28px; }
+.option-price-emerald { color: var(--accent-emerald); }
+.calc-note-text { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+.btn-wa-calc { padding: 16px 26px; }
+
+.comp-positive { color: var(--accent-emerald); font-weight: 700; }
+.comp-negative { color: #ef4444; font-weight: 700; }
+
+.contact-heading { font-size: 1.8rem; margin-bottom: 14px; }
+.contact-intro { color: var(--text-muted); margin-bottom: 24px; }
+.contact-icon { color: var(--accent-cyan); font-size: 1.3rem; }
+.contact-wa-icon { flex-shrink: 0; margin-top: 2px; }
+.contact-link { color: var(--accent-cyan); text-decoration: none; }
+.contact-linkedin-wrap { margin-top: 6px; }
+.contact-linkedin-link {
+  color: var(--accent-cyan);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+.contact-cta-wrap { margin-top: 28px; }
+
+.qr-map-emoji { font-size: 2.8rem; margin-bottom: 8px; }
+.qr-map-title { font-size: 1.2rem; color: #fff; margin-bottom: 6px; }
+.qr-map-addr { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px; }
+.qr-map-btn { width: 100%; margin-bottom: 16px; }
+.qr-desc-text { font-size: 0.82rem; color: var(--text-muted); margin-top: 8px; }
+
+.footer-brand-wrap { display: flex; align-items: center; gap: 12px; }
+.footer-sep { display: none; color: rgba(255, 255, 255, 0.3); }
+.footer-meta-wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.footer-linkedin-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  transition: color 0.2s;
+}
+.footer-linkedin-link:hover { color: var(--accent-cyan); }
