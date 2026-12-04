@@ -621,13 +621,11 @@ function initLanguageSelector() {
     });
   }
 
-  // Cargar idioma guardado o del navegador
+  // Cargar idioma guardado explícitamente por el usuario (mantener 'es' por defecto para consistencia SEO/crawlers)
   let initialLang = 'es';
   try {
     const saved = localStorage.getItem('germycode_lang');
     if (saved && TRANSLATIONS[saved]) initialLang = saved;
-    else if (navigator.language && navigator.language.startsWith('zh')) initialLang = 'zh';
-    else if (navigator.language && navigator.language.startsWith('en')) initialLang = 'en';
   } catch (e) {}
 
   setLanguage(initialLang);
