@@ -2,7 +2,7 @@ const CACHE_NAME = 'germycode-v10';
 const OFFLINE_URLS = [
   './',
   './index.html',
-  './estilos.min.css?v=2.0.7',
+  './estilos.min.css?v=2.0.8',
   './app.min.js?v=2.0.7',
   './manifest.json',
   './assets/logo-horizontal-transparent.png',

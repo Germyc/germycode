@@ -510,7 +510,7 @@ header.site-header {
 
 /* Bento Grid (Sección 4 & 5) */
 .section-wrap {
-  padding: 60px 0 0;
+  padding-top: 60px;
 }
 .section-title-wrap {
   text-align: center;
@@ -1227,7 +1227,7 @@ footer {
     font-size: 0.74rem;
   }
   .section-wrap {
-    padding: 32px 0 0;
+    padding-top: 32px;
   }
   .section-title-wrap {
     margin-bottom: 24px;
