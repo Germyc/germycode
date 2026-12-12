@@ -19,6 +19,8 @@ const TRANSLATIONS = {
     nav_differentials: "Diferenciales",
     nav_services: "Servicios",
     nav_demos: "Demos",
+    nav_gallery: "Galería",
+    mob_gallery: "Galería en Vivo",
     nav_calc: "Cotizador",
     nav_compare: "Comparativa",
     nav_faq: "FAQ",
@@ -110,6 +112,21 @@ const TRANSLATIONS = {
     calc_opt_seo: "SEO Local Google Maps",
     calc_opt_mp: "Checkout Mercado Pago",
     calc_opt_turns: "Agendamiento de Citas",
+    calc_opt_gallery: "Galería Autogestionable Móvil",
+    gal_tag: "Trabajos y Avances en Vivo",
+    gal_title: "Proyectos reales, actualizados directo desde el celular",
+    gal_subtitle: "Mirá sitios entregados, diseños y pruebas recientes. Esta galería funciona con nuestra app de carga móvil: vos también podés publicar fotos y novedades en tu web en segundos, sin pagar abonos mensuales.",
+    gal_app_badge: "⚡ Impulsada por GermyCode Foto App",
+    gal_empty_home: "Esta sección se actualiza directo desde el celular en menos de 20 segundos. Muy pronto vas a ver aquí proyectos entregados, diseños y pruebas en vivo.",
+    gal_powered: "Actualizada desde el celular con GermyCode Foto App · Sin abonos mensuales",
+    gal_view_all: "Ver galería completa →",
+    gal_search_label: "Buscar en la galería",
+    gal_search_ph: "Buscar por proyecto, rubro o descripción...",
+    gal_empty_text: "Todavía no hay publicaciones cargadas en la galería. Pronto vas a poder ver trabajos reales y pruebas en vivo aquí.",
+    gal_empty_cta: "Cotizar mi sitio web",
+    gal_app_note: "¿Querés esta misma galería autogestionable desde el celular en la web de tu negocio?",
+    gal_cta_quote: "Agregar al Cotizador",
+    gal_back_home: "Volver al Inicio",
     calc_total_title: "Presupuesto Estimado Final",
     calc_note: "* Incluye hosting de alta velocidad y certificado SSL el primer año.",
     calc_cta_btn: "Enviar Presupuesto a Germán por WhatsApp",
@@ -192,6 +209,8 @@ const TRANSLATIONS = {
     nav_differentials: "Why Us",
     nav_services: "Services",
     nav_demos: "Demos",
+    nav_gallery: "Gallery",
+    mob_gallery: "Live Gallery",
     nav_calc: "Quote",
     nav_compare: "Comparison",
     nav_faq: "FAQ",
@@ -283,6 +302,21 @@ const TRANSLATIONS = {
     calc_opt_seo: "Local SEO Google Maps",
     calc_opt_mp: "Mercado Pago Checkout",
     calc_opt_turns: "Online Appointment Booking",
+    calc_opt_gallery: "Mobile Self-Managed Gallery",
+    gal_tag: "Live Projects & Updates",
+    gal_title: "Real projects, updated straight from a phone",
+    gal_subtitle: "Browse delivered websites, designs, and recent tests. This gallery runs on our mobile upload app: you can also publish photos and updates to your site in seconds with zero monthly fees.",
+    gal_app_badge: "⚡ Powered by GermyCode Foto App",
+    gal_empty_home: "This section updates directly from a smartphone in under 20 seconds. Real projects, designs, and live demos will appear here soon.",
+    gal_powered: "Updated from mobile with GermyCode Foto App · Zero monthly fees",
+    gal_view_all: "View full gallery →",
+    gal_search_label: "Search gallery",
+    gal_search_ph: "Search by project, category, or description...",
+    gal_empty_text: "No gallery posts published yet. Real projects and live tests will appear here soon.",
+    gal_empty_cta: "Quote my website",
+    gal_app_note: "Want this same mobile self-managed gallery on your business website?",
+    gal_cta_quote: "Add to Quote",
+    gal_back_home: "Back to Home",
     calc_total_title: "Estimated Total Investment",
     calc_note: "* Includes high-speed hosting and SSL certificate for the first year.",
     calc_cta_btn: "Send Quote to Germán via WhatsApp",
@@ -365,6 +399,8 @@ const TRANSLATIONS = {
     nav_differentials: "核心优势",
     nav_services: "专业服务",
     nav_demos: "精选案例",
+    nav_gallery: "作品图库",
+    mob_gallery: "实时作品图库",
     nav_calc: "在线测算",
     nav_compare: "同行对比",
     nav_faq: "常见疑问",
@@ -456,6 +492,21 @@ const TRANSLATIONS = {
     calc_opt_seo: "本地 SEO 与 Google 地图优化",
     calc_opt_mp: "Mercado Pago 线上支付对接",
     calc_opt_turns: "在线预约与排期系统",
+    calc_opt_gallery: "手机自主更新图库",
+    gal_tag: "实时项目与动态",
+    gal_title: "真实项目案例，直接通过手机实时更新",
+    gal_subtitle: "查看已交付的网站、视觉设计与最新测试。本图库由我们的手机上传应用驱动：您也可以在几秒内通过手机自主发布照片与动态，无需任何月费。",
+    gal_app_badge: "⚡ 由 GermyCode Foto App 驱动",
+    gal_empty_home: "本栏目支持通过手机在 20 秒内直接更新，很快将展示已交付项目与实时演示。",
+    gal_powered: "由 GermyCode Foto App 手机实时更新 · 零月费",
+    gal_view_all: "查看完整图库 →",
+    gal_search_label: "搜索图库",
+    gal_search_ph: "按项目名称、行业或描述搜索...",
+    gal_empty_text: "图库中暂未发布照片，真实案例与实时测试即将上线。",
+    gal_empty_cta: "立即估算建站报价",
+    gal_app_note: "想在您的企业网站中也集成这套手机自主更新图库吗？",
+    gal_cta_quote: "添加到报价器",
+    gal_back_home: "返回首页",
     calc_total_title: "预估最终总投资",
     calc_note: "* 包含首年极速云托管与安全 SSL 证书。",
     calc_cta_btn: "将测算方案发送给 Germán (WhatsApp)",
@@ -551,6 +602,12 @@ function setLanguage(lang) {
     const key = el.getAttribute('data-i18n');
     if (TRANSLATIONS[lang] && TRANSLATIONS[lang][key]) {
       el.textContent = TRANSLATIONS[lang][key];
+    }
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (TRANSLATIONS[lang] && TRANSLATIONS[lang][key]) {
+      el.setAttribute('placeholder', TRANSLATIONS[lang][key]);
     }
   });
 
@@ -798,6 +855,137 @@ function initQrModal() {
   });
 }
 
+// Galería en Vivo (lee galeria/galeria.json generada por GermyCode Foto App)
+function initLiveGallery() {
+  const grid = document.getElementById('liveGalleryGrid');
+  if (!grid) return;
+
+  const emptyEl = document.getElementById('liveGalleryEmpty');
+  const searchInput = document.getElementById('gallerySearchInput');
+  const countPill = document.getElementById('galleryCountPill');
+  const lb = document.getElementById('galleryLightbox');
+  const lbBackdrop = document.getElementById('galleryLbBackdrop');
+  const lbClose = document.getElementById('galleryLbClose');
+  const lbImg = document.getElementById('galleryLbImg');
+  const lbTitle = document.getElementById('galleryLbTitle');
+  const lbDesc = document.getElementById('galleryLbDesc');
+
+  const source = grid.getAttribute('data-source') || './galeria/galeria.json';
+  const base = grid.getAttribute('data-base') || './';
+  const limit = parseInt(grid.getAttribute('data-limit') || '0', 10);
+
+  let allItems = [];
+
+  function escapeHtml(text) {
+    const d = document.createElement('div');
+    d.textContent = text || '';
+    return d.innerHTML;
+  }
+
+  function resolveImgUrl(imgPath) {
+    if (!imgPath) return '';
+    if (/^https?:\/\//i.test(imgPath) || imgPath.startsWith('/')) return imgPath;
+    return base + imgPath.replace(/^\.?\//, '');
+  }
+
+  function openLightbox(item) {
+    if (!lb || !lbImg) return;
+    lbImg.src = resolveImgUrl(item.image);
+    lbImg.alt = item.title || 'Proyecto GermyCode';
+    if (lbTitle) lbTitle.textContent = item.title || '';
+    if (lbDesc) lbDesc.textContent = item.description || '';
+    lb.style.display = 'flex';
+    requestAnimationFrame(() => {
+      lb.classList.add('active');
+      lb.setAttribute('aria-hidden', 'false');
+    });
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    if (!lb) return;
+    lb.classList.remove('active');
+    lb.setAttribute('aria-hidden', 'true');
+    setTimeout(() => {
+      lb.style.display = 'none';
+      document.body.style.overflow = '';
+    }, 250);
+  }
+
+  if (lbBackdrop) lbBackdrop.addEventListener('click', closeLightbox);
+  if (lbClose) lbClose.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lb && lb.classList.contains('active')) {
+      closeLightbox();
+    }
+  });
+
+  function render() {
+    const term = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    let filtered = allItems;
+    if (term) {
+      filtered = allItems.filter((p) =>
+        (p.title || '').toLowerCase().includes(term) ||
+        (p.description || '').toLowerCase().includes(term)
+      );
+    }
+    const visible = limit > 0 ? filtered.slice(0, limit) : filtered;
+
+    if (countPill) {
+      countPill.textContent = allItems.length > 0
+        ? `${visible.length} ${visible.length === 1 ? 'foto' : 'fotos'}`
+        : '';
+    }
+
+    if (visible.length === 0) {
+      grid.innerHTML = '';
+      if (emptyEl) emptyEl.hidden = false;
+      return;
+    }
+
+    if (emptyEl) emptyEl.hidden = true;
+    grid.innerHTML = visible.map((item, idx) => `
+      <article class="live-gallery-card" tabindex="0" role="button" data-gal-idx="${idx}" aria-label="${escapeHtml(item.title || 'Ver imagen ampliada')}">
+        <img class="live-gallery-thumb" src="${escapeHtml(resolveImgUrl(item.image))}" alt="${escapeHtml(item.title || 'Proyecto GermyCode')}" loading="lazy" decoding="async">
+        ${(item.title || item.description) ? `
+          <div class="live-gallery-body">
+            ${item.title ? `<h3>${escapeHtml(item.title)}</h3>` : ''}
+            ${item.description ? `<p>${escapeHtml(item.description)}</p>` : ''}
+          </div>
+        ` : ''}
+      </article>
+    `).join('');
+
+    grid.querySelectorAll('.live-gallery-card').forEach((card) => {
+      const idx = parseInt(card.getAttribute('data-gal-idx'), 10);
+      const item = visible[idx];
+      if (!item) return;
+      card.addEventListener('click', () => openLightbox(item));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(item);
+        }
+      });
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', render);
+  }
+
+  fetch(source, { cache: 'no-store' })
+    .then((res) => (res.ok ? res.json() : []))
+    .then((data) => {
+      allItems = Array.isArray(data) ? data : [];
+      render();
+    })
+    .catch(() => {
+      allItems = [];
+      render();
+    });
+}
+
 // Inicialización General al cargar DOM
 document.addEventListener('DOMContentLoaded', () => {
   initLanguageSelector();
@@ -806,10 +994,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initFaq();
   initScrollSpy();
   initQrModal();
+  initLiveGallery();
 
   // Registro y actualización automática del Service Worker PWA
   if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
-    navigator.serviceWorker.register('./sw.js').then((registration) => {
+    navigator.serviceWorker.register('/sw.js').then((registration) => {
       // Forzar verificación de nueva versión en cada inicio de la app
       registration.update();
     }).catch(() => {});

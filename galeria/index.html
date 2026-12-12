@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <script>
+    if (window.location.protocol !== 'file:' && !window.location.pathname.endsWith('/') && !window.location.pathname.includes('.')) {
+      window.location.replace(window.location.pathname + '/' + window.location.search + window.location.hash);
+    }
+  </script>
+
+  <title>Galería de Trabajos en Vivo | GermyCode Burzaco</title>
+  <meta name="description" content="Proyectos reales, diseños web y avances publicados desde el celular con GermyCode Foto App. Mirá cómo funciona nuestra galería autogestionable.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#07090e">
+
+  <link rel="canonical" href="https://www.germycode.com.ar/galeria/">
+
+  <!-- Open Graph / Twitter Cards -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="GermyCode">
+  <meta property="og:title" content="Galería de Trabajos en Vivo | GermyCode">
+  <meta property="og:description" content="Proyectos reales, diseños web y avances publicados desde el celular con GermyCode Foto App.">
+  <meta property="og:url" content="https://www.germycode.com.ar/galeria/">
+  <meta property="og:image" content="https://www.germycode.com.ar/assets/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Galería de Trabajos en Vivo | GermyCode">
+  <meta name="twitter:description" content="Proyectos reales y avances actualizados en vivo desde el celular.">
+  <meta name="twitter:image" content="https://www.germycode.com.ar/assets/og-cover.jpg">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
+  <!-- CSS Principal Zero-CDN -->
+  <link rel="stylesheet" href="../estilos.min.css?v=2.0.7">
+
+  <!-- Schema.org CollectionPage + BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://www.germycode.com.ar/galeria/#webpage",
+        "url": "https://www.germycode.com.ar/galeria/",
+        "name": "Galería de Trabajos en Vivo | GermyCode",
+        "description": "Proyectos reales, diseños web y avances publicados desde el celular con GermyCode Foto App.",
+        "inLanguage": "es-AR",
+        "isPartOf": { "@id": "https://www.germycode.com.ar/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Inicio",
+            "item": "https://www.germycode.com.ar/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Galería",
+            "item": "https://www.germycode.com.ar/galeria/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Luces Ambientales de Fondo -->
+  <div class="glow-bg glow-cyan"></div>
+  <div class="glow-bg glow-violet"></div>
+  <div class="glow-bg glow-emerald"></div>
+
+  <!-- Cabecera Fija Sticky -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-link" aria-label="GermyCode - Inicio">
+        <img src="../assets/logo-horizontal-transparent.png" alt="GermyCode Desarrollo Web" class="logo-img" width="637" height="214">
+      </a>
+
+      <nav class="desktop-nav">
+        <a href="/#diferenciales" data-i18n="nav_differentials">Diferenciales</a>
+        <a href="/#servicios-locales" data-i18n="nav_services">Servicios</a>
+        <a href="/#demos" data-i18n="nav_demos">Demos</a>
+        <a href="/galeria/" class="nav-link-active" data-i18n="nav_gallery">Galería</a>
+        <a href="/#cotizador" data-i18n="nav_calc">Cotizador</a>
+        <a href="/#contacto" data-i18n="nav_contact">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-selector-box">
+          <button type="button" class="lang-btn" id="langBtn" aria-label="Cambiar idioma">
+            <span id="currentFlagBox"><svg viewBox="0 0 640 480" class="flag-svg" aria-hidden="true"><path fill="#c60b1e" d="M0 0h640v480H0z"/><path fill="#ffc400" d="M0 120h640v240H0z"/><path fill="#c60b1e" d="M0 0h640v120H0zm0 360h640v120H0z"/></svg></span>
+            <span id="currentLangLabel">ES</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="lang-dropdown" id="langDropdown">
+            <div class="lang-header">Idioma / Language / 语言</div>
+            <button type="button" class="lang-item active" data-lang="es">
+              <span><svg viewBox="0 0 640 480" class="flag-svg"><path fill="#c60b1e" d="M0 0h640v480H0z"/><path fill="#ffc400" d="M0 120h640v240H0z"/><path fill="#c60b1e" d="M0 0h640v120H0zm0 360h640v120H0z"/></svg> Español</span>
+              <span class="lang-check">✓</span>
+            </button>
+            <button type="button" class="lang-item" data-lang="en">
+              <span><svg viewBox="0 0 640 480" class="flag-svg"><path fill="#bd3d44" d="M0 0h640v480H0z"/><path stroke="#fff" stroke-width="37" d="M0 55.4h640M0 129.2h640M0 203.1h640M0 276.9h640M0 350.8h640M0 424.6h640"/><path fill="#192f5d" d="M0 0h256v258.5H0z"/></svg> English</span>
+              <span class="lang-check">✓</span>
+            </button>
+            <button type="button" class="lang-item" data-lang="zh">
+              <span><svg viewBox="0 0 640 480" class="flag-svg"><path fill="#de2910" d="M0 0h640v480H0z"/><polygon fill="#ffde00" points="128,48 140,84 178,84 148,106 159,142 128,120 97,142 108,106 78,84 116,84"/><circle fill="#ffde00" cx="200" cy="40" r="12"/></svg> 中文</span>
+              <span class="lang-check">✓</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="menu-toggle-btn" id="menuToggleBtn" aria-label="Abrir menú">
+          <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-menu" id="mobileNavMenu">
+      <a href="/" data-i18n="gal_back_home">Volver al Inicio</a>
+      <a href="/#servicios-locales" data-i18n="mob_services">Servicios Locales</a>
+      <a href="/#demos" data-i18n="mob_demos">Demos en Vivo</a>
+      <a href="/#cotizador" data-i18n="mob_calc">Cotizar Online</a>
+      <a href="/#contacto" data-i18n="mob_contact">Contacto y Ubicación</a>
+    </div>
+  </header>
+
+  <main class="container section-wrap gallery-page-main">
+    <div class="section-title-wrap">
+      <span class="section-tag" data-i18n="gal_tag">Trabajos y Avances en Vivo</span>
+      <h1 class="section-title gallery-page-h1" data-i18n="gal_title">Proyectos reales, actualizados directo desde el celular</h1>
+      <p class="section-subtitle" data-i18n="gal_subtitle">
+        Mirá sitios entregados, diseños y pruebas recientes. Esta galería funciona con nuestra app de carga móvil: vos también podés publicar fotos y novedades en tu web en segundos, sin pagar abonos mensuales.
+      </p>
+    </div>
+
+    <div class="gallery-toolbar">
+      <label class="sr-only" for="gallerySearchInput" data-i18n="gal_search_label">Buscar en la galería</label>
+      <input type="search" id="gallerySearchInput" class="gallery-search-input" placeholder="Buscar por proyecto, rubro o descripción..." data-i18n-placeholder="gal_search_ph" autocomplete="off">
+      <span class="gallery-count-pill" id="galleryCountPill"></span>
+    </div>
+
+    <div id="liveGalleryGrid" class="live-gallery-grid" data-source="./galeria.json" data-base="../"></div>
+
+    <div id="liveGalleryEmpty" class="live-gallery-empty" hidden>
+      <p data-i18n="gal_empty_text">Todavía no hay publicaciones cargadas en la galería. Pronto vas a poder ver trabajos reales y pruebas en vivo aquí.</p>
+      <a href="/#cotizador" class="btn btn-primary" data-i18n="gal_empty_cta">Cotizar mi sitio web</a>
+    </div>
+
+    <div class="gallery-page-cta">
+      <p data-i18n="gal_app_note">¿Querés esta misma galería autogestionable desde el celular en la web de tu negocio?</p>
+      <div class="gallery-page-actions">
+        <a href="/#cotizador" class="btn btn-primary" data-i18n="gal_cta_quote">Agregar al Cotizador</a>
+        <a href="/" class="btn btn-outline" data-i18n="gal_back_home">Volver al Inicio</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand-wrap">
+        <img src="../assets/logo-horizontal-transparent.png" alt="GermyCode" height="34" width="101">
+        <span class="footer-sep">|</span>
+        <span data-i18n="footer_tagline">Diseño &amp; Desarrollo Web de Alto Rendimiento</span>
+      </div>
+      <div class="footer-meta-wrap">
+        <a href="https://www.linkedin.com/in/germ%C3%A1n-cortez-9578ab26a/" target="_blank" rel="me noopener noreferrer" class="footer-linkedin-link" aria-label="LinkedIn Germán Cortez">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          <span data-i18n="footer_linkedin">LinkedIn</span> ↗
+        </a>
+        <div>
+          Copyright &copy; 2026 <strong class="notranslate">Germán Cortez</strong>. <span data-i18n="footer_rights">Todos los derechos reservados.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Lightbox de Galería -->
+  <div id="galleryLightbox" class="qr-modal" role="dialog" aria-modal="true" aria-labelledby="galleryLbTitle" aria-hidden="true">
+    <div class="qr-modal-backdrop" id="galleryLbBackdrop"></div>
+    <div class="gallery-lb-content">
+      <button type="button" class="qr-modal-close" id="galleryLbClose" aria-label="Cerrar">✕</button>
+      <img id="galleryLbImg" src="" alt="" class="gallery-lb-img">
+      <div class="gallery-lb-body">
+        <h3 id="galleryLbTitle"></h3>
+        <p id="galleryLbDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="../app.min.js?v=2.0.7" defer></script>
+</body>
+</html>

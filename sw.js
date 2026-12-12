@@ -1,9 +1,9 @@
-const CACHE_NAME = 'germycode-v9';
+const CACHE_NAME = 'germycode-v10';
 const OFFLINE_URLS = [
   './',
   './index.html',
-  './estilos.min.css?v=2.0.5',
-  './app.min.js?v=2.0.6',
+  './estilos.min.css?v=2.0.7',
+  './app.min.js?v=2.0.7',
   './manifest.json',
   './assets/logo-horizontal-transparent.png',
   './assets/fonts/plus-jakarta-sans-latin.woff2'
@@ -51,6 +51,17 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   const url = new URL(event.request.url);
+
+  // 0. Rutas dinámicas / panel de carga -> Siempre red directa sin caché SW
+  if (
+    url.origin === self.location.origin &&
+    (url.pathname.startsWith('/api/') ||
+      url.pathname === '/galeria/galeria.json' ||
+      url.pathname === '/fotoapp.html')
+  ) {
+    event.respondWith(fetch(event.request, { cache: 'no-store' }));
+    return;
+  }
 
   // 1. Navegación principal (HTML) -> Siempre pide versión fresca a la red (cache: no-cache)
   if (event.request.mode === 'navigate') {

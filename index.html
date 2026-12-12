@@ -60,7 +60,7 @@
       if ('caches' in window) {
         caches.keys().then(function(names) {
           names.forEach(function(name) {
-            if (name !== 'germycode-v9') {
+            if (name !== 'germycode-v10') {
               caches.delete(name);
             }
           });
@@ -87,7 +87,7 @@
   </script>
 
   <!-- Estilos Nativos Zero-CDN del Sistema (Sección 4 Documento Maestro) -->
-  <link rel="stylesheet" href="./estilos.min.css?v=2.0.5">
+  <link rel="stylesheet" href="./estilos.min.css?v=2.0.7">
 
   <!-- Schema.org estructurado (@graph JSON-LD) para SEO Local y GEO -->
   <script type="application/ld+json">
@@ -237,6 +237,7 @@
         <a href="#diferenciales" data-i18n="nav_differentials">Diferenciales</a>
         <a href="#servicios-locales" data-i18n="nav_services">Servicios</a>
         <a href="#demos" data-i18n="nav_demos">Demos</a>
+        <a href="/galeria/" data-i18n="nav_gallery">Galería</a>
         <a href="#cotizador" data-i18n="nav_calc">Cotizador</a>
         <a href="#comparativa" data-i18n="nav_compare">Comparativa</a>
         <a href="#preguntas-frecuentes" data-i18n="nav_faq">FAQ</a>
@@ -281,6 +282,7 @@
       <a href="#diferenciales" data-i18n="mob_differentials">Nuestros Diferenciales</a>
       <a href="#servicios-locales" data-i18n="mob_services">Servicios Locales</a>
       <a href="#demos" data-i18n="mob_demos">Demos en Vivo</a>
+      <a href="/galeria/" data-i18n="mob_gallery">Galería en Vivo</a>
       <a href="#cotizador" data-i18n="mob_calc">Cotizar Online</a>
       <a href="#comparativa" data-i18n="mob_compare">GermyCode vs Agencias</a>
       <a href="#preguntas-frecuentes" data-i18n="mob_faq">Preguntas Frecuentes</a>
@@ -443,6 +445,29 @@
     </div>
   </section>
 
+  <!-- Galería de Trabajos y Avances en Vivo (GermyCode Foto App) -->
+  <section id="galeria" class="container section-wrap">
+    <div class="section-title-wrap">
+      <span class="section-tag" data-i18n="gal_tag">Trabajos y Avances en Vivo</span>
+      <h2 class="section-title" data-i18n="gal_title">Proyectos reales, actualizados directo desde el celular</h2>
+      <p class="section-subtitle" data-i18n="gal_subtitle">
+        Mirá sitios entregados, diseños y pruebas recientes. Esta galería funciona con nuestra app de carga móvil: vos también podés publicar fotos y novedades en tu web en segundos, sin pagar abonos mensuales.
+      </p>
+    </div>
+
+    <div id="liveGalleryGrid" class="live-gallery-grid" data-limit="6" data-source="./galeria/galeria.json" data-base="./"></div>
+
+    <div id="liveGalleryEmpty" class="live-gallery-empty" hidden>
+      <div class="live-gallery-badge" data-i18n="gal_app_badge">⚡ Impulsada por GermyCode Foto App</div>
+      <p data-i18n="gal_empty_home">Esta sección se actualiza directo desde el celular en menos de 20 segundos. Muy pronto vas a ver aquí proyectos entregados, diseños y pruebas en vivo.</p>
+    </div>
+
+    <div class="gallery-section-footer">
+      <span class="gallery-powered-note" data-i18n="gal_powered">Actualizada desde el celular con GermyCode Foto App · Sin abonos mensuales</span>
+      <a href="/galeria/" class="btn btn-outline" data-i18n="gal_view_all">Ver galería completa →</a>
+    </div>
+  </section>
+
   <!-- Cotizador Interactivo en 3 Pasos -->
   <section id="cotizador" class="container section-wrap">
     <div class="section-title-wrap">
@@ -510,6 +535,13 @@
             <div>
               <div class="option-name" data-i18n="calc_opt_turns">Agendamiento de Citas</div>
               <div class="option-price">+$30.000 ARS</div>
+            </div>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" class="extra-check" data-price="40000" data-name="Galería Autogestionable desde el Celular (Foto App)" data-name-key="calc_opt_gallery">
+            <div>
+              <div class="option-name" data-i18n="calc_opt_gallery">Galería Autogestionable Móvil</div>
+              <div class="option-price">+$40.000 ARS</div>
             </div>
           </label>
         </div>
@@ -782,7 +814,20 @@
     </div>
   </div>
 
+  <!-- Modal Lightbox de Galería -->
+  <div id="galleryLightbox" class="qr-modal" role="dialog" aria-modal="true" aria-labelledby="galleryLbTitle" aria-hidden="true">
+    <div class="qr-modal-backdrop" id="galleryLbBackdrop"></div>
+    <div class="gallery-lb-content">
+      <button type="button" class="qr-modal-close" id="galleryLbClose" aria-label="Cerrar">&times;</button>
+      <img id="galleryLbImg" src="" alt="" class="gallery-lb-img">
+      <div class="gallery-lb-body">
+        <h3 id="galleryLbTitle"></h3>
+        <p id="galleryLbDesc"></p>
+      </div>
+    </div>
+  </div>
+
   <!-- Script Lógico Vanilla JS (Offline & Zero-Dependencies) -->
-  <script src="./app.min.js?v=2.0.6" defer></script>
+  <script src="./app.min.js?v=2.0.7" defer></script>
 </body>
 </html>
