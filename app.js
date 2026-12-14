@@ -702,11 +702,18 @@ function initLanguageSelector() {
     });
   }
 
-  // Cargar idioma guardado explícitamente por el usuario (mantener 'es' por defecto para consistencia SEO/crawlers)
+  // Cargar idioma desde URL (?lang=en|zh|es) o guardado explícitamente por el usuario (default 'es' para SEO/crawlers)
   let initialLang = 'es';
   try {
-    const saved = localStorage.getItem('germycode_lang');
-    if (saved && TRANSLATIONS[saved]) initialLang = saved;
+    const params = new URLSearchParams(window.location.search);
+    const rawParam = (params.get('lang') || '').trim().toLowerCase();
+    const urlLang = rawParam.startsWith('zh') ? 'zh' : rawParam.startsWith('en') ? 'en' : rawParam.startsWith('es') ? 'es' : '';
+    if (urlLang && TRANSLATIONS[urlLang]) {
+      initialLang = urlLang;
+    } else {
+      const saved = localStorage.getItem('germycode_lang');
+      if (saved && TRANSLATIONS[saved]) initialLang = saved;
+    }
   } catch (e) {}
 
   setLanguage(initialLang);
