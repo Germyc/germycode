@@ -1214,11 +1214,16 @@
         <button class="btn btn-secondary btn-sm btn-block" type="button" id="resetAdjustBtn">Restablecer color</button>
       </div>
 
-      <!-- Panel 3: Título y Descripción -->
+      <!-- Panel 3: Título, Descripción, URL y Portfolio -->
       <div class="dock-panel" id="panelMeta">
         <div class="compact-fields">
           <input type="text" id="photoTitle" maxlength="100" placeholder="Título (opcional)">
           <textarea id="photoDesc" maxlength="500" placeholder="Descripción, precio o detalle (opcional)..."></textarea>
+          <input type="url" id="photoUrl" maxlength="300" placeholder="Enlace del proyecto (opcional, ej. https://...)">
+          <label class="meta-check-row" style="display:flex;align-items:center;gap:8px;font-size:0.84rem;color:var(--text);padding:4px 2px;cursor:pointer;">
+            <input type="checkbox" id="photoInPortfolio" style="width:18px;height:18px;accent-color:var(--cyan);">
+            <span>Destacar también en Portfolio (/portfolio/)</span>
+          </label>
         </div>
       </div>
 
@@ -1696,6 +1701,8 @@
           <p>${escapeHtml(photo.description || 'Sin descripción')}</p>
           <div class="detail-meta">
             <span>Estado web: <strong style="color:${vis ? '#10b981' : '#fca5a5'}">${vis ? 'Visible en la galería' : 'Oculta en la galería'}</strong></span>
+            <span>Portfolio: <strong style="color:${photo.inPortfolio ? '#00e5ff' : '#9ca3af'}">${photo.inPortfolio ? 'Destacado en /portfolio/' : 'Solo galería'}</strong></span>
+            ${photo.url ? `<span>Enlace: <a href="${escapeHtml(photo.url)}" target="_blank" rel="noopener noreferrer" style="color:#00e5ff;word-break:break-all;">${escapeHtml(photo.url)}</a></span>` : ''}
             <span>Archivo: ${escapeHtml(photo.image)}${sizeStr}</span>
             <span>Fecha: ${escapeHtml(dateStr)}</span>
           </div>
@@ -1733,7 +1740,7 @@
 
         editingPhotoId = photo.id;
         imageModified = false;
-        openEditorWithCanvas(canvas, photo.title || '', photo.description || '');
+        openEditorWithCanvas(canvas, photo.title || '', photo.description || '', photo.url || '', Boolean(photo.inPortfolio));
       } catch (err) {
         showToast(err.message || 'Error al abrir el editor', true);
       }
@@ -1963,7 +1970,7 @@
       });
     }
 
-    function openEditorWithCanvas(canvas, title, description) {
+    function openEditorWithCanvas(canvas, title, description, url = '', inPortfolio = false) {
       sourceCanvas = canvas;
       cropAspect = null;
       resetAdjustmentsState();
@@ -1974,6 +1981,8 @@
       $('retakeBtn').style.display = editingPhotoId ? 'none' : 'inline-flex';
       $('photoTitle').value = title;
       $('photoDesc').value = description;
+      $('photoUrl').value = url;
+      $('photoInPortfolio').checked = Boolean(inPortfolio);
       updateMetaDot();
       setDockTab('panelCrop');
       showScreen('screenEditor');
@@ -2234,13 +2243,15 @@
       if (!sourceCanvas) return;
       const title = $('photoTitle').value.trim();
       const description = $('photoDesc').value.trim();
+      const url = $('photoUrl').value.trim();
+      const inPortfolio = $('photoInPortfolio').checked;
       const btn = $('saveBtn');
       btn.disabled = true;
       btn.innerHTML = '<span class="spinner"></span>';
 
       try {
         if (editingPhotoId) {
-          const payload = { title, description };
+          const payload = { title, description, url, inPortfolio };
           if (imageModified) payload.image = exportEditedDataUrl();
           const res = await apiFetch(`/api/photos/${encodeURIComponent(editingPhotoId)}`, {
             method: 'PATCH',
@@ -2262,7 +2273,7 @@
           const res = await apiFetch('/api/photos', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ title, description, image: imageDataUrl }),
+            body: JSON.stringify({ title, description, url, inPortfolio, image: imageDataUrl }),
           });
           const created = await res.json();
           if (!res.ok) throw new Error(created.error || 'Error al guardar');

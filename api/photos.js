@@ -18,6 +18,7 @@ const crypto = require("crypto");
 
 const MAX_BODY_BYTES = 15 * 1024 * 1024; // 15 MB
 const GALERIA_JSON_PATH = "galeria/galeria.json";
+const PORTFOLIO_HTML_PATH = "portfolio/index.html";
 const FOTOS_PREFIX = "galeria/fotos/";
 const SKIP_TAG = "[skip ci]";
 
@@ -61,6 +62,152 @@ function sanitizeSlug(text) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
   return clean.slice(0, 45) || "foto";
+}
+
+function sanitizeProjectUrl(raw) {
+  let u = String(raw || "").trim();
+  if (!u) return "";
+  if (/^www\./i.test(u)) u = "https://" + u;
+  try {
+    const parsed = new URL(u);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return "";
+    return parsed.href;
+  } catch {
+    return "";
+  }
+}
+
+function escapeHtml(text) {
+  return String(text || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+async function readTextFile(cfg, filePath) {
+  try {
+    const file = await ghFetch(
+      cfg,
+      `/contents/${filePath}?ref=${encodeURIComponent(cfg.branch)}`
+    );
+    return Buffer.from(file.content || "", "base64").toString("utf8");
+  } catch (err) {
+    if (err.status === 404) return null;
+    throw err;
+  }
+}
+
+function buildPortfolioHtml(templateHtml, photos) {
+  const featured = (Array.isArray(photos) ? photos : []).filter(
+    (p) => p && p.visible !== false && Boolean(p.inPortfolio)
+  );
+
+  let cardsHtml = "";
+  if (featured.length === 0) {
+    cardsHtml = `      <div class="live-gallery-empty">
+        <p>Pronto vas a ver aquí los casos destacados del portfolio. También podés explorar la <a href="/galeria/" class="demo-footnote-link">galería completa en vivo</a>.</p>
+      </div>`;
+  } else {
+    cardsHtml = featured
+      .map((item) => {
+        const title = item.title || "Proyecto GermyCode";
+        const desc = item.description || "";
+        const imgSrc = "../" + String(item.image || "").replace(/^\.?\//, "");
+        const projectUrl = sanitizeProjectUrl(item.url);
+        const ctaHtml = projectUrl
+          ? `\n          <a class="btn btn-outline portfolio-visit-btn" href="${escapeHtml(projectUrl)}" target="_blank" rel="noopener noreferrer">Visitar ${escapeHtml(title)} ↗</a>`
+          : "";
+        return `      <article class="portfolio-card">
+        <img class="portfolio-thumb" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(title)}" loading="lazy" decoding="async">
+        <div class="portfolio-body">
+          <h2>${escapeHtml(title)}</h2>
+          ${desc ? `<p>${escapeHtml(desc)}</p>` : ""}${ctaHtml}
+        </div>
+      </article>`;
+      })
+      .join("\n");
+  }
+
+  const itemListElements = featured.map((item, idx) => {
+    const title = item.title || "Proyecto GermyCode";
+    const entry = {
+      "@type": "ListItem",
+      position: idx + 1,
+      name: title,
+      item: {
+        "@type": "CreativeWork",
+        name: title,
+        description: item.description || "",
+        image: "https://www.germycode.com.ar/" + String(item.image || "").replace(/^\.?\//, ""),
+        creator: { "@id": "https://www.germycode.com.ar/#localbusiness" },
+      },
+    };
+    const projectUrl = sanitizeProjectUrl(item.url);
+    if (projectUrl) entry.item.url = projectUrl;
+    return entry;
+  });
+
+  const jsonLd = JSON.stringify(
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "@id": "https://www.germycode.com.ar/portfolio/#webpage",
+          url: "https://www.germycode.com.ar/portfolio/",
+          name: "Portfolio de Proyectos Web Entregados | GermyCode Burzaco",
+          description:
+            "Casos reales de sitios web, mostradores digitales y soluciones a medida desarrolladas por GermyCode en Burzaco y Zona Sur.",
+          inLanguage: "es-AR",
+          isPartOf: { "@id": "https://www.germycode.com.ar/#website" },
+          mainEntity: {
+            "@type": "ItemList",
+            itemListElement: itemListElements,
+          },
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "Inicio",
+              item: "https://www.germycode.com.ar/",
+            },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: "Portfolio",
+              item: "https://www.germycode.com.ar/portfolio/",
+            },
+          ],
+        },
+      ],
+    },
+    null,
+    2
+  );
+
+  let updated = templateHtml;
+  const cardsRegex = /<!-- PORTFOLIO_CARDS_START -->[\s\S]*?<!-- PORTFOLIO_CARDS_END -->/;
+  if (cardsRegex.test(updated)) {
+    updated = updated.replace(
+      cardsRegex,
+      `<!-- PORTFOLIO_CARDS_START -->\n${cardsHtml}\n      <!-- PORTFOLIO_CARDS_END -->`
+    );
+  }
+
+  const ldRegex = /<!-- PORTFOLIO_JSONLD_START -->[\s\S]*?<!-- PORTFOLIO_JSONLD_END -->/;
+  if (ldRegex.test(updated)) {
+    updated = updated.replace(
+      ldRegex,
+      `<!-- PORTFOLIO_JSONLD_START -->\n  <script type="application/ld+json">\n${jsonLd}\n  </script>\n  <!-- PORTFOLIO_JSONLD_END -->`
+    );
+  }
+
+  return updated;
 }
 
 function decodeDataUrl(dataUrl) {
@@ -280,17 +427,40 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    // 4. Publicar todos los cambios pendientes (1 solo deploy en Vercel)
+    // 4. Publicar todos los cambios pendientes y regenerar /portfolio/index.html estático
     if (req.method === "POST" && (pathname === "/api/publish" || action === "publish")) {
+      const upserts = [];
+      const [photos, portfolioTemplate] = await Promise.all([
+        readGalleryJson(cfg),
+        readTextFile(cfg, PORTFOLIO_HTML_PATH),
+      ]);
+      if (portfolioTemplate) {
+        const nextPortfolioHtml = buildPortfolioHtml(portfolioTemplate, photos);
+        if (nextPortfolioHtml !== portfolioTemplate) {
+          upserts.push({
+            path: PORTFOLIO_HTML_PATH,
+            content: nextPortfolioHtml,
+            encoding: "utf-8",
+          });
+        }
+      }
+
       if (cfg.deployHook) {
+        if (upserts.length > 0) {
+          await commitChanges(cfg, {
+            upserts,
+            message: `portfolio: sincronizar casos estáticos ${SKIP_TAG}`,
+          });
+        }
         const hookRes = await fetch(cfg.deployHook, { method: "POST" });
         if (!hookRes.ok) throw new Error(`Deploy Hook respondió ${hookRes.status}`);
       } else {
         await commitChanges(cfg, {
-          message: "galeria: publicar cambios en la web",
+          upserts,
+          message: "galeria: publicar cambios y actualizar portfolio en la web",
         });
       }
-      return sendJson(res, 200, { ok: true, published: true });
+      return sendJson(res, 200, { ok: true, published: true, portfolioUpdated: upserts.length > 0 });
     }
 
     // 5. Listar fotos desde GitHub (siempre fresco, incluso antes del redeploy)
@@ -353,6 +523,8 @@ module.exports = async function handler(req, res) {
         id,
         title,
         description,
+        url: sanitizeProjectUrl(body.url),
+        inPortfolio: Boolean(body.inPortfolio),
         image: imagePath,
         filename,
         sizeBytes,
@@ -380,6 +552,8 @@ module.exports = async function handler(req, res) {
       const body = await readJsonBody(req);
       const hasTitle = Object.prototype.hasOwnProperty.call(body, "title");
       const hasDesc = Object.prototype.hasOwnProperty.call(body, "description");
+      const hasUrl = Object.prototype.hasOwnProperty.call(body, "url");
+      const hasInPortfolio = Object.prototype.hasOwnProperty.call(body, "inPortfolio");
       const hasVisible = Object.prototype.hasOwnProperty.call(body, "visible");
       const imageData = String(body.image || "").trim();
 
@@ -389,6 +563,8 @@ module.exports = async function handler(req, res) {
 
       if (hasTitle) target.title = String(body.title || "").trim();
       if (hasDesc) target.description = String(body.description || "").trim();
+      if (hasUrl) target.url = sanitizeProjectUrl(body.url);
+      if (hasInPortfolio) target.inPortfolio = Boolean(body.inPortfolio);
       if (hasVisible) target.visible = Boolean(body.visible);
 
       const upserts = [];

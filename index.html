@@ -60,7 +60,7 @@
       if ('caches' in window) {
         caches.keys().then(function(names) {
           names.forEach(function(name) {
-            if (name !== 'germycode-v10') {
+            if (name !== 'germycode-v11') {
               caches.delete(name);
             }
           });
@@ -87,7 +87,7 @@
   </script>
 
   <!-- Estilos Nativos Zero-CDN del Sistema (Sección 4 Documento Maestro) -->
-  <link rel="stylesheet" href="./estilos.min.css?v=2.0.8">
+  <link rel="stylesheet" href="./estilos.min.css?v=2.1.0">
 
   <!-- Schema.org estructurado (@graph JSON-LD) para SEO Local y GEO -->
   <script type="application/ld+json">
@@ -237,6 +237,7 @@
         <a href="#diferenciales" data-i18n="nav_differentials">Diferenciales</a>
         <a href="#servicios-locales" data-i18n="nav_services">Servicios</a>
         <a href="#demos" data-i18n="nav_demos">Demos</a>
+        <a href="/portfolio/" data-i18n="nav_portfolio">Portfolio</a>
         <a href="/galeria/" data-i18n="nav_gallery">Galería</a>
         <a href="#cotizador" data-i18n="nav_calc">Cotizador</a>
         <a href="#comparativa" data-i18n="nav_compare">Comparativa</a>
@@ -282,6 +283,7 @@
       <a href="#diferenciales" data-i18n="mob_differentials">Nuestros Diferenciales</a>
       <a href="#servicios-locales" data-i18n="mob_services">Servicios Locales</a>
       <a href="#demos" data-i18n="mob_demos">Demos en Vivo</a>
+      <a href="/portfolio/" data-i18n="mob_portfolio">Casos Entregados</a>
       <a href="/galeria/" data-i18n="mob_gallery">Galería en Vivo</a>
       <a href="#cotizador" data-i18n="mob_calc">Cotizar Online</a>
       <a href="#comparativa" data-i18n="mob_compare">GermyCode vs Agencias</a>
@@ -464,7 +466,10 @@
 
     <div class="gallery-section-footer">
       <span class="gallery-powered-note" data-i18n="gal_powered">Actualizada desde el celular con GermyCode Foto App · Sin abonos mensuales</span>
-      <a href="/galeria/" class="btn btn-outline" data-i18n="gal_view_all">Ver galería completa →</a>
+      <div class="gallery-footer-links">
+        <a href="/portfolio/" class="btn btn-outline" data-i18n="port_view_btn">Ver portfolio de casos →</a>
+        <a href="/galeria/" class="btn btn-outline" data-i18n="gal_view_all">Ver galería completa →</a>
+      </div>
     </div>
   </section>
 
@@ -823,11 +828,12 @@
       <div class="gallery-lb-body">
         <h3 id="galleryLbTitle"></h3>
         <p id="galleryLbDesc"></p>
+        <a id="galleryLbLink" class="btn btn-outline gallery-lb-link" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
       </div>
     </div>
   </div>
 
   <!-- Script Lógico Vanilla JS (Offline & Zero-Dependencies) -->
-  <script src="./app.min.js?v=2.0.9" defer></script>
+  <script src="./app.min.js?v=2.1.0" defer></script>
 </body>
 </html>

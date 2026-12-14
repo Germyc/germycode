@@ -21,6 +21,8 @@ const TRANSLATIONS = {
     nav_demos: "Demos",
     nav_gallery: "Galería",
     mob_gallery: "Galería en Vivo",
+    nav_portfolio: "Portfolio",
+    mob_portfolio: "Casos Entregados",
     nav_calc: "Cotizador",
     nav_compare: "Comparativa",
     nav_faq: "FAQ",
@@ -127,6 +129,12 @@ const TRANSLATIONS = {
     gal_app_note: "¿Querés esta misma galería autogestionable desde el celular en la web de tu negocio?",
     gal_cta_quote: "Agregar al Cotizador",
     gal_back_home: "Volver al Inicio",
+    port_tag: "Casos Reales Entregados",
+    port_title: "Portfolio de proyectos web en producción",
+    port_subtitle: "Sitios reales desarrollados con arquitectura Zero-Dependencies, SEO local y conversión directa a WhatsApp para comercios y profesionales de Burzaco y Zona Sur.",
+    port_cta_text: "¿Querés que tu negocio sea el próximo caso de éxito online en Zona Sur?",
+    port_view_btn: "Ver portfolio de casos →",
+    gal_visit_prefix: "Visitar",
     calc_total_title: "Presupuesto Estimado Final",
     calc_note: "* Incluye hosting de alta velocidad y certificado SSL el primer año.",
     calc_cta_btn: "Enviar Presupuesto a Germán por WhatsApp",
@@ -211,6 +219,8 @@ const TRANSLATIONS = {
     nav_demos: "Demos",
     nav_gallery: "Gallery",
     mob_gallery: "Live Gallery",
+    nav_portfolio: "Portfolio",
+    mob_portfolio: "Delivered Projects",
     nav_calc: "Quote",
     nav_compare: "Comparison",
     nav_faq: "FAQ",
@@ -317,6 +327,12 @@ const TRANSLATIONS = {
     gal_app_note: "Want this same mobile self-managed gallery on your business website?",
     gal_cta_quote: "Add to Quote",
     gal_back_home: "Back to Home",
+    port_tag: "Delivered Real Cases",
+    port_title: "Portfolio of live web projects",
+    port_subtitle: "Real websites built with Zero-Dependencies architecture, local SEO, and direct WhatsApp conversion for local businesses and professionals.",
+    port_cta_text: "Want your business to be our next online success story?",
+    port_view_btn: "View project portfolio →",
+    gal_visit_prefix: "Visit",
     calc_total_title: "Estimated Total Investment",
     calc_note: "* Includes high-speed hosting and SSL certificate for the first year.",
     calc_cta_btn: "Send Quote to Germán via WhatsApp",
@@ -401,6 +417,8 @@ const TRANSLATIONS = {
     nav_demos: "精选案例",
     nav_gallery: "作品图库",
     mob_gallery: "实时作品图库",
+    nav_portfolio: "项目案例",
+    mob_portfolio: "已交付案例",
     nav_calc: "在线测算",
     nav_compare: "同行对比",
     nav_faq: "常见疑问",
@@ -507,6 +525,12 @@ const TRANSLATIONS = {
     gal_app_note: "想在您的企业网站中也集成这套手机自主更新图库吗？",
     gal_cta_quote: "添加到报价器",
     gal_back_home: "返回首页",
+    port_tag: "真实已交付项目",
+    port_title: "线上真实网站案例集",
+    port_subtitle: "采用零外部依赖架构、本地 SEO 与 WhatsApp 直接转化方案打造的真实商业网站。",
+    port_cta_text: "想让您的业务成为下一个线上成功案例吗？",
+    port_view_btn: "查看项目案例集 →",
+    gal_visit_prefix: "访问",
     calc_total_title: "预估最终总投资",
     calc_note: "* 包含首年极速云托管与安全 SSL 证书。",
     calc_cta_btn: "将测算方案发送给 Germán (WhatsApp)",
@@ -869,6 +893,7 @@ function initLiveGallery() {
   const lbImg = document.getElementById('galleryLbImg');
   const lbTitle = document.getElementById('galleryLbTitle');
   const lbDesc = document.getElementById('galleryLbDesc');
+  const lbLink = document.getElementById('galleryLbLink');
 
   const source = grid.getAttribute('data-source') || './galeria/galeria.json';
   const base = grid.getAttribute('data-base') || './';
@@ -894,6 +919,18 @@ function initLiveGallery() {
     lbImg.alt = item.title || 'Proyecto GermyCode';
     if (lbTitle) lbTitle.textContent = item.title || '';
     if (lbDesc) lbDesc.textContent = item.description || '';
+    if (lbLink) {
+      const cleanUrl = (item.url || '').trim();
+      if (/^https?:\/\//i.test(cleanUrl)) {
+        const prefix = (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang].gal_visit_prefix) || 'Visitar';
+        lbLink.href = cleanUrl;
+        lbLink.textContent = `${prefix} ${item.title || 'sitio web'} ↗`;
+        lbLink.hidden = false;
+      } else {
+        lbLink.removeAttribute('href');
+        lbLink.hidden = true;
+      }
+    }
     lb.style.display = 'flex';
     requestAnimationFrame(() => {
       lb.classList.add('active');
