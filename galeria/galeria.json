@@ -1,15 +1,5 @@
 [
   {
-    "id": "1797052547494",
-    "title": "GermyCode V2.0",
-    "description": "Captura de página principal en 3 idiomas   https://germycode.com.ar",
-    "image": "galeria/fotos/germycode-v2-0_1797211588027.jpg",
-    "filename": "germycode-v2-0_1797211588027.jpg",
-    "sizeBytes": 41363,
-    "date": "2026-12-12T05:15:47.495Z",
-    "visible": true
-  },
-  {
     "id": "1797215288125",
     "title": "",
     "description": "",
@@ -18,15 +8,6 @@
     "sizeBytes": 97587,
     "visible": false,
     "date": "2026-12-14T02:28:08.125Z"
-  },
-  {
-    "id": "1797052172318",
-    "title": "Diseño GermyCode",
-    "description": "Desarrollo y ajustes de GermyCode en Preview",
-    "image": "galeria/fotos/diseno-germycode_1797052274562.jpg",
-    "filename": "diseno-germycode_1797052274562.jpg",
-    "sizeBytes": 182801,
-    "date": "2026-12-12T05:09:32.319Z"
   },
   {
     "id": "1797211301001",
@@ -39,32 +20,22 @@
     "date": "2026-12-14T01:21:22.474614+00:00"
   },
   {
-    "id": "1797211302002",
-    "title": "GermyCode Foto App Móvil",
-    "description": "Autogestión de galería desde el celular: cámara integrada, recorte en múltiples formatos y publicación en 1 toque.",
-    "image": "galeria/fotos/galeria-movil-foto-app_1797216002002.jpg",
-    "filename": "galeria-movil-foto-app_1797216002002.jpg",
-    "sizeBytes": 175947,
-    "visible": true,
-    "date": "2026-12-14T01:21:22.474614+00:00"
-  },
-  {
-    "id": "1797211303003",
-    "title": "Sistemas Web y Paneles SaaS",
-    "description": "Aplicaciones de gestión a medida con métricas en tiempo real, órdenes de trabajo y control operativo.",
-    "image": "galeria/fotos/sistemas-web-saas-medida_1797211303003.jpg",
-    "filename": "sistemas-web-saas-medida_1797211303003.jpg",
-    "sizeBytes": 88565,
-    "visible": true,
-    "date": "2026-12-14T01:21:22.474614+00:00"
-  },
-  {
     "id": "1797211304004",
     "title": "Velocidad 100/100 y SEO Local",
     "description": "Sitios zero-dependencies optimizados para Core Web Vitals, posicionamiento en Google y conversión móvil.",
     "image": "galeria/fotos/velocidad-seo-local-100_1797211304004.jpg",
     "filename": "velocidad-seo-local-100_1797211304004.jpg",
     "sizeBytes": 86393,
+    "visible": true,
+    "date": "2026-12-14T01:21:22.474614+00:00"
+  },
+  {
+    "id": "1797211302002",
+    "title": "GermyCode Foto App Móvil",
+    "description": "Autogestión de galería desde el celular: cámara integrada, recorte en múltiples formatos y publicación en 1 toque.",
+    "image": "galeria/fotos/galeria-movil-foto-app_1797216002002.jpg",
+    "filename": "galeria-movil-foto-app_1797216002002.jpg",
+    "sizeBytes": 175947,
     "visible": true,
     "date": "2026-12-14T01:21:22.474614+00:00"
   },
@@ -87,5 +58,34 @@
     "sizeBytes": 172369,
     "visible": true,
     "date": "2026-12-14T01:34:37.103249+00:00"
+  },
+  {
+    "id": "1797052547494",
+    "title": "GermyCode V2.0",
+    "description": "Captura de página principal en 3 idiomas   https://germycode.com.ar",
+    "image": "galeria/fotos/germycode-v2-0_1797211588027.jpg",
+    "filename": "germycode-v2-0_1797211588027.jpg",
+    "sizeBytes": 41363,
+    "date": "2026-12-12T05:15:47.495Z",
+    "visible": true
+  },
+  {
+    "id": "1797052172318",
+    "title": "Diseño GermyCode",
+    "description": "Desarrollo y ajustes de GermyCode en Preview",
+    "image": "galeria/fotos/diseno-germycode_1797052274562.jpg",
+    "filename": "diseno-germycode_1797052274562.jpg",
+    "sizeBytes": 182801,
+    "date": "2026-12-12T05:09:32.319Z"
+  },
+  {
+    "id": "1797211303003",
+    "title": "Sistemas Web y Paneles SaaS",
+    "description": "Aplicaciones de gestión a medida con métricas en tiempo real, órdenes de trabajo y control operativo.",
+    "image": "galeria/fotos/sistemas-web-saas-medida_1797211303003.jpg",
+    "filename": "sistemas-web-saas-medida_1797211303003.jpg",
+    "sizeBytes": 88565,
+    "visible": true,
+    "date": "2026-12-14T01:21:22.474614+00:00"
   }
 ]
