@@ -36,7 +36,8 @@
     "image": "galeria/fotos/germycode-v2-0_1797081568896.jpg",
     "filename": "germycode-v2-0_1797081568896.jpg",
     "sizeBytes": 112584,
-    "date": "2026-12-12T05:15:47.495Z"
+    "date": "2026-12-12T05:15:47.495Z",
+    "visible": false
   },
   {
     "id": "1797052172318",
