@@ -85,11 +85,13 @@
   {
     "id": "1797052547494",
     "title": "GermyCode V2.0",
-    "description": "Captura de página principal en 3 idiomas   https://germycode.com.ar",
+    "description": "Captura de página principal 3 idiomas   https://germycode.com.ar",
     "image": "galeria/fotos/germycode-v2-0_1797211588027.jpg",
     "filename": "germycode-v2-0_1797211588027.jpg",
     "sizeBytes": 41363,
     "date": "2026-12-12T05:15:47.495Z",
-    "visible": true
+    "visible": true,
+    "url": "https://www.gemycode.com.ar/?lang=en",
+    "inPortfolio": false
   }
 ]
