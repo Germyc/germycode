@@ -87,5 +87,25 @@
     "sizeBytes": 86393,
     "visible": true,
     "date": "2026-12-14T01:21:22.474614+00:00"
+  },
+  {
+    "id": "1797212101001",
+    "title": "Casa Auxiliadora — Sitio Entregado",
+    "description": "Ferretería, pinturería y corralón. Web rápida zero-dependencies, SEO local y consultas directas por WhatsApp (www.casaauxiliadora.com.ar).",
+    "image": "galeria/fotos/proyecto-casa-auxiliadora_1797212101001.jpg",
+    "filename": "proyecto-casa-auxiliadora_1797212101001.jpg",
+    "sizeBytes": 123318,
+    "visible": true,
+    "date": "2026-12-14T01:34:37.103249+00:00"
+  },
+  {
+    "id": "1797212102002",
+    "title": "Siete Colores — Sitio Entregado",
+    "description": "Equipo terapéutico en Burzaco y Zona Sur. Terapia ocupacional, fonoaudiología y psicología con solicitud de entrevistas por WhatsApp.",
+    "image": "galeria/fotos/proyecto-siete-colores_1797212102002.jpg",
+    "filename": "proyecto-siete-colores_1797212102002.jpg",
+    "sizeBytes": 117851,
+    "visible": true,
+    "date": "2026-12-14T01:34:37.103249+00:00"
   }
 ]
