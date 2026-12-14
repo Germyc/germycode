@@ -977,7 +977,7 @@ function initLiveGallery() {
   fetch(source, { cache: 'no-store' })
     .then((res) => (res.ok ? res.json() : []))
     .then((data) => {
-      allItems = Array.isArray(data) ? data : [];
+      allItems = Array.isArray(data) ? data.filter((p) => p.visible !== false) : [];
       render();
     })
     .catch(() => {
