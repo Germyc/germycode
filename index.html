@@ -87,7 +87,7 @@
   </script>
 
   <!-- Estilos Nativos Zero-CDN del Sistema (Sección 4 Documento Maestro) -->
-  <link rel="stylesheet" href="./estilos.min.css?v=2.1.0">
+  <link rel="stylesheet" href="./estilos.min.css?v=2.1.1">
 
   <!-- Schema.org estructurado (@graph JSON-LD) para SEO Local y GEO -->
   <script type="application/ld+json">
@@ -543,10 +543,19 @@
             </div>
           </label>
           <label class="checkbox-item">
-            <input type="checkbox" class="extra-check" data-price="40000" data-name="Galería Autogestionable desde el Celular (Foto App)" data-name-key="calc_opt_gallery">
+            <input type="checkbox" class="extra-check" data-price="40000" data-exclusive-group="gallery" data-name="Galería Gráfica Simple (se modifica por pedido)" data-name-key="calc_opt_gallery_simple">
             <div>
-              <div class="option-name" data-i18n="calc_opt_gallery">Galería Autogestionable Móvil</div>
+              <div class="option-name" data-i18n="calc_opt_gallery_simple">Galería Gráfica Simple</div>
+              <div class="option-desc" data-i18n="calc_opt_gallery_simple_desc">Se modifica por pedido</div>
               <div class="option-price">+$40.000 ARS</div>
+            </div>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" class="extra-check" data-price="65000" data-exclusive-group="gallery" data-name="Galería Autogestionada (Módulo Foto App)" data-name-key="calc_opt_gallery">
+            <div>
+              <div class="option-name" data-i18n="calc_opt_gallery">Galería Autogestionada (Foto App)</div>
+              <div class="option-desc" data-i18n="calc_opt_gallery_desc">Con módulo Foto App desde el celular</div>
+              <div class="option-price">+$65.000 ARS</div>
             </div>
           </label>
         </div>
@@ -834,6 +843,6 @@
   </div>
 
   <!-- Script Lógico Vanilla JS (Offline & Zero-Dependencies) -->
-  <script src="./app.min.js?v=2.1.1" defer></script>
+  <script src="./app.min.js?v=2.1.2" defer></script>
 </body>
 </html>

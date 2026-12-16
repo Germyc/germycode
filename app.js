@@ -114,7 +114,10 @@ const TRANSLATIONS = {
     calc_opt_seo: "SEO Local Google Maps",
     calc_opt_mp: "Checkout Mercado Pago",
     calc_opt_turns: "Agendamiento de Citas",
-    calc_opt_gallery: "Galería Autogestionable Móvil",
+    calc_opt_gallery_simple: "Galería Gráfica Simple",
+    calc_opt_gallery_simple_desc: "Se modifica por pedido",
+    calc_opt_gallery: "Galería Autogestionada (Foto App)",
+    calc_opt_gallery_desc: "Con módulo Foto App desde el celular",
     gal_tag: "Trabajos y Avances en Vivo",
     gal_title: "Proyectos reales, actualizados directo desde el celular",
     gal_subtitle: "Mirá sitios entregados, diseños y pruebas recientes. Esta galería funciona con nuestra app de carga móvil: vos también podés publicar fotos y novedades en tu web en segundos, sin pagar abonos mensuales.",
@@ -312,7 +315,10 @@ const TRANSLATIONS = {
     calc_opt_seo: "Local SEO Google Maps",
     calc_opt_mp: "Mercado Pago Checkout",
     calc_opt_turns: "Online Appointment Booking",
-    calc_opt_gallery: "Mobile Self-Managed Gallery",
+    calc_opt_gallery_simple: "Simple Graphic Gallery",
+    calc_opt_gallery_simple_desc: "Updated on request",
+    calc_opt_gallery: "Self-Managed Gallery (Foto App)",
+    calc_opt_gallery_desc: "With mobile Foto App module",
     gal_tag: "Live Projects & Updates",
     gal_title: "Real projects, updated straight from a phone",
     gal_subtitle: "Browse delivered websites, designs, and recent tests. This gallery runs on our mobile upload app: you can also publish photos and updates to your site in seconds with zero monthly fees.",
@@ -510,7 +516,10 @@ const TRANSLATIONS = {
     calc_opt_seo: "本地 SEO 与 Google 地图优化",
     calc_opt_mp: "Mercado Pago 线上支付对接",
     calc_opt_turns: "在线预约与排期系统",
-    calc_opt_gallery: "手机自主更新图库",
+    calc_opt_gallery_simple: "基础图文展示图库",
+    calc_opt_gallery_simple_desc: "按需代为修改更新",
+    calc_opt_gallery: "自主管理图库（Foto App）",
+    calc_opt_gallery_desc: "配备手机端 Foto App 模块",
     gal_tag: "实时项目与动态",
     gal_title: "真实项目案例，直接通过手机实时更新",
     gal_subtitle: "查看已交付的网站、视觉设计与最新测试。本图库由我们的手机上传应用驱动：您也可以在几秒内通过手机自主发布照片与动态，无需任何月费。",
@@ -797,7 +806,15 @@ function initCalculator() {
   });
 
   document.querySelectorAll('.extra-check').forEach(check => {
-    check.addEventListener('change', updateQuoteTotal);
+    check.addEventListener('change', () => {
+      const group = check.getAttribute('data-exclusive-group');
+      if (group && check.checked) {
+        document.querySelectorAll(`.extra-check[data-exclusive-group="${group}"]`).forEach(other => {
+          if (other !== check) other.checked = false;
+        });
+      }
+      updateQuoteTotal();
+    });
   });
 
   updateQuoteTotal();
