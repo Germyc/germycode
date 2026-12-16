@@ -42,16 +42,6 @@
     "date": "2026-12-14T01:21:22.474614+00:00"
   },
   {
-    "id": "1797211303003",
-    "title": "Sistemas Web y Paneles SaaS",
-    "description": "Aplicaciones de gestión a medida con métricas en tiempo real, órdenes de trabajo y control operativo.",
-    "image": "galeria/fotos/sistemas-web-saas-medida_1797211303003.jpg",
-    "filename": "sistemas-web-saas-medida_1797211303003.jpg",
-    "sizeBytes": 88565,
-    "visible": true,
-    "date": "2026-12-14T01:21:22.474614+00:00"
-  },
-  {
     "id": "1797211304004",
     "title": "Velocidad 100/100 y SEO Local",
     "description": "Sitios zero-dependencies optimizados para Core Web Vitals, posicionamiento en Google y conversión móvil.",
@@ -86,6 +76,28 @@
     "date": "2026-12-14T01:34:37.103249+00:00"
   },
   {
+    "id": "1797441323002",
+    "title": "Espacio Ser Positivo",
+    "description": "Landing completa, con galería de imágenes y pasarela de profesionales, en desarrollo.",
+    "url": "https://serpositivo.netlify.app/",
+    "inPortfolio": false,
+    "image": "galeria/fotos/espacio-ser-positivo_1797441323002.jpg",
+    "filename": "espacio-ser-positivo_1797441323002.jpg",
+    "sizeBytes": 277633,
+    "visible": true,
+    "date": "2026-12-16T17:15:23.003Z"
+  },
+  {
+    "id": "1797211303003",
+    "title": "Sistemas Web y Paneles SaaS",
+    "description": "Aplicaciones de gestión a medida con métricas en tiempo real, órdenes de trabajo y control operativo.",
+    "image": "galeria/fotos/sistemas-web-saas-medida_1797211303003.jpg",
+    "filename": "sistemas-web-saas-medida_1797211303003.jpg",
+    "sizeBytes": 88565,
+    "visible": true,
+    "date": "2026-12-14T01:21:22.474614+00:00"
+  },
+  {
     "id": "1797052547494",
     "title": "GermyCode V2.0",
     "description": "Captura de página principal 3 idiomas   https://germycode.com.ar",
@@ -105,17 +117,5 @@
     "filename": "diseno-germycode_1797052274562.jpg",
     "sizeBytes": 182801,
     "date": "2026-12-12T05:09:32.319Z"
-  },
-  {
-    "id": "1797441323002",
-    "title": "Espacio Ser Positivo",
-    "description": "Landing completa, con galería de imágenes y pasarela de profesionales, en desarrollo.",
-    "url": "https://serpositivo.netlify.app/",
-    "inPortfolio": false,
-    "image": "galeria/fotos/espacio-ser-positivo_1797441323002.jpg",
-    "filename": "espacio-ser-positivo_1797441323002.jpg",
-    "sizeBytes": 277633,
-    "visible": true,
-    "date": "2026-12-16T17:15:23.003Z"
   }
 ]
