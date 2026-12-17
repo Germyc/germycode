@@ -52,10 +52,11 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(event.request.url);
 
-  // 0. Rutas dinámicas / panel de carga -> Siempre red directa sin caché SW
+  // 0. Rutas dinámicas / panel de carga / analytics -> Siempre red directa sin caché SW
   if (
     url.origin === self.location.origin &&
     (url.pathname.startsWith('/api/') ||
+      url.pathname.startsWith('/_vercel/') ||
       url.pathname === '/galeria/galeria.json' ||
       url.pathname === '/fotoapp.html')
   ) {
