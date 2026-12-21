@@ -64,18 +64,6 @@
     "date": "2026-12-14T01:34:37.103249+00:00"
   },
   {
-    "id": "1797441323002",
-    "title": "Espacio Ser Positivo",
-    "description": "Landing completa, con galería de imágenes y pasarela de profesionales, en desarrollo.",
-    "url": "https://serpositivo.netlify.app/",
-    "inPortfolio": false,
-    "image": "galeria/fotos/espacio-ser-positivo_1797451754561.jpg",
-    "filename": "espacio-ser-positivo_1797451754561.jpg",
-    "sizeBytes": 124281,
-    "visible": true,
-    "date": "2026-12-16T17:15:23.003Z"
-  },
-  {
     "id": "1797212102002",
     "title": "Siete Colores — Sitio Entregado",
     "description": "Equipo terapéutico en Burzaco y Zona Sur. Terapia ocupacional, fonoaudiología y psicología con solicitud de entrevistas por WhatsApp.",
@@ -86,6 +74,18 @@
     "sizeBytes": 172369,
     "visible": true,
     "date": "2026-12-14T01:34:37.103249+00:00"
+  },
+  {
+    "id": "1797441323002",
+    "title": "Espacio Ser Positivo",
+    "description": "Landing completa, con galería de imágenes y pasarela de profesionales, en desarrollo.",
+    "url": "https://serpositivo.netlify.app/",
+    "inPortfolio": false,
+    "image": "galeria/fotos/espacio-ser-positivo_1797451754561.jpg",
+    "filename": "espacio-ser-positivo_1797451754561.jpg",
+    "sizeBytes": 124281,
+    "visible": true,
+    "date": "2026-12-16T17:15:23.003Z"
   },
   {
     "id": "1797211303003",
