@@ -2,22 +2,22 @@
   {
     "id": "1797294718337",
     "title": "Mate de la tarde",
-    "description": "Mateada después de un día de trabajo.",
+    "description": "Un buen mate, después de un día de trabajo.",
     "i18n": {
       "en": {
         "title": "Afternoon mate",
-        "description": "Killed after a day of work."
+        "description": "A good mate, after a day of work."
       },
       "zh": {
         "title": "下午伙伴",
-        "description": "工作一天后被杀。"
+        "description": "经过一天的工作后，这是一个好伙伴。"
       }
     },
     "url": "",
     "inPortfolio": false,
-    "image": "galeria/fotos/mate-de-la-tarde_1797294718337.jpg",
-    "filename": "mate-de-la-tarde_1797294718337.jpg",
-    "sizeBytes": 195822,
+    "image": "galeria/fotos/mate-de-la-tarde_1797889687188.jpg",
+    "filename": "mate-de-la-tarde_1797889687188.jpg",
+    "sizeBytes": 195597,
     "visible": true,
     "date": "2026-12-15T00:31:58.337Z"
   },
