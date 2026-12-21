@@ -3,6 +3,16 @@
     "id": "1797294718337",
     "title": "Mate de la tarde",
     "description": "Mateada después de la entrega de medallas",
+    "i18n": {
+      "en": {
+        "title": "Afternoon Mate",
+        "description": "Mate gathering after the medal ceremony"
+      },
+      "zh": {
+        "title": "午后马黛茶",
+        "description": "颁奖仪式后的马黛茶聚会"
+      }
+    },
     "url": "",
     "inPortfolio": false,
     "image": "galeria/fotos/mate-de-la-tarde_1797294718337.jpg",
@@ -25,6 +35,16 @@
     "id": "1797211301001",
     "title": "Webs para Comercios Locales",
     "description": "Mostradores digitales rápidos con catálogo de productos y consulta directa por WhatsApp para negocios locales.",
+    "i18n": {
+      "en": {
+        "title": "Websites for Local Businesses",
+        "description": "Fast digital storefronts with product catalogs and direct WhatsApp inquiries for local shops."
+      },
+      "zh": {
+        "title": "本地商户专属网站",
+        "description": "面向本地商家的极速数字展示橱窗，内置商品目录与 WhatsApp 一键直连咨询。"
+      }
+    },
     "image": "galeria/fotos/webs-comercios-locales_1797211301001.jpg",
     "filename": "webs-comercios-locales_1797211301001.jpg",
     "sizeBytes": 106790,
@@ -35,6 +55,16 @@
     "id": "1797211302002",
     "title": "GermyCode Foto App Móvil",
     "description": "Autogestión de galería desde el celular: cámara integrada, recorte en múltiples formatos y publicación en 1 toque.",
+    "i18n": {
+      "en": {
+        "title": "GermyCode Mobile Foto App",
+        "description": "Self-managed mobile gallery: built-in camera, multi-format cropping, and 1-tap publishing."
+      },
+      "zh": {
+        "title": "GermyCode 手机 Foto App",
+        "description": "手机端自主管理图库：内置拍照、多比例裁剪以及一键发布上线。"
+      }
+    },
     "image": "galeria/fotos/galeria-movil-foto-app_1797216002002.jpg",
     "filename": "galeria-movil-foto-app_1797216002002.jpg",
     "sizeBytes": 175947,
@@ -45,6 +75,16 @@
     "id": "1797211304004",
     "title": "Velocidad 100/100 y SEO Local",
     "description": "Sitios zero-dependencies optimizados para Core Web Vitals, posicionamiento en Google y conversión móvil.",
+    "i18n": {
+      "en": {
+        "title": "100/100 Speed & Local SEO",
+        "description": "Zero-dependencies websites optimized for Core Web Vitals, Google ranking, and mobile conversion."
+      },
+      "zh": {
+        "title": "100/100 极速性能与本地 SEO",
+        "description": "零外部依赖架构网站，针对 Core Web Vitals、Google 搜索排名与移动端转化深度优化。"
+      }
+    },
     "image": "galeria/fotos/velocidad-seo-local-100_1797211304004.jpg",
     "filename": "velocidad-seo-local-100_1797211304004.jpg",
     "sizeBytes": 86393,
@@ -55,6 +95,16 @@
     "id": "1797212101001",
     "title": "Casa Auxiliadora — Sitio Entregado",
     "description": "Ferretería en Burzaco: pinturería, sanitarios, bulonería, electricidad, limpieza y estética del automotor. Web rápida zero-dependencies y consultas por WhatsApp (www.casaauxiliadora.com.ar).",
+    "i18n": {
+      "en": {
+        "title": "Casa Auxiliadora — Delivered Website",
+        "description": "Hardware store in Burzaco: paints, plumbing, fasteners, electrical supplies, cleaning, and car detailing. Fast zero-dependencies website with WhatsApp inquiries (www.casaauxiliadora.com.ar)."
+      },
+      "zh": {
+        "title": "Casa Auxiliadora — 已交付项目",
+        "description": "位于 Burzaco 的五金综合店：油漆、卫浴、紧固件、电工、清洁及汽车美容用品。极速零依赖网站与 WhatsApp 直连咨询（www.casaauxiliadora.com.ar）。"
+      }
+    },
     "url": "https://www.casaauxiliadora.com.ar/",
     "inPortfolio": true,
     "image": "galeria/fotos/proyecto-casa-auxiliadora_1797212601001.jpg",
@@ -67,6 +117,16 @@
     "id": "1797212102002",
     "title": "Siete Colores — Sitio Entregado",
     "description": "Equipo terapéutico en Burzaco y Zona Sur. Terapia ocupacional, fonoaudiología y psicología con solicitud de entrevistas por WhatsApp.",
+    "i18n": {
+      "en": {
+        "title": "Siete Colores — Delivered Website",
+        "description": "Therapeutic team in Burzaco and South GBA. Occupational therapy, speech therapy, and psychology with appointment requests via WhatsApp."
+      },
+      "zh": {
+        "title": "Siete Colores — 已交付项目",
+        "description": "位于 Burzaco 及南区的综合康复治疗团队，提供作业治疗、言语治疗与心理咨询，支持通过 WhatsApp 直接预约面谈。"
+      }
+    },
     "url": "https://www.equipo7colores.com.ar/",
     "inPortfolio": true,
     "image": "galeria/fotos/proyecto-siete-colores_1797212602002.jpg",
@@ -79,6 +139,16 @@
     "id": "1797441323002",
     "title": "Espacio Ser Positivo",
     "description": "Landing completa, con galería de imágenes y pasarela de profesionales, en desarrollo.",
+    "i18n": {
+      "en": {
+        "title": "Espacio Ser Positivo",
+        "description": "Full landing page featuring an image gallery and professional team showcase, currently in development."
+      },
+      "zh": {
+        "title": "Espacio Ser Positivo",
+        "description": "完整版落地页，包含图片展示库与专业团队展示模块，目前开发中。"
+      }
+    },
     "url": "https://serpositivo.netlify.app/",
     "inPortfolio": false,
     "image": "galeria/fotos/espacio-ser-positivo_1797451754561.jpg",
@@ -91,6 +161,16 @@
     "id": "1797211303003",
     "title": "Sistemas Web y Paneles SaaS",
     "description": "Aplicaciones de gestión a medida con métricas en tiempo real, órdenes de trabajo y control operativo.",
+    "i18n": {
+      "en": {
+        "title": "Web Systems & SaaS Dashboards",
+        "description": "Custom management applications with real-time metrics, work orders, and operational control."
+      },
+      "zh": {
+        "title": "定制 Web 系统与 SaaS 管理面板",
+        "description": "量身定制的企业管理应用，支持实时数据指标、工单流转与运营管控。"
+      }
+    },
     "image": "galeria/fotos/sistemas-web-saas-medida_1797211303003.jpg",
     "filename": "sistemas-web-saas-medida_1797211303003.jpg",
     "sizeBytes": 88565,
@@ -101,6 +181,16 @@
     "id": "1797831970002",
     "title": "Super Donal",
     "description": "Landing x 3 demo para cliente",
+    "i18n": {
+      "en": {
+        "title": "Super Donal",
+        "description": "3-variant landing page demo for client"
+      },
+      "zh": {
+        "title": "Super Donal",
+        "description": "客户定制三合一落地页演示"
+      }
+    },
     "url": "https://townshop-one.vercel.app/landing-demos/landing-5/index.html",
     "inPortfolio": false,
     "image": "galeria/fotos/foto_1797831988814.jpg",
@@ -113,6 +203,16 @@
     "id": "1797832057790",
     "title": "Chumale-co",
     "description": "Demo para muestra al propietario.",
+    "i18n": {
+      "en": {
+        "title": "Chumale-co",
+        "description": "Preview demo created for the business owner."
+      },
+      "zh": {
+        "title": "Chumale-co",
+        "description": "为店主打造的预览演示版网站。"
+      }
+    },
     "url": "https://townshop-one.vercel.app/landing-demos/landing-4/index.html",
     "inPortfolio": false,
     "image": "galeria/fotos/foto_1797832075796.jpg",
@@ -125,6 +225,16 @@
     "id": "1797052547494",
     "title": "GermyCode V2.0",
     "description": "Captura de página principal 3 idiomas   https://germycode.com.ar",
+    "i18n": {
+      "en": {
+        "title": "GermyCode V2.0",
+        "description": "Homepage preview in 3 languages — https://germycode.com.ar"
+      },
+      "zh": {
+        "title": "GermyCode V2.0",
+        "description": "三语官方网站首页预览 — https://germycode.com.ar"
+      }
+    },
     "image": "galeria/fotos/germycode-v2-0_1797211588027.jpg",
     "filename": "germycode-v2-0_1797211588027.jpg",
     "sizeBytes": 41363,
@@ -137,6 +247,16 @@
     "id": "1797052172318",
     "title": "Diseño GermyCode",
     "description": "Desarrollo y ajustes de GermyCode en Preview",
+    "i18n": {
+      "en": {
+        "title": "GermyCode Design",
+        "description": "GermyCode development and visual refinements in preview"
+      },
+      "zh": {
+        "title": "GermyCode 视觉设计",
+        "description": "GermyCode 预览环境开发与界面优化"
+      }
+    },
     "image": "galeria/fotos/diseno-germycode_1797052274562.jpg",
     "filename": "diseno-germycode_1797052274562.jpg",
     "sizeBytes": 182801,

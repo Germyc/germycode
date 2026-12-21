@@ -143,6 +143,9 @@ const TRANSLATIONS = {
     port_cta_text: "¿Querés que tu negocio sea el próximo caso de éxito online en Zona Sur?",
     port_view_btn: "Ver portfolio de casos →",
     gal_visit_prefix: "Visitar",
+    gal_count_one: "foto",
+    gal_count_many: "fotos",
+    gal_open_img: "Ver imagen ampliada",
     calc_total_title: "Presupuesto Estimado Final",
     calc_note: "* Incluye hosting de alta velocidad y certificado SSL el primer año.",
     calc_cta_btn: "Enviar Presupuesto a Germán por WhatsApp",
@@ -349,6 +352,9 @@ const TRANSLATIONS = {
     port_cta_text: "Want your business to be our next online success story?",
     port_view_btn: "View project portfolio →",
     gal_visit_prefix: "Visit",
+    gal_count_one: "photo",
+    gal_count_many: "photos",
+    gal_open_img: "View enlarged image",
     calc_total_title: "Estimated Total Investment",
     calc_note: "* Includes high-speed hosting and SSL certificate for the first year.",
     calc_cta_btn: "Send Quote to Germán via WhatsApp",
@@ -555,6 +561,9 @@ const TRANSLATIONS = {
     port_cta_text: "想让您的业务成为下一个线上成功案例吗？",
     port_view_btn: "查看项目案例集 →",
     gal_visit_prefix: "访问",
+    gal_count_one: "张照片",
+    gal_count_many: "张照片",
+    gal_open_img: "查看大图",
     calc_total_title: "预估最终总投资",
     calc_note: "* 包含首年极速云托管与安全 SSL 证书。",
     calc_cta_btn: "将测算方案发送给 Germán (WhatsApp)",
@@ -634,6 +643,7 @@ const TRANSLATIONS = {
 };
 
 let currentLang = 'es';
+let refreshLiveGallery = null;
 
 // Función para cambiar idioma en la UI y sincronizar diccionarios (100% Nativo Zero-CDN)
 function setLanguage(lang) {
@@ -650,6 +660,12 @@ function setLanguage(lang) {
     const key = el.getAttribute('data-i18n');
     if (TRANSLATIONS[lang] && TRANSLATIONS[lang][key]) {
       el.textContent = TRANSLATIONS[lang][key];
+    }
+  });
+  document.querySelectorAll('[data-i18n-es]').forEach(el => {
+    const translated = el.getAttribute(`data-i18n-${lang}`) || el.getAttribute('data-i18n-es');
+    if (translated !== null) {
+      el.textContent = translated;
     }
   });
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
@@ -679,26 +695,42 @@ function setLanguage(lang) {
   // 4. Re-calcular presupuesto con textos traducidos
   updateQuoteTotal();
 
-  // 5. Actualizar enlaces de demos externas con pasarela de traducción
+  // 5. Actualizar enlaces de demos y proyectos externos con pasarela de traducción
   updateDemoLinks(lang);
+
+  // 6. Re-renderizar galería en vivo en el idioma seleccionado
+  if (typeof refreshLiveGallery === 'function') {
+    refreshLiveGallery();
+  }
 }
 
-// Actualizar enlaces de demos para que abran con Google Translate según el idioma activo
-function updateDemoLinks(lang) {
-  const targetCode = lang === 'zh' ? 'zh-CN' : lang;
+// Resolver URL traducida según el idioma activo (Google Translate para demos/sitios externos, ?lang= para GermyCode)
+function resolveTranslatedUrl(rawUrl, lang) {
+  if (!rawUrl) return rawUrl;
   const isLocalFile = window.location.protocol === 'file:';
+  if (lang === 'es' || isLocalFile) return rawUrl;
+  try {
+    const abs = new URL(rawUrl, window.location.href);
+    const isGermyHome = /(^|\.)germycode\.com\.ar$/i.test(abs.hostname) && !abs.pathname.startsWith('/demos/');
+    if (isGermyHome) {
+      abs.searchParams.set('lang', lang);
+      return abs.href;
+    }
+    const targetCode = lang === 'zh' ? 'zh-CN' : lang;
+    const sep = abs.href.includes('?') ? '&' : '?';
+    const targetWithLang = `${abs.href}${sep}lang=${targetCode}`;
+    return `https://translate.google.com/translate?sl=es&tl=${targetCode}&u=${encodeURIComponent(targetWithLang)}`;
+  } catch (e) {
+    return rawUrl;
+  }
+}
+
+// Actualizar enlaces de demos y portfolio para que abran traducidos según el idioma activo
+function updateDemoLinks(lang) {
   document.querySelectorAll('a[data-original-href]').forEach(a => {
     const rawUrl = a.getAttribute('data-original-href');
     if (!rawUrl) return;
-    if (lang === 'es' || isLocalFile) {
-      a.href = rawUrl;
-    } else {
-      // Resuelve rutas relativas (./demos/...) a URL absoluta https:// para Google Translate
-      const absUrl = new URL(rawUrl, window.location.href).href;
-      const sep = absUrl.includes('?') ? '&' : '?';
-      const targetWithLang = `${absUrl}${sep}lang=${targetCode}`;
-      a.href = `https://translate.google.com/translate?sl=es&tl=${targetCode}&u=${encodeURIComponent(targetWithLang)}`;
-    }
+    a.href = resolveTranslatedUrl(rawUrl, lang);
   });
 }
 
@@ -941,6 +973,7 @@ function initLiveGallery() {
   const limit = parseInt(grid.getAttribute('data-limit') || '0', 10);
 
   let allItems = [];
+  let activeLightboxItem = null;
 
   function escapeHtml(text) {
     const d = document.createElement('div');
@@ -954,24 +987,39 @@ function initLiveGallery() {
     return base + imgPath.replace(/^\.?\//, '');
   }
 
-  function openLightbox(item) {
-    if (!lb || !lbImg) return;
+  function getLocalizedItem(item, lang) {
+    const tr = (item && item.i18n && lang !== 'es' && item.i18n[lang]) ? item.i18n[lang] : null;
+    return {
+      title: (tr && tr.title) ? tr.title : (item && item.title) || '',
+      description: (tr && tr.description) ? tr.description : (item && item.description) || ''
+    };
+  }
+
+  function updateLightboxContent(item) {
+    if (!lb || !lbImg || !item) return;
+    const loc = getLocalizedItem(item, currentLang);
     lbImg.src = resolveImgUrl(item.image);
-    lbImg.alt = item.title || 'Proyecto GermyCode';
-    if (lbTitle) lbTitle.textContent = item.title || '';
-    if (lbDesc) lbDesc.textContent = item.description || '';
+    lbImg.alt = loc.title || 'Proyecto GermyCode';
+    if (lbTitle) lbTitle.textContent = loc.title;
+    if (lbDesc) lbDesc.textContent = loc.description;
     if (lbLink) {
       const cleanUrl = (item.url || '').trim();
       if (/^https?:\/\//i.test(cleanUrl)) {
         const prefix = (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang].gal_visit_prefix) || 'Visitar';
-        lbLink.href = cleanUrl;
-        lbLink.textContent = `${prefix} ${item.title || 'sitio web'} ↗`;
+        lbLink.href = resolveTranslatedUrl(cleanUrl, currentLang);
+        lbLink.textContent = `${prefix} ${loc.title || 'sitio web'} ↗`;
         lbLink.hidden = false;
       } else {
         lbLink.removeAttribute('href');
         lbLink.hidden = true;
       }
     }
+  }
+
+  function openLightbox(item) {
+    if (!lb || !lbImg) return;
+    activeLightboxItem = item;
+    updateLightboxContent(item);
     lb.style.display = 'flex';
     requestAnimationFrame(() => {
       lb.classList.add('active');
@@ -982,6 +1030,7 @@ function initLiveGallery() {
 
   function closeLightbox() {
     if (!lb) return;
+    activeLightboxItem = null;
     lb.classList.remove('active');
     lb.setAttribute('aria-hidden', 'true');
     setTimeout(() => {
@@ -999,20 +1048,25 @@ function initLiveGallery() {
   });
 
   function render() {
+    const t = TRANSLATIONS[currentLang] || TRANSLATIONS.es;
     const term = searchInput ? searchInput.value.trim().toLowerCase() : '';
     let filtered = allItems;
     if (term) {
-      filtered = allItems.filter((p) =>
-        (p.title || '').toLowerCase().includes(term) ||
-        (p.description || '').toLowerCase().includes(term)
-      );
+      filtered = allItems.filter((p) => {
+        const loc = getLocalizedItem(p, currentLang);
+        return (
+          loc.title.toLowerCase().includes(term) ||
+          loc.description.toLowerCase().includes(term) ||
+          (p.title || '').toLowerCase().includes(term) ||
+          (p.description || '').toLowerCase().includes(term)
+        );
+      });
     }
     const visible = limit > 0 ? filtered.slice(0, limit) : filtered;
 
     if (countPill) {
-      countPill.textContent = allItems.length > 0
-        ? `${visible.length} ${visible.length === 1 ? 'foto' : 'fotos'}`
-        : '';
+      const unit = visible.length === 1 ? (t.gal_count_one || 'foto') : (t.gal_count_many || 'fotos');
+      countPill.textContent = allItems.length > 0 ? `${visible.length} ${unit}` : '';
     }
 
     if (visible.length === 0) {
@@ -1022,17 +1076,21 @@ function initLiveGallery() {
     }
 
     if (emptyEl) emptyEl.hidden = true;
-    grid.innerHTML = visible.map((item, idx) => `
-      <article class="live-gallery-card" tabindex="0" role="button" data-gal-idx="${idx}" aria-label="${escapeHtml(item.title || 'Ver imagen ampliada')}">
-        <img class="live-gallery-thumb" src="${escapeHtml(resolveImgUrl(item.image))}" alt="${escapeHtml(item.title || 'Proyecto GermyCode')}" loading="lazy" decoding="async">
-        ${(item.title || item.description) ? `
+    const openLabel = t.gal_open_img || 'Ver imagen ampliada';
+    grid.innerHTML = visible.map((item, idx) => {
+      const loc = getLocalizedItem(item, currentLang);
+      return `
+      <article class="live-gallery-card" tabindex="0" role="button" data-gal-idx="${idx}" aria-label="${escapeHtml(loc.title || openLabel)}">
+        <img class="live-gallery-thumb" src="${escapeHtml(resolveImgUrl(item.image))}" alt="${escapeHtml(loc.title || 'Proyecto GermyCode')}" loading="lazy" decoding="async">
+        ${(loc.title || loc.description) ? `
           <div class="live-gallery-body">
-            ${item.title ? `<h3>${escapeHtml(item.title)}</h3>` : ''}
-            ${item.description ? `<p>${escapeHtml(item.description)}</p>` : ''}
+            ${loc.title ? `<h3>${escapeHtml(loc.title)}</h3>` : ''}
+            ${loc.description ? `<p>${escapeHtml(loc.description)}</p>` : ''}
           </div>
         ` : ''}
       </article>
-    `).join('');
+    `;
+    }).join('');
 
     grid.querySelectorAll('.live-gallery-card').forEach((card) => {
       const idx = parseInt(card.getAttribute('data-gal-idx'), 10);
@@ -1047,6 +1105,13 @@ function initLiveGallery() {
       });
     });
   }
+
+  refreshLiveGallery = () => {
+    render();
+    if (activeLightboxItem && lb && lb.classList.contains('active')) {
+      updateLightboxContent(activeLightboxItem);
+    }
+  };
 
   if (searchInput) {
     searchInput.addEventListener('input', render);

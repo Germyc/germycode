@@ -12,6 +12,7 @@
  *   - GITHUB_BRANCH          : (Opcional) Rama destino ("main" en Production, "preview" en Preview)
  *   - FOTOAPP_PIN            : (Recomendado) PIN de acceso para proteger subidas, ediciones, borrados y publicación
  *   - VERCEL_DEPLOY_HOOK_URL : (Opcional) Deploy Hook de Vercel
+ *   - FOTOAPP_I18N_LANGS     : (Opcional) Idiomas destino para traducción automática al guardar (default: "en,zh"; usar "none" para desactivar)
  */
 
 const crypto = require("crypto");
@@ -29,7 +30,73 @@ function getConfig() {
   const branch = process.env.GITHUB_BRANCH || "main";
   const deployHook = process.env.VERCEL_DEPLOY_HOOK_URL || "";
   const pin = (process.env.FOTOAPP_PIN || "").trim();
-  return { token, owner, repo, branch, deployHook, pin };
+  const rawI18n = process.env.FOTOAPP_I18N_LANGS;
+  let i18nLangs = ["en", "zh"];
+  if (typeof rawI18n === "string") {
+    const cleaned = rawI18n.trim().toLowerCase();
+    if (!cleaned || cleaned === "none" || cleaned === "off" || cleaned === "false") {
+      i18nLangs = [];
+    } else {
+      i18nLangs = cleaned
+        .split(",")
+        .map((l) => l.trim())
+        .filter((l) => l && l !== "es");
+    }
+  }
+  return { token, owner, repo, branch, deployHook, pin, i18nLangs };
+}
+
+async function translateText(text, targetLang) {
+  const clean = String(text || "").trim();
+  if (!clean || !targetLang || targetLang === "es") return "";
+  const tl = targetLang === "zh" ? "zh-CN" : targetLang;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 4500);
+  try {
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=es&tl=${encodeURIComponent(tl)}&dt=t&q=${encodeURIComponent(clean)}`;
+    const res = await fetch(url, {
+      signal: controller.signal,
+      headers: { "User-Agent": "gc-foto-app" },
+    });
+    if (!res.ok) return "";
+    const data = await res.json();
+    if (!Array.isArray(data) || !Array.isArray(data[0])) return "";
+    return data[0]
+      .map((part) => (Array.isArray(part) && typeof part[0] === "string" ? part[0] : ""))
+      .join("")
+      .trim();
+  } catch {
+    return "";
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function buildItemI18n(title, description, langs) {
+  const cleanTitle = String(title || "").trim();
+  const cleanDesc = String(description || "").trim();
+  if (!Array.isArray(langs) || langs.length === 0 || (!cleanTitle && !cleanDesc)) {
+    return undefined;
+  }
+  const entries = await Promise.all(
+    langs.map(async (lang) => {
+      const [tTitle, tDesc] = await Promise.all([
+        cleanTitle ? translateText(cleanTitle, lang) : Promise.resolve(""),
+        cleanDesc ? translateText(cleanDesc, lang) : Promise.resolve(""),
+      ]);
+      const obj = {};
+      if (tTitle) obj.title = tTitle;
+      if (tDesc) obj.description = tDesc;
+      return [lang, obj];
+    })
+  );
+  const i18n = {};
+  for (const [lang, obj] of entries) {
+    if (obj.title || obj.description) {
+      i18n[lang] = obj;
+    }
+  }
+  return Object.keys(i18n).length > 0 ? i18n : undefined;
 }
 
 function isPinValid(req, cfg) {
@@ -114,16 +181,23 @@ function buildPortfolioHtml(templateHtml, photos) {
       .map((item) => {
         const title = item.title || "Proyecto GermyCode";
         const desc = item.description || "";
+        const i18n = item.i18n && typeof item.i18n === "object" ? item.i18n : {};
+        const enTitle = (i18n.en && i18n.en.title) || "";
+        const zhTitle = (i18n.zh && i18n.zh.title) || "";
+        const enDesc = (i18n.en && i18n.en.description) || "";
+        const zhDesc = (i18n.zh && i18n.zh.description) || "";
+        const titleAttrs = `data-i18n-es="${escapeHtml(title)}"${enTitle ? ` data-i18n-en="${escapeHtml(enTitle)}"` : ""}${zhTitle ? ` data-i18n-zh="${escapeHtml(zhTitle)}"` : ""}`;
+        const descAttrs = `data-i18n-es="${escapeHtml(desc)}"${enDesc ? ` data-i18n-en="${escapeHtml(enDesc)}"` : ""}${zhDesc ? ` data-i18n-zh="${escapeHtml(zhDesc)}"` : ""}`;
         const imgSrc = "../" + String(item.image || "").replace(/^\.?\//, "");
         const projectUrl = sanitizeProjectUrl(item.url);
         const ctaHtml = projectUrl
-          ? `\n          <a class="btn btn-outline portfolio-visit-btn" href="${escapeHtml(projectUrl)}" target="_blank" rel="noopener noreferrer">Visitar ${escapeHtml(title)} ↗</a>`
+          ? `\n          <a class="btn btn-outline portfolio-visit-btn" href="${escapeHtml(projectUrl)}" data-original-href="${escapeHtml(projectUrl)}" target="_blank" rel="noopener noreferrer"><span data-i18n="gal_visit_prefix">Visitar</span> <span ${titleAttrs}>${escapeHtml(title)}</span> ↗</a>`
           : "";
         return `      <article class="portfolio-card">
         <img class="portfolio-thumb" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(title)}" loading="lazy" decoding="async">
         <div class="portfolio-body">
-          <h2>${escapeHtml(title)}</h2>
-          ${desc ? `<p>${escapeHtml(desc)}</p>` : ""}${ctaHtml}
+          <h2 ${titleAttrs}>${escapeHtml(title)}</h2>
+          ${desc ? `<p ${descAttrs}>${escapeHtml(desc)}</p>` : ""}${ctaHtml}
         </div>
       </article>`;
       })
@@ -519,10 +593,13 @@ module.exports = async function handler(req, res) {
       const filename = `${sanitizeSlug(title)}_${id}.${ext}`;
       const imagePath = `${FOTOS_PREFIX}${filename}`;
 
+      const i18n = await buildItemI18n(title, description, cfg.i18nLangs);
+
       const item = {
         id,
         title,
         description,
+        ...(i18n ? { i18n } : {}),
         url: sanitizeProjectUrl(body.url),
         inPortfolio: Boolean(body.inPortfolio),
         image: imagePath,
@@ -561,11 +638,23 @@ module.exports = async function handler(req, res) {
       const target = photos.find((p) => String(p.id) === String(photoId));
       if (!target) return sendJson(res, 404, { error: "Foto no encontrada." });
 
+      const prevTitle = String(target.title || "");
+      const prevDesc = String(target.description || "");
       if (hasTitle) target.title = String(body.title || "").trim();
       if (hasDesc) target.description = String(body.description || "").trim();
       if (hasUrl) target.url = sanitizeProjectUrl(body.url);
       if (hasInPortfolio) target.inPortfolio = Boolean(body.inPortfolio);
       if (hasVisible) target.visible = Boolean(body.visible);
+
+      const textChanged = target.title !== prevTitle || target.description !== prevDesc;
+      if (cfg.i18nLangs.length > 0 && (textChanged || (!target.i18n && (target.title || target.description)))) {
+        const nextI18n = await buildItemI18n(target.title, target.description, cfg.i18nLangs);
+        if (nextI18n) {
+          target.i18n = nextI18n;
+        } else if (!target.title && !target.description) {
+          delete target.i18n;
+        }
+      }
 
       const upserts = [];
       const deletes = [];
