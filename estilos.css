@@ -611,6 +611,13 @@ header.site-header {
 }
 @media (min-width: 768px) {
   .demo-grid { grid-template-columns: repeat(2, 1fr); }
+  .demo-card-wide { grid-column: 1 / -1; }
+}
+.demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
 }
 .demo-card {
   background: linear-gradient(180deg, rgba(15, 23, 42, 0.95), rgba(9, 12, 21, 0.96));

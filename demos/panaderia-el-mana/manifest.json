@@ -1,0 +1,16 @@
+{
+  "name": "Panadería El Maná — Burzaco",
+  "short_name": "El Maná",
+  "description": "Pan y facturas artesanales recién horneados todos los días en Burzaco.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fdfaf6",
+  "theme_color": "#9a3412",
+  "icons": [
+    {
+      "src": "./assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Normalización de barra final en producción (se omite en file:// para vista previa directa) -->
+  <script>
+    if (window.location.protocol !== 'file:' && !window.location.pathname.endsWith('/') && !window.location.pathname.includes('.')) {
+      window.location.replace(window.location.pathname + '/' + window.location.search + window.location.hash);
+    }
+  </script>
+
+  <title>Centro Integral Salud Sur | Consultorios en Burzaco</title>
+  <meta name="description" content="Consultorios interdisciplinarios en Burzaco: Psicología, Psicopedagogía, Fonoaudiología y Kinesiología. Profesionales matriculados y turnos online.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f4c81">
+
+  <!-- Geo Tags locales -->
+  <meta name="geo.region" content="AR-B">
+  <meta name="geo.placename" content="Burzaco, Almirante Brown, Buenos Aires">
+  <meta name="geo.position" content="-34.8249;-58.3918">
+  <meta name="ICBM" content="-34.8249, -58.3918">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Centro Integral Salud Sur | Consultorios en Burzaco">
+  <meta property="og:description" content="Equipo con Matrícula Nacional y Provincial habilitante. Solicitá turno presencial u online en Burzaco.">
+  <meta property="og:image" content="./assets/og-image.jpg">
+
+  <!-- Iconos y PWA -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f4c81'/><text x='50' y='66' font-size='44' text-anchor='middle' fill='white' font-family='system-ui,sans-serif' font-weight='800'>SS</text></svg>">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.json">
+
+  <!-- Estilos locales (Zero-CDN) -->
+  <link rel="stylesheet" href="./estilos.css?v=1.0.0">
+
+  <!-- Autoactualización PWA en producción (inactiva en file://) -->
+  <script>
+    if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
+      if ('caches' in window) {
+        caches.keys().then(function (names) {
+          names.forEach(function (name) {
+            if (name !== 'salud-sur-v1') caches.delete(name);
+          });
+        });
+      }
+      navigator.serviceWorker.register('./sw.js').then(function (reg) {
+        reg.update();
+      }).catch(function () {});
+      var refreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!refreshing) {
+          refreshing = true;
+          window.location.reload();
+        }
+      });
+    }
+  </script>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalClinic",
+    "name": "Centro Integral Salud Sur",
+    "description": "Consultorios interdisciplinarios en Burzaco con profesionales con Matrícula Nacional y Matrícula Provincial habilitante en Psicología, Psicopedagogía, Fonoaudiología y Kinesiología.",
+    "image": "./assets/hero-centro.webp",
+    "telephone": "+5491161079845",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Eugenio de Burzaco 640",
+      "addressLocality": "Burzaco",
+      "addressRegion": "Buenos Aires",
+      "postalCode": "1852",
+      "addressCountry": "AR"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": -34.8249,
+      "longitude": -58.3918
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "08:30",
+        "closes": "19:30"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Saturday",
+        "opens": "09:00",
+        "closes": "13:00"
+      }
+    ]
+  }
+  </script>
+</head>
+<body id="inicio">
+
+  <!-- Cinta de demostración -->
+  <div class="demo-ribbon" role="note">
+    <strong>Demo GermyCode · Sitio Empresa Pro</strong> (Agendamiento de Citas + Galería Autogestionada Foto App + SEO Local + WhatsApp Inteligente) —
+    <a href="https://germycode.com.ar/#cotizador" target="_blank" rel="noopener noreferrer">Cotizar en germycode.com.ar</a>
+  </div>
+
+  <!-- Cabecera fija (Sticky) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-link" aria-label="Inicio Centro Integral Salud Sur">
+        <span class="brand-mark" aria-hidden="true">SS</span>
+        <span class="brand-text">
+          <span class="brand-name">Centro Integral Salud Sur</span>
+          <span class="brand-sub">Consultorios · Burzaco</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav lg-visible" aria-label="Navegación principal">
+        <a href="#especialidades">Especialidades</a>
+        <a href="#equipo">Profesionales</a>
+        <a href="#turnos">Solicitar Turno</a>
+        <a href="#galeria">Instalaciones</a>
+        <a href="#ubicacion">Ubicación</a>
+      </nav>
+
+      <a href="#turnos" class="btn btn-primary btn-sm">
+        <span>Agendar Cita</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Sección 1: Hero Institucional -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-frame">
+          <img
+            src="./assets/hero-centro.webp"
+            alt="Recepción luminosa de Centro Integral Salud Sur en Burzaco"
+            width="1200"
+            height="675"
+            fetchpriority="high"
+            class="hero-img"
+          >
+          <div class="hero-scrim" aria-hidden="true"></div>
+          <div class="hero-content">
+            <div class="badge-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Burzaco · Atención presencial y online · Reintegros y C.U.D.</span>
+            </div>
+
+            <h1 class="hero-title">Atención interdisciplinaria con profesionales matriculados en Burzaco</h1>
+            <p class="hero-subtitle">
+              Acompañamiento clínico en Psicología, Psicopedagogía, Fonoaudiología y Kinesiología. Solicitá tu primera entrevista en segundos desde el agendador online.
+            </p>
+
+            <div class="cta-group">
+              <a href="#turnos" class="btn btn-whatsapp">
+                <span>Reservar turno ahora</span>
+              </a>
+              <a href="#equipo" class="btn btn-secondary">
+                <span>Conocer al equipo</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="trust-strip" aria-label="Pilares del centro">
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div>
+              <strong>Matrícula Nacional y Provincial</strong>
+              <span>Facturación oficial para reintegros y C.U.D.</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <strong>Turnos en el día y sin demoras</strong>
+              <span>Franjas de mañana y tarde de lunes a sábado</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <strong>A 3 cuadras de Estación Burzaco</strong>
+              <span>Consultorios accesibles y modalidad online</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 2: Especialidades (Bento Grid) -->
+    <section id="especialidades" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Áreas Clínicas</span>
+          <h2 class="section-title">Especialidades y abordajes terapéuticos</h2>
+          <p class="section-desc">
+            Trabajamos en red entre áreas para brindar diagnósticos claros y planes de acompañamiento a medida.
+          </p>
+        </div>
+
+        <div class="bento-grid bento-grid-4">
+          <article class="spec-card">
+            <span class="spec-pill">Presencial y Online</span>
+            <h3>Psicología Clínica</h3>
+            <p>Terapia individual para niños, adolescentes y adultos. Manejo de ansiedad, estrés y orientación familiar.</p>
+            <button type="button" class="spec-btn" data-pick-spec="Psicología Clínica">Elegir turno →</button>
+          </article>
+
+          <article class="spec-card">
+            <span class="spec-pill">Infanto-Juvenil</span>
+            <h3>Psicopedagogía</h3>
+            <p>Evaluaciones neurocognitivas, acompañamiento escolar y estrategias de aprendizaje personalizadas.</p>
+            <button type="button" class="spec-btn" data-pick-spec="Psicopedagogía">Elegir turno →</button>
+          </article>
+
+          <article class="spec-card">
+            <span class="spec-pill">Todas las edades</span>
+            <h3>Fonoaudiología</h3>
+            <p>Estimulación temprana del lenguaje, deglución, voz profesional y rehabilitación auditiva.</p>
+            <button type="button" class="spec-btn" data-pick-spec="Fonoaudiología">Elegir turno →</button>
+          </article>
+
+          <article class="spec-card">
+            <span class="spec-pill">Consultorio</span>
+            <h3>Kinesiología y Postura</h3>
+            <p>Rehabilitación traumatológica, reeducación postural global (RPG) y recuperación deportiva.</p>
+            <button type="button" class="spec-btn" data-pick-spec="Kinesiología y Postura">Elegir turno →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 3: Equipo Profesional (Estándar M.N. | M.P.) -->
+    <section id="equipo" class="section-block section-soft">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Equipo Matriculado</span>
+          <h2 class="section-title">Profesionales con Matrícula Nacional y Matrícula Provincial habilitante</h2>
+          <p class="section-desc">
+            Elegí tu profesional de referencia y coordiná la primera entrevista directamente desde el agendador.
+          </p>
+        </div>
+
+        <div class="bento-grid bento-grid-4">
+          <article class="team-card">
+            <div class="team-photo">
+              <img src="./assets/consultorio-luminoso.webp" alt="Consultorio de Psicología Clínica de la Lic. Laura Gómez" width="800" height="600" loading="lazy">
+            </div>
+            <div class="team-body">
+              <h3>Lic. Laura Gómez</h3>
+              <span class="team-role">Psicología Clínica</span>
+              <p class="team-license">
+                <span><abbr title="Matrícula Nacional">M.N.</abbr> 45.120</span>
+                <span class="team-sep">|</span>
+                <span><abbr title="Matrícula Provincial">M.P.</abbr> 89.310</span>
+              </p>
+              <p class="team-bio">Especialista en terapia cognitivo-conductual para adultos y adolescentes.</p>
+              <button type="button" class="btn btn-outline btn-sm" data-pick-spec="Psicología Clínica">Turno con Laura</button>
+            </div>
+          </article>
+
+          <article class="team-card">
+            <div class="team-photo">
+              <img src="./assets/consultorio-infantil.webp" alt="Consultorio de Psicopedagogía del Lic. Martín Pereyra" width="800" height="600" loading="lazy">
+            </div>
+            <div class="team-body">
+              <h3>Lic. Martín Pereyra</h3>
+              <span class="team-role">Psicopedagogía</span>
+              <p class="team-license">
+                <span><abbr title="Matrícula Nacional">M.N.</abbr> 38.405</span>
+                <span class="team-sep">|</span>
+                <span><abbr title="Matrícula Provincial">M.P.</abbr> 74.220</span>
+              </p>
+              <p class="team-bio">Evaluaciones psicopedagógicas, integración escolar y orientación a familias.</p>
+              <button type="button" class="btn btn-outline btn-sm" data-pick-spec="Psicopedagogía">Turno con Martín</button>
+            </div>
+          </article>
+
+          <article class="team-card">
+            <div class="team-photo">
+              <img src="./assets/consultorio-madera.webp" alt="Consultorio de Fonoaudiología de la Lic. Sofía Álvarez" width="800" height="600" loading="lazy">
+            </div>
+            <div class="team-body">
+              <h3>Lic. Sofía Álvarez</h3>
+              <span class="team-role">Fonoaudiología</span>
+              <p class="team-license">
+                <span><abbr title="Matrícula Nacional">M.N.</abbr> 52.890</span>
+                <span class="team-sep">|</span>
+                <span><abbr title="Matrícula Provincial">M.P.</abbr> 61.145</span>
+              </p>
+              <p class="team-bio">Neurolingüística infantil, deglución y rehabilitación vocal.</p>
+              <button type="button" class="btn btn-outline btn-sm" data-pick-spec="Fonoaudiología">Turno con Sofía</button>
+            </div>
+          </article>
+
+          <article class="team-card">
+            <div class="team-photo">
+              <img src="./assets/salon-actividades.webp" alt="Espacio de Kinesiología y Postura del Lic. Diego Morales" width="800" height="600" loading="lazy">
+            </div>
+            <div class="team-body">
+              <h3>Lic. Diego Morales</h3>
+              <span class="team-role">Kinesiología y Postura</span>
+              <p class="team-license">
+                <span><abbr title="Matrícula Nacional">M.N.</abbr> 29.740</span>
+                <span class="team-sep">|</span>
+                <span><abbr title="Matrícula Provincial">M.P.</abbr> 54.880</span>
+              </p>
+              <p class="team-bio">Rehabilitación física, columna y acompañamiento kinesiológico integral.</p>
+              <button type="button" class="btn btn-outline btn-sm" data-pick-spec="Kinesiología y Postura">Turno con Diego</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 4: Agendamiento de Citas Interactivo -->
+    <section id="turnos" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Agendamiento Online</span>
+          <h2 class="section-title">Solicitá tu turno en 30 segundos</h2>
+          <p class="section-desc">
+            Completá tus preferencias y generamos el mensaje exacto para confirmar disponibilidad al instante por WhatsApp.
+          </p>
+        </div>
+
+        <div class="booking-grid">
+          <div class="booking-card">
+            <div class="booking-form">
+              <div class="field">
+                <label for="bookSpec">Especialidad</label>
+                <select id="bookSpec">
+                  <option value="Psicología Clínica">Psicología Clínica</option>
+                  <option value="Psicopedagogía">Psicopedagogía</option>
+                  <option value="Fonoaudiología">Fonoaudiología</option>
+                  <option value="Kinesiología y Postura">Kinesiología y Postura</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="bookProf">Profesional</label>
+                <select id="bookProf"></select>
+              </div>
+
+              <div class="field">
+                <label for="bookModality">Modalidad</label>
+                <select id="bookModality">
+                  <option value="Presencial en Burzaco">Presencial en Burzaco</option>
+                  <option value="Online por videollamada">Online por videollamada</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="bookDay">Días preferidos</label>
+                <select id="bookDay">
+                  <option value="Lunes a Miércoles">Lunes a Miércoles</option>
+                  <option value="Jueves o Viernes">Jueves o Viernes</option>
+                  <option value="Sábado por la mañana">Sábado por la mañana</option>
+                </select>
+              </div>
+
+              <div class="field span-2">
+                <label>Franja horaria</label>
+                <div class="slot-group" role="group" aria-label="Franja horaria">
+                  <button type="button" class="slot-btn active" data-slot="Mañana (08:30 a 12:30)">Mañana (08:30 a 12:30)</button>
+                  <button type="button" class="slot-btn" data-slot="Mediodía (12:30 a 15:00)">Mediodía (12:30 a 15:00)</button>
+                  <button type="button" class="slot-btn" data-slot="Tarde (15:00 a 19:30)">Tarde (15:00 a 19:30)</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="bookCoverage">Cobertura</label>
+                <select id="bookCoverage">
+                  <option value="Obra Social / Reintegro">Obra Social / Reintegro</option>
+                  <option value="C.U.D.">C.U.D. (Certificado Único de Discapacidad)</option>
+                  <option value="Consulta Particular">Consulta Particular</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="bookPatient">Nombre del paciente (opcional)</label>
+                <input type="text" id="bookPatient" placeholder="Ej: Ana García">
+              </div>
+            </div>
+          </div>
+
+          <aside class="booking-summary" aria-label="Resumen de solicitud de turno">
+            <h3>Resumen de tu solicitud</h3>
+            <div class="summary-rows">
+              <div class="summary-row"><span>Especialidad</span><strong id="sumSpec">Psicología Clínica</strong></div>
+              <div class="summary-row"><span>Profesional</span><strong id="sumProf">Lic. Laura Gómez</strong></div>
+              <div class="summary-row"><span>Modalidad</span><strong id="sumModality">Presencial en Burzaco</strong></div>
+              <div class="summary-row"><span>Horario</span><strong id="sumSchedule">Lunes a Miércoles · Mañana</strong></div>
+              <div class="summary-row"><span>Cobertura</span><strong id="sumCoverage">Obra Social / Reintegro</strong></div>
+            </div>
+
+            <div class="reintegro-box">
+              Facturación electrónica oficial con datos de profesional con Matrícula Nacional y Matrícula Provincial habilitante para reintegros y C.U.D.
+            </div>
+
+            <a
+              id="confirmBookingWa"
+              href="https://wa.me/5491161079845?text=Hola%20Centro%20Integral%20Salud%20Sur%2C%20quiero%20solicitar%20un%20turno."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whatsapp"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 18.08c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a7.892 7.892 0 0 1-1.22-4.31c0-4.38 3.56-7.94 7.95-7.94 2.12 0 4.12.83 5.62 2.33a7.886 7.886 0 0 1 2.32 5.61c-.01 4.38-3.57 7.94-7.96 7.94zm4.35-5.95c-.24-.12-1.41-.7-1.63-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.19-.71-.64-1.19-1.42-1.33-1.66-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.47-.39-.41-.54-.42l-.46-.01c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.51.1.46-.07 1.41-.58 1.61-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28z"/></svg>
+              <span>Confirmar turno por WhatsApp</span>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 5: Galería Autogestionada (Módulo Foto App) -->
+    <section id="galeria" class="section-block section-soft">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-header">
+            <span class="section-eyebrow">Galería Autogestionada · Foto App</span>
+            <h2 class="section-title">Nuestros consultorios y novedades en vivo</h2>
+            <p class="section-desc">
+              Con el módulo <strong>Foto App de GermyCode</strong>, el equipo puede subir fotos de nuevos consultorios, talleres o avisos directo desde el celular sin abonos mensuales.
+            </p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" data-open-fotoapp>
+              <span>+ Probar Foto App</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" id="resetGalleryBtn">
+              <span>Restaurar</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="galleryGrid" class="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- Ubicación y Mapa -->
+    <section id="ubicacion" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Cómo Llegar</span>
+          <h2 class="section-title">Consultorios en el centro de Burzaco</h2>
+          <p class="section-desc">
+            A 3 cuadras de la estación de tren Roca y líneas de colectivo locales.
+          </p>
+        </div>
+
+        <div class="location-grid">
+          <div class="location-card">
+            <div class="location-details">
+              <div class="location-row">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div>
+                  <strong>Dirección</strong>
+                  <p>Eugenio de Burzaco 640, Burzaco, Almirante Brown</p>
+                </div>
+              </div>
+              <div class="location-row">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <div>
+                  <strong>Horarios de atención</strong>
+                  <p>Lunes a Viernes 08:30 a 19:30 · Sábados 09:00 a 13:00</p>
+                </div>
+              </div>
+              <div class="location-row">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <div>
+                  <strong>Secretaría y Turnos</strong>
+                  <p>+54 9 11 6107-9845</p>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a href="https://maps.google.com/?q=-34.8249,-58.3918" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                <span>Abrir en Google Maps</span>
+              </a>
+              <a href="#turnos" class="btn btn-primary btn-sm">
+                <span>Ir al agendador</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="map-frame">
+            <iframe
+              title="Mapa de ubicación de Centro Integral Salud Sur en Burzaco"
+              src="https://www.google.com/maps?q=Estacion+Burzaco,Buenos+Aires,Argentina&z=15&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Simulador Foto App -->
+  <div class="modal-backdrop" id="fotoAppModal" role="dialog" aria-modal="true" aria-labelledby="fotoAppTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="fotoAppTitle">Simulador GermyCode Foto App</h3>
+        <button type="button" class="modal-close" data-close-fotoapp aria-label="Cerrar simulador">&times;</button>
+      </div>
+      <form id="fotoAppForm">
+        <div class="modal-body">
+          <p style="font-size:0.84rem;color:var(--text-muted);">
+            En producción publicás directo desde tu celular en 20 segundos. Probá acá subiendo una imagen de tu dispositivo (o dejala vacía para usar una de muestra).
+          </p>
+          <div class="field">
+            <label for="fotoFile">Foto (opcional en esta demo)</label>
+            <input type="file" id="fotoFile" accept="image/*">
+          </div>
+          <div class="field">
+            <label for="fotoTag">Etiqueta</label>
+            <input type="text" id="fotoTag" placeholder="Ej: Nuevo Taller" required>
+          </div>
+          <div class="field">
+            <label for="fotoTitle">Título de la publicación</label>
+            <input type="text" id="fotoTitle" placeholder="Ej: Jornada de orientación a familias" required>
+          </div>
+          <div class="field">
+            <label for="fotoDesc">Descripción breve</label>
+            <input type="text" id="fotoDesc" placeholder="Ej: Inscripción abierta para este sábado en sede Burzaco.">
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline btn-sm" data-close-fotoapp>Cancelar</button>
+          <button type="submit" class="btn btn-primary btn-sm">Publicar en galería</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Pie de página con Atribución Estándar GermyCode -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="current-year">2026</span> Centro Integral Salud Sur · Burzaco, Buenos Aires. Sitio de demostración.</p>
+      <p class="footer-attribution">
+        <span>Desarrollado por</span>
+        <a href="https://germycode.com.ar" target="_blank" rel="noopener noreferrer">GermyCode</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp (Logotipo Oficial Completo) -->
+  <a
+    href="https://wa.me/5491161079845?text=Hola%20Centro%20Integral%20Salud%20Sur%2C%20quiero%20consultar%20por%20turnos%20y%20especialidades."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="btn-whatsapp-floating"
+    aria-label="Consultar por WhatsApp"
+  >
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 18.08c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a7.892 7.892 0 0 1-1.22-4.31c0-4.38 3.56-7.94 7.95-7.94 2.12 0 4.12.83 5.62 2.33a7.886 7.886 0 0 1 2.32 5.61c-.01 4.38-3.57 7.94-7.96 7.94zm4.35-5.95c-.24-.12-1.41-.7-1.63-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.19-.71-.64-1.19-1.42-1.33-1.66-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.47-.39-.41-.54-.42l-.46-.01c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.51.1.46-.07 1.41-.58 1.61-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28z"/></svg>
+  </a>
+
+  <!-- Navegación inferior móvil tipo app (sin duplicar WhatsApp flotante) -->
+  <nav class="bottom-app-nav lg-hidden" aria-label="Menú rápido móvil">
+    <a href="#inicio" class="nav-item active">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>Portada</span>
+    </a>
+    <a href="#turnos" class="nav-item">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Turnos</span>
+    </a>
+    <a href="#equipo" class="nav-item">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Equipo</span>
+    </a>
+    <a href="#galeria" class="nav-item">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <span>Galería</span>
+    </a>
+  </nav>
+
+  <script src="./app.js?v=1.0.0" defer></script>
+</body>
+</html>

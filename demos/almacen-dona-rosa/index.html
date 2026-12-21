@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Normalización de barra final en producción (se omite en file:// para vista previa directa) -->
+  <script>
+    if (window.location.protocol !== 'file:' && !window.location.pathname.endsWith('/') && !window.location.pathname.includes('.')) {
+      window.location.replace(window.location.pathname + '/' + window.location.search + window.location.hash);
+    }
+  </script>
+
+  <title>Almacén Doña Rosa | Catálogo y Ofertas en Burzaco</title>
+  <meta name="description" content="Almacén de barrio en Burzaco con catálogo online, ofertas semanales y envíos a 10 cuadras. Consultá stock y precios directo por WhatsApp.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#15803d">
+
+  <!-- Geo Tags locales -->
+  <meta name="geo.region" content="AR-B">
+  <meta name="geo.placename" content="Burzaco, Almirante Brown, Buenos Aires">
+  <meta name="geo.position" content="-34.8267;-58.3975">
+  <meta name="ICBM" content="-34.8267, -58.3975">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Almacén Doña Rosa | Catálogo y Ofertas en Burzaco">
+  <meta property="og:description" content="Despensa, lácteos, bebidas, verduras y limpieza con precios actualizados y pedidos rápidos por WhatsApp.">
+  <meta property="og:image" content="./assets/og-image.jpg">
+
+  <!-- Iconos y PWA -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2315803d'/><text x='50' y='66' font-size='48' text-anchor='middle' fill='white' font-family='system-ui,sans-serif' font-weight='800'>DR</text></svg>">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.json">
+
+  <!-- Estilos locales (Zero-CDN) -->
+  <link rel="stylesheet" href="./estilos.css?v=1.0.0">
+
+  <!-- Autoactualización PWA en producción (inactiva en file://) -->
+  <script>
+    if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
+      if ('caches' in window) {
+        caches.keys().then(function (names) {
+          names.forEach(function (name) {
+            if (name !== 'dona-rosa-cat-v1') caches.delete(name);
+          });
+        });
+      }
+      navigator.serviceWorker.register('./sw.js').then(function (reg) {
+        reg.update();
+      }).catch(function () {});
+      var refreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!refreshing) {
+          refreshing = true;
+          window.location.reload();
+        }
+      });
+    }
+  </script>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "GroceryStore",
+    "name": "Almacén Doña Rosa",
+    "description": "Almacén de barrio en Burzaco con catálogo de ofertas semanales, despensa, lácteos, bebidas y envíos en un radio de 10 cuadras.",
+    "image": "./assets/hero-almacen.webp",
+    "telephone": "+5491161079845",
+    "priceRange": "$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. Monteverde 1840",
+      "addressLocality": "Burzaco",
+      "addressRegion": "Buenos Aires",
+      "postalCode": "1852",
+      "addressCountry": "AR"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": -34.8267,
+      "longitude": -58.3975
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "08:00",
+        "closes": "21:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Sunday",
+        "opens": "09:00",
+        "closes": "14:00"
+      }
+    ]
+  }
+  </script>
+</head>
+<body id="inicio">
+
+  <!-- Cinta discreta de demostración -->
+  <div class="demo-ribbon" role="note">
+    <strong>Demo GermyCode · Catálogo que Consulta / Empresa Pro</strong> (Catálogo Filtrable + Lista Rápida + WhatsApp Inteligente + SEO Local) —
+    <a href="https://germycode.com.ar/#cotizador" target="_blank" rel="noopener noreferrer">Cotizar en germycode.com.ar</a>
+  </div>
+
+  <!-- Cabecera fija (Sticky) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-link" aria-label="Inicio Almacén Doña Rosa">
+        <span class="brand-mark" aria-hidden="true">DR</span>
+        <span class="brand-text">
+          <span class="brand-name">Almacén Doña Rosa</span>
+          <span class="brand-sub">Despensa y ofertas · Burzaco</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav lg-visible" aria-label="Navegación principal">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#envios">Envíos y Pagos</a>
+        <a href="#ubicacion">Ubicación</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="list-pill-btn" data-open-list aria-label="Abrir mi lista rápida de consulta">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <span class="lg-visible">Mi lista</span>
+          <span class="list-badge" id="listCountBadge">0</span>
+        </button>
+
+        <a
+          href="https://wa.me/5491161079845?text=Hola%20Almac%C3%A9n%20Do%C3%B1a%20Rosa%2C%20quiero%20consultar%20por%20productos."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-whatsapp btn-sm lg-visible"
+        >
+          <span>Consultar</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero con foto real del almacén -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-frame">
+          <img
+            src="./assets/hero-almacen.webp"
+            alt="Interior ordenado y luminoso de Almacén Doña Rosa en Burzaco con estanterías de despensa y frutas frescas"
+            width="1200"
+            height="675"
+            fetchpriority="high"
+            class="hero-img"
+          >
+          <div class="hero-scrim" aria-hidden="true"></div>
+          <div class="hero-content">
+            <div class="badge-pill">
+              <span class="pulse-dot" id="statusDot" aria-hidden="true"></span>
+              <span id="statusText">Abierto ahora en Burzaco · Envíos en el día</span>
+            </div>
+
+            <h1 class="hero-title">Tu almacén de barrio con catálogo actualizado y pedido sin vueltas</h1>
+            <p class="hero-subtitle">
+              Mirá precios, ofertas de la semana y stock disponible desde tu celular. Consultá cada producto o armá tu lista rápida y enviala por WhatsApp en un clic.
+            </p>
+
+            <div class="cta-group">
+              <a href="#catalogo" class="btn btn-whatsapp">
+                <span>Explorar catálogo y ofertas</span>
+              </a>
+              <a
+                href="https://wa.me/5491161079845?text=Hola%20Almac%C3%A9n%20Do%C3%B1a%20Rosa%2C%20quiero%20preguntar%20por%20un%20producto%20en%20mostrador."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+              >
+                <span>Escribir al mostrador</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Franja de confianza -->
+        <div class="trust-strip" aria-label="Ventajas del almacén">
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <strong>Envíos a 10 cuadras</strong>
+              <span>Entregas rápidas en Burzaco y alrededores</span>
+            </div>
+          </div>
+
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <strong>Abierto todos los días</strong>
+              <span>Lun a Sáb 08:00 a 21:00 · Dom 09:00 a 14:00</span>
+            </div>
+          </div>
+
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div>
+              <strong>Sin registros ni comisiones</strong>
+              <span>Consultás directo al WhatsApp del almacén</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo interactivo filtrable -->
+    <section id="catalogo" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Mostrador Digital</span>
+          <h2 class="section-title">Catálogo de productos y ofertas de la semana</h2>
+          <p class="section-desc">
+            Filtrá por categoría o buscá lo que necesitás. Podés consultar un producto puntual o sumar varios con <strong>+ Lista</strong> y enviar todo junto.
+          </p>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="search-row">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input
+                type="search"
+                id="catalogSearch"
+                class="search-input"
+                placeholder="Buscar yerba, fideos, lácteos, limpieza..."
+                aria-label="Buscar productos en el catálogo"
+              >
+            </div>
+            <span class="results-meta" id="resultsMeta">8 productos disponibles</span>
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="Filtrar por categoría">
+            <button type="button" class="filter-btn active" data-cat="Todos">Todos</button>
+            <button type="button" class="filter-btn" data-cat="Ofertas">Ofertas</button>
+            <button type="button" class="filter-btn" data-cat="Almacén">Almacén</button>
+            <button type="button" class="filter-btn" data-cat="Lácteos y Frescos">Lácteos y Frescos</button>
+            <button type="button" class="filter-btn" data-cat="Bebidas">Bebidas</button>
+            <button type="button" class="filter-btn" data-cat="Merienda">Merienda</button>
+            <button type="button" class="filter-btn" data-cat="Limpieza">Limpieza</button>
+          </div>
+        </div>
+
+        <div id="catalogGrid" class="catalog-grid"></div>
+      </div>
+    </section>
+
+    <!-- Envíos, Horarios y Medios de Pago -->
+    <section id="envios" class="section-block section-soft">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Cómo Comprar</span>
+          <h2 class="section-title">Horarios, envíos en el barrio y medios de pago</h2>
+          <p class="section-desc">
+            Pensado para resolver tus compras diarias rápido, con atención personal de siempre.
+          </p>
+        </div>
+
+        <div class="bento-grid-3">
+          <article class="info-card">
+            <div class="info-card-head">
+              <div class="info-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <h3>Horarios de atención</h3>
+            </div>
+            <ul class="hours-list">
+              <li><span>Lunes a Sábado</span><strong>08:00 a 21:00 hs</strong></li>
+              <li><span>Domingos</span><strong>09:00 a 14:00 hs</strong></li>
+              <li><span>Envíos a domicilio</span><strong>09:30 a 20:00 hs</strong></li>
+            </ul>
+          </article>
+
+          <article class="info-card">
+            <div class="info-card-head">
+              <div class="info-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <h3>Envío barrial y retiro</h3>
+            </div>
+            <ul class="check-list">
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Envío sin cargo en compras desde $15.000 dentro de 10 cuadras.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Retiro en mostrador listo en 15 minutos avisando por WhatsApp.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>¿No ves un producto? Escribinos y te confirmamos stock al instante.</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="info-card">
+            <div class="info-card-head">
+              <div class="info-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <h3>Medios de pago</h3>
+            </div>
+            <ul class="check-list">
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Efectivo contra entrega o en mostrador.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Transferencia bancaria, Cuenta DNI y Mercado Pago QR.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Tarjetas de débito y crédito en el local.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ubicación y Mapa -->
+    <section id="ubicacion" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Dónde Estamos</span>
+          <h2 class="section-title">Pasá por el almacén en Burzaco</h2>
+          <p class="section-desc">
+            Atención familiar de toda la vida sobre Av. Monteverde, con fácil acceso y parada cercana.
+          </p>
+        </div>
+
+        <div class="location-grid">
+          <div class="location-card">
+            <div class="location-details">
+              <div class="location-row">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div>
+                  <strong>Dirección</strong>
+                  <p>Av. Monteverde 1840, Burzaco, Almirante Brown, Buenos Aires</p>
+                </div>
+              </div>
+
+              <div class="location-row">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <div>
+                  <strong>WhatsApp Pedidos</strong>
+                  <p>+54 9 11 6107-9845</p>
+                </div>
+              </div>
+
+              <div class="location-row">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <div>
+                  <strong>Horarios</strong>
+                  <p>Lun a Sáb 08:00 a 21:00 · Domingos 09:00 a 14:00</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="location-actions">
+              <a
+                href="https://maps.google.com/?q=-34.8267,-58.3975"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline btn-sm"
+              >
+                <span>Abrir en Google Maps</span>
+              </a>
+              <a
+                href="https://wa.me/5491161079845?text=Hola%20Almac%C3%A9n%20Do%C3%B1a%20Rosa%2C%20necesito%20consultar%20por%20un%20env%C3%ADo."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-whatsapp btn-sm"
+              >
+                <span>Consultar envío</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="map-frame">
+            <iframe
+              title="Mapa de ubicación de Almacén Doña Rosa en Burzaco"
+              src="https://www.google.com/maps?q=Burzaco,Almirante+Brown,Argentina&z=15&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal / Drawer de Lista Rápida -->
+  <div class="drawer-backdrop" id="listDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h3 id="drawerTitle">Mi lista rápida de consulta</h3>
+        <button type="button" class="drawer-close" data-close-list aria-label="Cerrar lista">&times;</button>
+      </div>
+      <div class="drawer-body" id="drawerItems"></div>
+      <div class="drawer-foot">
+        <div class="drawer-total">
+          <span>Total estimado</span>
+          <span id="drawerTotal">$0</span>
+        </div>
+        <p class="drawer-note">Sin pago online: al enviar tu lista te confirmamos stock y coordinamos retiro o envío por WhatsApp.</p>
+        <div class="drawer-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="clearListBtn">Vaciar</button>
+          <a
+            id="sendListWaBtn"
+            href="https://wa.me/5491161079845?text=Hola%20Almac%C3%A9n%20Do%C3%B1a%20Rosa%2C%20quiero%20hacer%20una%20consulta."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-whatsapp btn-sm"
+          >
+            <span>Enviar lista por WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pie de página con Atribución Estándar GermyCode -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="current-year">2026</span> Almacén Doña Rosa · Burzaco, Buenos Aires. Sitio de demostración.</p>
+      <p class="footer-attribution">
+        <span>Desarrollado por</span>
+        <a href="https://germycode.com.ar" target="_blank" rel="noopener noreferrer">GermyCode</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a
+    href="https://wa.me/5491161079845?text=Hola%20Almac%C3%A9n%20Do%C3%B1a%20Rosa%2C%20vi%20el%20cat%C3%A1logo%20web%20y%20quiero%20consultar."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="btn-whatsapp-floating"
+    aria-label="Consultar por WhatsApp"
+  >
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 18.08c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a7.892 7.892 0 0 1-1.22-4.31c0-4.38 3.56-7.94 7.95-7.94 2.12 0 4.12.83 5.62 2.33a7.886 7.886 0 0 1 2.32 5.61c-.01 4.38-3.57 7.94-7.96 7.94zm4.35-5.95c-.24-.12-1.41-.7-1.63-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.19-.71-.64-1.19-1.42-1.33-1.66-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.47-.39-.41-.54-.42l-.46-.01c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.51.1.46-.07 1.41-.58 1.61-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28z"/></svg>
+  </a>
+
+  <!-- Navegación inferior móvil tipo app (sin duplicar WhatsApp flotante) -->
+  <nav class="bottom-app-nav lg-hidden" aria-label="Menú rápido móvil">
+    <a href="#inicio" class="nav-item active">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>Portada</span>
+    </a>
+    <a href="#catalogo" class="nav-item">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span>Productos</span>
+    </a>
+    <button type="button" class="nav-item" data-open-list>
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      <span id="mobileListCount">Mi Lista</span>
+    </button>
+    <a href="#ubicacion" class="nav-item">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span>Mapa</span>
+    </a>
+  </nav>
+
+  <script src="./app.js?v=1.0.0" defer></script>
+</body>
+</html>

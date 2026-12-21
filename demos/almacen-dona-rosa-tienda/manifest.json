@@ -1,0 +1,16 @@
+{
+  "name": "Almacén Doña Rosa — Tienda Online",
+  "short_name": "Tienda DR",
+  "description": "Tienda online de Almacén Doña Rosa en Burzaco con carrito, cupones y envío en el día.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f8f6",
+  "theme_color": "#14532d",
+  "icons": [
+    {
+      "src": "./assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

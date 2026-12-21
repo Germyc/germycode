@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Normalización de barra final en producción (se omite en file:// para vista previa directa) -->
+  <script>
+    if (window.location.protocol !== 'file:' && !window.location.pathname.endsWith('/') && !window.location.pathname.includes('.')) {
+      window.location.replace(window.location.pathname + '/' + window.location.search + window.location.hash);
+    }
+  </script>
+
+  <title>Antes y Después | Diagnóstico Web Local GermyCode</title>
+  <meta name="description" content="Compará cómo se ve una web lenta y confusa frente al estándar GermyCode: carga menor a 0.8s, Google Maps, SEO local y WhatsApp contextual.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b1220">
+
+  <!-- Geo Tags locales -->
+  <meta name="geo.region" content="AR-B">
+  <meta name="geo.placename" content="Burzaco, Almirante Brown, Buenos Aires">
+  <meta name="geo.position" content="-34.8244;-58.3935">
+  <meta name="ICBM" content="-34.8244, -58.3935">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Antes y Después | Tu negocio hoy vs. Estándar GermyCode">
+  <meta property="og:description" content="Comparativa interactiva y autodiagnóstico gratuito para comercios y profesionales de Zona Sur.">
+  <meta property="og:image" content="./assets/og-image.jpg">
+
+  <!-- Iconos y PWA -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230284c7'/><text x='50' y='66' font-size='44' text-anchor='middle' fill='white' font-family='system-ui,sans-serif' font-weight='900'>GC</text></svg>">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.json">
+
+  <!-- Estilos locales (Zero-CDN) -->
+  <link rel="stylesheet" href="./estilos.css?v=1.0.0">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Diagnóstico y Rediseño Web Local — Antes y Después",
+    "provider": {
+      "@type": "LocalBusiness",
+      "name": "GermyCode",
+      "url": "https://germycode.com.ar",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Burzaco",
+        "addressRegion": "Buenos Aires",
+        "addressCountry": "AR"
+      }
+    },
+    "areaServed": "Burzaco, Adrogué, Almirante Brown y Zona Sur"
+  }
+  </script>
+</head>
+<body id="inicio">
+
+  <!-- Cinta de demostración -->
+  <div class="demo-ribbon" role="note">
+    <strong>Demo GermyCode · Diagnóstico Antes / Después</strong> (Velocidad, SEO Local Google Maps y Conversión a WhatsApp) —
+    <a href="https://germycode.com.ar/#cotizador" target="_blank" rel="noopener noreferrer">Cotizar en germycode.com.ar</a>
+  </div>
+
+  <!-- Cabecera fija (Sticky) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-link" aria-label="Inicio Diagnóstico Antes y Después">
+        <span class="brand-mark" aria-hidden="true">GC</span>
+        <span class="brand-text">
+          <span class="brand-name">Tu negocio hoy</span>
+          <span class="brand-sub">Comparativa Antes / Después · GermyCode</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav lg-visible" aria-label="Navegación principal">
+        <a href="#comparativa">Comparativa Visual</a>
+        <a href="#metricas">Métricas Clave</a>
+        <a href="#diagnostico">Autodiagnóstico</a>
+      </nav>
+
+      <a href="#diagnostico" class="btn btn-whatsapp btn-sm">
+        <span>Pedir Diagnóstico</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero-section">
+      <div class="container">
+        <span class="eyebrow">Antes / Después · Orientado a resultados</span>
+        <h1 class="hero-title">Mirá qué separa una web que solo existe de una web que trae clientes</h1>
+        <p class="hero-subtitle">
+          Si ya tenés página o ficha de Google Business, compará en vivo qué pasa en el celular de tus clientes y descubrí en 1 minuto qué te falta para convertir más consultas.
+        </p>
+        <div class="cta-group">
+          <a href="#comparativa" class="btn btn-whatsapp">
+            <span>Ver comparativa en vivo</span>
+          </a>
+          <a href="#diagnostico" class="btn btn-outline">
+            <span>Hacer autodiagnóstico gratis</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparativa Visual Interactiva -->
+    <section id="comparativa" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">El mismo comercio visto desde el celular</h2>
+          <p class="section-desc">
+            Alterná entre <strong>Antes</strong>, <strong>Después</strong> o miralos <strong>Lado a lado</strong>.
+          </p>
+        </div>
+
+        <div class="view-switch" role="group" aria-label="Modo de comparación">
+          <button type="button" class="switch-btn desktop-only active" data-view="both">Lado a lado</button>
+          <button type="button" class="switch-btn" data-view="before">✕ Antes</button>
+          <button type="button" class="switch-btn" data-view="after">✓ Después</button>
+        </div>
+
+        <div id="compareGrid" class="compare-grid both">
+          <!-- Panel ANTES -->
+          <article id="panelBefore" class="compare-panel before">
+            <div class="panel-head">
+              <span class="status-tag bad">Antes · Sitio típico lento</span>
+              <span class="score-pill">4G: 4.8 s · Lighthouse 42</span>
+            </div>
+
+            <div class="phone-mock" aria-label="Simulación de sitio antiguo en móvil">
+              <div class="phone-bar">
+                <span>mi-negocio-plantilla.wix...</span>
+                <span>Cargando 4.8s...</span>
+              </div>
+              <div class="mock-before-body">
+                <div class="mock-before-alert">⚠ Sitio lento: 53% de los usuarios se van antes de los 3 segundos</div>
+                <h3>Bienvenidos a nuestra página web oficial</h3>
+                <p>Somos una empresa dedicada a brindar la mejor calidad y atención desde hace años. Consulte por nuestros productos y servicios disponibles.</p>
+                <div class="mock-before-box">
+                  [Banner pesado de 3.2 MB sin optimizar · Sin precios ni botón directo]
+                </div>
+                <p>Tel: 4299-XXXX · Dirección: Consultar por inbox en Facebook.</p>
+              </div>
+            </div>
+
+            <ul class="points-list">
+              <li><span class="dot-bad">✕</span><span>Título genérico: no dice qué vende ni en qué barrio está.</span></li>
+              <li><span class="dot-bad">✕</span><span>Teléfono sin clic ni WhatsApp precargado (el cliente abandona).</span></li>
+              <li><span class="dot-bad">✕</span><span>Sin mapa, sin horarios claros ni datos para Google Maps.</span></li>
+              <li><span class="dot-bad">✕</span><span>Atado a plantillas pesadas o abonos mensuales en dólares.</span></li>
+            </ul>
+          </article>
+
+          <!-- Panel DESPUÉS -->
+          <article id="panelAfter" class="compare-panel after">
+            <div class="panel-head">
+              <span class="status-tag good">Después · Estándar GermyCode</span>
+              <span class="score-pill">4G: 0.5 s · Lighthouse 98</span>
+            </div>
+
+            <div class="phone-mock" aria-label="Simulación de sitio estándar GermyCode en móvil">
+              <div class="phone-bar">
+                <span>tunegocio.com.ar</span>
+                <span>Carga 0.5s ⚡</span>
+              </div>
+              <div class="mock-after-hero">
+                <img
+                  src="./assets/hero-panaderia.webp"
+                  alt="Ejemplo de cabecera optimizada en WebP con propuesta de valor clara"
+                  width="1200"
+                  height="675"
+                  fetchpriority="high"
+                >
+                <div class="mock-after-scrim">
+                  <span class="mock-after-badge">● Abierto ahora en Burzaco</span>
+                  <h3>Pan y facturas artesanales recién horneados</h3>
+                </div>
+              </div>
+              <div class="mock-after-body">
+                <div class="mock-after-meta">
+                  <span>📍 Av. Espora 3420</span>
+                  <span>🕒 06:30 a 20:30</span>
+                  <span>💳 Mercado Pago</span>
+                </div>
+                <div class="mock-after-cta">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 18.08c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a7.892 7.892 0 0 1-1.22-4.31c0-4.38 3.56-7.94 7.95-7.94 2.12 0 4.12.83 5.62 2.33a7.886 7.886 0 0 1 2.32 5.61c-.01 4.38-3.57 7.94-7.96 7.94zm4.35-5.95c-.24-.12-1.41-.7-1.63-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.19-.71-.64-1.19-1.42-1.33-1.66-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.47-.39-.41-.54-.42l-.46-.01c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.51.1.46-.07 1.41-.58 1.61-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28z"/></svg>
+                  <span>Encargar por WhatsApp ahora</span>
+                </div>
+              </div>
+            </div>
+
+            <ul class="points-list">
+              <li><span class="dot-good">✓</span><span>En menos de 3 segundos se entiende qué vendés, dónde y horario.</span></li>
+              <li><span class="dot-good">✓</span><span>WhatsApp contextual con mensaje listo según producto o servicio.</span></li>
+              <li><span class="dot-good">✓</span><span>SEO Local con Schema.org y Google Maps para aparecer en tu zona.</span></li>
+              <li><span class="dot-good">✓</span><span>Código 100% tuyo, carga instantánea y sin abonos mensuales.</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Métricas Clave -->
+    <section id="metricas" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Impacto técnico y comercial medible</h2>
+          <p class="section-desc">
+            Lo que cambiamos bajo el capó para que Google te posicione mejor y el cliente te escriba sin fricción.
+          </p>
+        </div>
+
+        <div class="metrics-grid">
+          <article class="metric-card">
+            <h3>Velocidad en celular (4G)</h3>
+            <div class="metric-vs">
+              <div class="metric-bad">Antes<strong>4.8 seg</strong></div>
+              <div class="metric-good">GermyCode<strong>&lt; 0.8 seg</strong></div>
+            </div>
+          </article>
+
+          <article class="metric-card">
+            <h3>Google Lighthouse</h3>
+            <div class="metric-vs">
+              <div class="metric-bad">Antes<strong>42 / 100</strong></div>
+              <div class="metric-good">GermyCode<strong>95–100</strong></div>
+            </div>
+          </article>
+
+          <article class="metric-card">
+            <h3>SEO Local y Maps</h3>
+            <div class="metric-vs">
+              <div class="metric-bad">Antes<strong>Sin Schema</strong></div>
+              <div class="metric-good">GermyCode<strong>100% Local</strong></div>
+            </div>
+          </article>
+
+          <article class="metric-card">
+            <h3>Contacto por WhatsApp</h3>
+            <div class="metric-vs">
+              <div class="metric-bad">Antes<strong>Número suelto</strong></div>
+              <div class="metric-good">GermyCode<strong>Contextual</strong></div>
+            </div>
+          </article>
+
+          <article class="metric-card">
+            <h3>Experiencia Móvil</h3>
+            <div class="metric-vs">
+              <div class="metric-bad">Antes<strong>Zoom y cortes</strong></div>
+              <div class="metric-good">GermyCode<strong>PWA App-Like</strong></div>
+            </div>
+          </article>
+
+          <article class="metric-card">
+            <h3>Propiedad y Costos</h3>
+            <div class="metric-vs">
+              <div class="metric-bad">Antes<strong>Abono mensual</strong></div>
+              <div class="metric-good">GermyCode<strong>100% tuya</strong></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Autodiagnóstico Interactivo -->
+    <section id="diagnostico" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Autodiagnóstico rápido de tu negocio hoy</h2>
+          <p class="section-desc">
+            Marcá qué te pasa hoy y te enviamos un diagnóstico sin compromiso por WhatsApp.
+          </p>
+        </div>
+
+        <div class="diag-grid">
+          <div class="diag-card">
+            <h3>¿Qué querés resolver en tu negocio?</h3>
+            <div class="diag-checks">
+              <label class="diag-option">
+                <input type="checkbox" class="diag-check" value="Aparecer mejor en Google Maps y búsquedas de mi barrio" checked>
+                <span>No aparezco bien en Google Maps cuando buscan mi rubro en la zona.</span>
+              </label>
+              <label class="diag-option">
+                <input type="checkbox" class="diag-check" value="Velocidad y diseño móvil profesional" checked>
+                <span>Mi web tarda en cargar, está desactualizada o todavía no tengo sitio propio.</span>
+              </label>
+              <label class="diag-option">
+                <input type="checkbox" class="diag-check" value="Mostrar precios, catálogo u horarios claros con WhatsApp contextual">
+                <span>Me preguntan siempre lo mismo por WhatsApp (precios, horarios o dirección).</span>
+              </label>
+              <label class="diag-option">
+                <input type="checkbox" class="diag-check" value="Sistema de turnos o tienda con carrito y Mercado Pago">
+                <span>Necesito recibir turnos ordenados o vender online con carrito y Mercado Pago.</span>
+              </label>
+              <label class="diag-option">
+                <input type="checkbox" class="diag-check" value="Subir fotos desde el celular sin pagar abonos mensuales">
+                <span>Quiero actualizar fotos y novedades desde mi celular sin pagar cuotas mensuales.</span>
+              </label>
+            </div>
+          </div>
+
+          <aside class="diag-result" aria-label="Resultado del autodiagnóstico">
+            <span class="eyebrow" style="align-self:flex-start;margin-bottom:0;">Tu resultado</span>
+            <div class="diag-score" id="diagScore">2 mejoras clave</div>
+            <p id="diagSummary">Tenés buena base, pero ajustar estos puntos puede aumentar rápido tus consultas locales.</p>
+            <a
+              id="diagWaBtn"
+              href="https://wa.me/5491161079845?text=Hola%20GermyCode%2C%20quiero%20pedir%20un%20diagn%C3%B3stico%20gratuito."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whatsapp"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 18.08c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a7.892 7.892 0 0 1-1.22-4.31c0-4.38 3.56-7.94 7.95-7.94 2.12 0 4.12.83 5.62 2.33a7.886 7.886 0 0 1 2.32 5.61c-.01 4.38-3.57 7.94-7.96 7.94zm4.35-5.95c-.24-.12-1.41-.7-1.63-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.19-.71-.64-1.19-1.42-1.33-1.66-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.47-.39-.41-.54-.42l-.46-.01c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.51.1.46-.07 1.41-.58 1.61-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28z"/></svg>
+              <span>Enviar mi diagnóstico por WhatsApp</span>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página con Atribución Estándar GermyCode -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="current-year">2026</span> Comparativa Antes / Después · Burzaco, Zona Sur.</p>
+      <p class="footer-attribution">
+        <span>Desarrollado por</span>
+        <a href="https://germycode.com.ar" target="_blank" rel="noopener noreferrer">GermyCode</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp (Logotipo Oficial Completo) -->
+  <a
+    href="https://wa.me/5491161079845?text=Hola%20GermyCode%2C%20vi%20la%20comparativa%20Antes%2FDespu%C3%A9s%20y%20quiero%20consultar%20por%20mi%20negocio."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="btn-whatsapp-floating"
+    aria-label="Consultar por WhatsApp"
+  >
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 18.08c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a7.892 7.892 0 0 1-1.22-4.31c0-4.38 3.56-7.94 7.95-7.94 2.12 0 4.12.83 5.62 2.33a7.886 7.886 0 0 1 2.32 5.61c-.01 4.38-3.57 7.94-7.96 7.94zm4.35-5.95c-.24-.12-1.41-.7-1.63-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.19-.71-.64-1.19-1.42-1.33-1.66-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.47-.39-.41-.54-.42l-.46-.01c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.51.1.46-.07 1.41-.58 1.61-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28z"/></svg>
+  </a>
+
+  <!-- Navegación inferior móvil tipo app (sin duplicar WhatsApp flotante) -->
+  <nav class="bottom-app-nav lg-hidden" aria-label="Menú rápido móvil">
+    <a href="#comparativa" class="nav-item active">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+      <span>Comparar</span>
+    </a>
+    <a href="#metricas" class="nav-item">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span>Métricas</span>
+    </a>
+    <a href="#diagnostico" class="nav-item">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      <span>Diagnóstico</span>
+    </a>
+  </nav>
+
+  <script src="./app.js?v=1.0.0" defer></script>
+</body>
+</html>

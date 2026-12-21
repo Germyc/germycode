@@ -1,0 +1,16 @@
+{
+  "name": "Centro Integral Salud Sur — Burzaco",
+  "short_name": "Salud Sur",
+  "description": "Consultorios interdisciplinarios en Burzaco con turnos online y profesionales matriculados.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f9fc",
+  "theme_color": "#0f4c81",
+  "icons": [
+    {
+      "src": "./assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

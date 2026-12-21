@@ -1,0 +1,16 @@
+{
+  "name": "Almacén Doña Rosa — Catálogo Burzaco",
+  "short_name": "Doña Rosa",
+  "description": "Catálogo de productos y ofertas semanales con pedidos por WhatsApp en Burzaco.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6faf7",
+  "theme_color": "#15803d",
+  "icons": [
+    {
+      "src": "./assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
