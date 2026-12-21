@@ -686,15 +686,17 @@ function setLanguage(lang) {
 // Actualizar enlaces de demos para que abran con Google Translate según el idioma activo
 function updateDemoLinks(lang) {
   const targetCode = lang === 'zh' ? 'zh-CN' : lang;
+  const isLocalFile = window.location.protocol === 'file:';
   document.querySelectorAll('a[data-original-href]').forEach(a => {
     const rawUrl = a.getAttribute('data-original-href');
     if (!rawUrl) return;
-    if (lang === 'es') {
+    if (lang === 'es' || isLocalFile) {
       a.href = rawUrl;
     } else {
-      // Abre la URL externa directamente traducida por Google Translate propagando el idioma
-      const sep = rawUrl.includes('?') ? '&' : '?';
-      const targetWithLang = `${rawUrl}${sep}lang=${targetCode}`;
+      // Resuelve rutas relativas (./demos/...) a URL absoluta https:// para Google Translate
+      const absUrl = new URL(rawUrl, window.location.href).href;
+      const sep = absUrl.includes('?') ? '&' : '?';
+      const targetWithLang = `${absUrl}${sep}lang=${targetCode}`;
       a.href = `https://translate.google.com/translate?sl=es&tl=${targetCode}&u=${encodeURIComponent(targetWithLang)}`;
     }
   });
