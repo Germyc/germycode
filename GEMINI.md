@@ -29,3 +29,20 @@ Este repositorio está preparado para trabajarse de forma indistinta desde la **
 
 ### Seguridad
 - **Nunca** escribir contraseñas, API keys, tokens ni datos privados sensibles en `GEMINI.md` ni en `ESTADO.md`.
+
+---
+
+## Estándares de Internacionalización (i18n) para Clientes y Demos
+
+### Protección de nombres comerciales y marcas propias
+Para evitar que pasarelas de traducción automática (como Google Translate) traduzcan literalmente nombres propios, marcas o razones sociales (por ejemplo, *Casa Auxiliadora* → *"Christian Help House"*):
+- Envolver siempre el **nombre comercial**, **marca**, **nombre del responsable** y **topónimos/nombres propios clave** dentro de un elemento con `class="notranslate" translate="no"`:
+  ```html
+  <span class="notranslate" translate="no">Casa Auxiliadora</span>
+  ```
+- Aplicar esta regla en todos los sitios de clientes y demos: navbar/logo textual, hero (`<h1>`), títulos de tarjetas, footer/copyright y menciones clave de marca.
+- En el título `<title>` y `<meta>` dejar el nombre comercial limpio; en contenido visible priorizar el marcado `notranslate` en cada aparición de la marca.
+
+### Galería Foto App multi-idioma (`gc-foto-app` / `api/photos.js`)
+- Para **clientes con sitio en un solo idioma (español)**, mantener el módulo Foto App sin traducción automática (`FOTOAPP_I18N_LANGS="none"` o sin activar la función).
+- Para **sitios multi-idioma** (como `germycode`), habilitar la traducción automática al guardar/editar en `api/photos.js` mediante `FOTOAPP_I18N_LANGS="en,zh"` (guardando el bloque `i18n` en `galeria/galeria.json` con timeout corto y fallback silencioso).
