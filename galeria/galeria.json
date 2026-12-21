@@ -2,15 +2,15 @@
   {
     "id": "1797294718337",
     "title": "Mate de la tarde",
-    "description": "Mateada después de la entrega de medallas",
+    "description": "Mateada después de un día de trabajo.",
     "i18n": {
       "en": {
-        "title": "Afternoon Mate",
-        "description": "Mate gathering after the medal ceremony"
+        "title": "Afternoon mate",
+        "description": "Killed after a day of work."
       },
       "zh": {
-        "title": "午后马黛茶",
-        "description": "颁奖仪式后的马黛茶聚会"
+        "title": "下午伙伴",
+        "description": "工作一天后被杀。"
       }
     },
     "url": "",
