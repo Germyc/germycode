@@ -1,5 +1,27 @@
 [
   {
+    "id": "1797949919488",
+    "title": "El café",
+    "description": "Terminando el café de súper héroe. ¡Para seguir con toda la energía renovada.!",
+    "i18n": {
+      "en": {
+        "title": "The coffee",
+        "description": "Finishing the superhero coffee. To continue with all the renewed energy!"
+      },
+      "zh": {
+        "title": "咖啡",
+        "description": "喝完超级英雄咖啡。带着所有新的能量继续前进！"
+      }
+    },
+    "url": "",
+    "inPortfolio": false,
+    "image": "galeria/fotos/el-cafe_1797949919488.jpg",
+    "filename": "el-cafe_1797949919488.jpg",
+    "sizeBytes": 180165,
+    "visible": true,
+    "date": "2026-12-22T14:32:00.530Z"
+  },
+  {
     "id": "1797294718337",
     "title": "Mate de la tarde",
     "description": "Un buen mate, después de un día de trabajo.",
