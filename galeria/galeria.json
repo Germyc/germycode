@@ -1,15 +1,15 @@
 [
   {
     "id": "1797949919488",
-    "title": "El café",
+    "title": "El café de la mañana.",
     "description": "El café de súper héroe ya cumplió su misión. ¡Listo para transformar el día! 💪☕",
     "i18n": {
       "en": {
-        "title": "The coffee",
+        "title": "The morning coffee.",
         "description": "The superhero cafe has already fulfilled its mission. Ready to transform the day! 💪☕"
       },
       "zh": {
-        "title": "咖啡",
+        "title": "早上的咖啡。",
         "description": "超级英雄咖啡馆已经完成了它的使命。准备好改变这一天！ 💪☕"
       }
     },
