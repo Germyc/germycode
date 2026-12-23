@@ -1,0 +1,36 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "GermyCode — Diseño Web Profesional en Burzaco",
+    "identifier": "did:web:www.germycode.com.ar",
+    "documentationUrl": "https://www.germycode.com.ar/llms.txt",
+    "logoUrl": "https://www.germycode.com.ar/assets/android-chrome-512x512.png"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:www.germycode.com.ar:info:llms",
+      "displayName": "Información Comercial y Servicios de GermyCode",
+      "description": "Guía oficial en Markdown de GermyCode (Burzaco, Zona Sur): diseño web Zero-CDN, mostradores digitales, tiendas online, SEO Local/GEO y contacto por WhatsApp.",
+      "type": "text/markdown",
+      "url": "https://www.germycode.com.ar/llms.txt",
+      "representativeQueries": [
+        "Diseño web profesional en Burzaco y Zona Sur",
+        "Cuánto cuesta una página web en GermyCode",
+        "Cómo contactar a Germán Cortez de GermyCode por WhatsApp"
+      ],
+      "tags": ["diseno-web", "burzaco", "seo-local", "landing-page", "germycode"]
+    },
+    {
+      "identifier": "urn:air:www.germycode.com.ar:portfolio:galeria",
+      "displayName": "Portfolio y Galería de Proyectos Entregados GermyCode",
+      "description": "Catálogo JSON actualizado de sitios entregados (Casa Auxiliadora, Siete Colores, Super DONAL) y muestras comerciales de GermyCode.",
+      "type": "application/json",
+      "url": "https://www.germycode.com.ar/galeria/galeria.json",
+      "representativeQueries": [
+        "Ver portfolio de trabajos entregados por GermyCode",
+        "Ejemplos de páginas web para comercios locales en Burzaco"
+      ],
+      "tags": ["portfolio", "proyectos", "demos", "comercios-locales"]
+    }
+  ]
+}

@@ -1080,8 +1080,10 @@ function initLiveGallery() {
     grid.innerHTML = visible.map((item, idx) => {
       const loc = getLocalizedItem(item, currentLang);
       return `
-      <article class="live-gallery-card" tabindex="0" role="button" data-gal-idx="${idx}" aria-label="${escapeHtml(loc.title || openLabel)}">
-        <img class="live-gallery-thumb" src="${escapeHtml(resolveImgUrl(item.image))}" alt="${escapeHtml(loc.title || 'Proyecto GermyCode')}" loading="lazy" decoding="async">
+      <article class="live-gallery-card" data-gal-idx="${idx}">
+        <button type="button" class="live-gallery-trigger" data-gal-idx="${idx}" aria-label="${escapeHtml((loc.title || openLabel) + ' — ' + openLabel)}">
+          <img class="live-gallery-thumb" src="${escapeHtml(resolveImgUrl(item.image))}" alt="${escapeHtml(loc.title || 'Proyecto GermyCode')}" loading="lazy" decoding="async">
+        </button>
         ${(loc.title || loc.description) ? `
           <div class="live-gallery-body">
             ${loc.title ? `<h3>${escapeHtml(loc.title)}</h3>` : ''}
@@ -1097,12 +1099,6 @@ function initLiveGallery() {
       const item = visible[idx];
       if (!item) return;
       card.addEventListener('click', () => openLightbox(item));
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openLightbox(item);
-        }
-      });
     });
   }
 
