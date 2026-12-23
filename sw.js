@@ -1,4 +1,4 @@
-const CACHE_NAME = 'germycode-v15';
+const CACHE_NAME = 'germycode-v16';
 const OFFLINE_URLS = [
   './',
   './index.html',
