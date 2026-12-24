@@ -95,7 +95,7 @@
     document.getElementById('sumCoverage').textContent = booking.coverage;
 
     var msg =
-      'Hola Centro Integral Salud Sur, quiero solicitar un turno:\n' +
+      '[DEMO GERMYCODE] Hola Centro Integral Salud Sur, quiero solicitar un turno:\n' +
       '- Especialidad: ' + booking.spec + '\n' +
       '- Profesional: ' + booking.prof + '\n' +
       '- Modalidad: ' + booking.modality + '\n' +

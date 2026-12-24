@@ -180,7 +180,7 @@
       .map(function (p) {
         var inList = state.list[p.id] || 0;
         var msg =
-          'Hola Almacén Doña Rosa, consulto disponibilidad y envío para: ' +
+          '[DEMO GERMYCODE] Hola Almacén Doña Rosa, consulto disponibilidad y envío para: ' +
           p.name +
           ' (' +
           formatARS(p.price) +
@@ -268,14 +268,14 @@
     if (sendListWaBtn) {
       if (totalItems > 0) {
         var fullMsg =
-          'Hola Almacén Doña Rosa, quiero consultar disponibilidad y coordinar este pedido:\n' +
+          '[DEMO GERMYCODE] Hola Almacén Doña Rosa, quiero consultar disponibilidad y coordinar este pedido:\n' +
           lines.join('\n') +
           '\nTotal estimado: ' + formatARS(totalMoney);
         sendListWaBtn.href = waUrl(fullMsg);
         sendListWaBtn.style.opacity = '1';
         sendListWaBtn.style.pointerEvents = 'auto';
       } else {
-        sendListWaBtn.href = waUrl('Hola Almacén Doña Rosa, quiero hacer una consulta de productos.');
+        sendListWaBtn.href = waUrl('[DEMO GERMYCODE] Hola Almacén Doña Rosa, quiero hacer una consulta de productos.');
       }
     }
   }

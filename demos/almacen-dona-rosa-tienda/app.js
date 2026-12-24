@@ -443,7 +443,7 @@
         return '- ' + e.qty + 'x ' + e.product.name + ' (' + formatARS(e.product.price * e.qty) + ')';
       });
       var waMsg =
-        'Hola Almacén Doña Rosa! Confirmé el pedido ' + orderId + ' desde la Tienda Online:\n' +
+        '[DEMO GERMYCODE] Hola Almacén Doña Rosa! Confirmé el pedido ' + orderId + ' desde la Tienda Online:\n' +
         lines.join('\n') +
         '\nEntrega: ' + (state.delivery === 'envio' ? 'Envío a ' + (state.customer.address || 'Burzaco') : 'Retiro en local') +
         '\nPago: ' + payLabel +
