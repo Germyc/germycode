@@ -1,5 +1,27 @@
 [
   {
+    "id": "1798221005100",
+    "title": "Almuerzo navideño",
+    "description": "25 al medio dia",
+    "i18n": {
+      "en": {
+        "title": "Christmas lunch",
+        "description": "25 at noon"
+      },
+      "zh": {
+        "title": "圣诞午餐",
+        "description": "25日中午"
+      }
+    },
+    "url": "",
+    "inPortfolio": false,
+    "image": "galeria/fotos/almuerzo-navideno_1798221005100.jpg",
+    "filename": "almuerzo-navideno_1798221005100.jpg",
+    "sizeBytes": 93786,
+    "visible": true,
+    "date": "2026-12-25T17:50:06.391Z"
+  },
+  {
     "id": "1798152467504",
     "title": "",
     "description": "",
