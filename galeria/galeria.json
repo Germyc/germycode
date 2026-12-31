@@ -1,5 +1,27 @@
 [
   {
+    "id": "1798703111228",
+    "title": "Heladería",
+    "description": "Selector de sabores y pedido directo por Whatsapp.",
+    "i18n": {
+      "en": {
+        "title": "Ice cream parlor",
+        "description": "Flavor selector and direct order via WhatsApp."
+      },
+      "zh": {
+        "title": "冰淇淋店",
+        "description": "口味选择器和通过 WhatsApp 直接订购。"
+      }
+    },
+    "url": "",
+    "inPortfolio": false,
+    "image": "galeria/fotos/heladeria_1798703111228.jpg",
+    "filename": "heladeria_1798703111228.jpg",
+    "sizeBytes": 121658,
+    "visible": true,
+    "date": "2026-12-31T07:45:11.761Z"
+  },
+  {
     "id": "1798702909460",
     "title": "Pizza pro.",
     "description": "Cebolla, muzarella, pollo y salsa de atún.",
