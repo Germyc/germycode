@@ -333,25 +333,25 @@
   },
   {
     "id": "1797441323002",
-    "title": "Espacio Ser Positivo",
-    "description": "Landing completa, con galería de imágenes y pasarela de profesionales, en desarrollo.",
+    "title": "Ser Positivo — Sitio Entregado",
+    "description": "Espacio interdisciplinario para la salud en Adrogué (dos sedes y modalidad virtual): equipo de 18 profesionales matriculados, galería de consultorios, cobertura CUD y solicitud de turnos online (espacioserpositivo.com.ar).",
     "i18n": {
       "en": {
-        "title": "Espacio Ser Positivo",
-        "description": "Full landing page featuring an image gallery and professional team showcase, currently in development."
+        "title": "Ser Positivo — Delivered Website",
+        "description": "Interdisciplinary health center in Adrogué (two locations and online care): team of 18 licensed professionals, clinic gallery, CUD coverage, and online appointment requests (espacioserpositivo.com.ar)."
       },
       "zh": {
-        "title": "Espacio Ser Positivo",
-        "description": "完整版落地页，包含图片展示库与专业团队展示模块，目前开发中。"
+        "title": "Ser Positivo — 已交付项目",
+        "description": "位于 Adrogué 的跨学科健康中心官网（双院区及线上诊疗）：18 位执业专家团队、诊室实景图库、医保与 CUD 说明及在线预约系统（espacioserpositivo.com.ar）。"
       }
     },
     "url": "https://espacioserpositivo.com.ar/",
     "inPortfolio": true,
-    "image": "galeria/fotos/espacio-ser-positivo_1797451754561.jpg",
-    "filename": "espacio-ser-positivo_1797451754561.jpg",
-    "sizeBytes": 124281,
+    "image": "galeria/fotos/proyecto-ser-positivo_1798600001001.jpg",
+    "filename": "proyecto-ser-positivo_1798600001001.jpg",
+    "sizeBytes": 164695,
     "visible": true,
-    "date": "2026-12-16T17:15:23.003Z"
+    "date": "2026-12-31T04:35:00.000Z"
   },
   {
     "id": "1797211303003",
