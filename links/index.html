@@ -1,0 +1,2783 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Hub de Links · GermyCode</title>
+  <meta name="description" content="Panel unificado de links y demos para mostrar desde el celular o escritorio, con favicons y vista previa real al compartir por WhatsApp y redes.">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mis Links">
+  <meta name="robots" content="noindex, nofollow">
+  <script>
+    if (window.location.protocol !== 'file:' && !window.location.pathname.endsWith('/') && !window.location.pathname.includes('.')) {
+      window.location.replace(window.location.pathname + '/' + window.location.search + window.location.hash);
+    }
+  </script>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-192.png">
+  <link rel="icon" type="image/png" href="./icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230284c7'/><path d='M38 62l24-24M44 34h18a12 12 0 0 1 0 24h-6M56 66H38a12 12 0 0 1 0-24h6' fill='none' stroke='white' stroke-width='8' stroke-linecap='round'/></svg>">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: #e0f2fe;
+      --wa: #15803d;
+      --wa-hover: #166534;
+      --wa-soft: #dcfce7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --star: #f59e0b;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.22);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --wa: #22c55e;
+      --wa-hover: #16a34a;
+      --wa-soft: rgba(34, 197, 94, 0.15);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.15);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 22px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      touch-action: manipulation;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+    }
+
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    [data-theme="dark"] .btn-primary { color: #082f49; }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover { border-color: var(--border-strong); }
+
+    .btn-icon {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .btn-icon:hover { color: var(--text); border-color: var(--border-strong); }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #fff;
+    }
+    .btn-wa:hover { background: var(--wa-hover); }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .btn-danger:hover { filter: brightness(0.95); }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      border-radius: 9px;
+    }
+
+    .hide-mobile { display: none; }
+    @media (min-width: 640px) {
+      .hide-mobile { display: inline; }
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Controls Bar */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 240px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-soft);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 36px 10px 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: none;
+      place-items: center;
+      color: var(--text-soft);
+    }
+    .search-clear.visible { display: grid; }
+    .search-clear:hover { background: var(--surface-2); color: var(--text); }
+
+    .view-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .view-btn {
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .view-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .filters-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .filters-row::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.15s;
+    }
+
+    .chip:hover { border-color: var(--border-strong); color: var(--text); }
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    [data-theme="dark"] .chip.active { color: #082f49; }
+
+    .chip-count {
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+    }
+    .chip.active .chip-count {
+      background: rgba(255, 255, 255, 0.25);
+    }
+    [data-theme="dark"] .chip.active .chip-count {
+      background: rgba(8, 47, 73, 0.2);
+    }
+
+    /* Grid Modes */
+    .links-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .links-grid.mode-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .links-grid.mode-whatsapp { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 1040px) {
+      .links-grid.mode-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .links-grid.mode-whatsapp { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .links-grid.mode-compact {
+      gap: 8px;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* Card Style */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow);
+    }
+
+    .card-cover {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.91 / 1;
+      background: linear-gradient(135deg, var(--surface-2), var(--border));
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-cover-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--text-soft);
+      font-size: 0.78rem;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .card-badges-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .cat-pill {
+      pointer-events: auto;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.76);
+      color: #fff;
+      backdrop-filter: blur(6px);
+    }
+
+    .cat-pill-inline {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .fav-btn {
+      pointer-events: auto;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(15, 23, 42, 0.68);
+      color: #e2e8f0;
+      backdrop-filter: blur(6px);
+      transition: transform 0.15s;
+    }
+    .fav-btn:hover { transform: scale(1.08); }
+    .fav-btn.is-fav { color: var(--star); }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .favicon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    .favicon-box img {
+      width: 28px;
+      height: 28px;
+      border-radius: 5px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .card-title-wrap { min-width: 0; flex: 1; }
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-domain {
+      font-size: 0.78rem;
+      color: var(--accent);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+      display: block;
+    }
+
+    .card-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-note {
+      font-size: 0.76rem;
+      color: var(--text-soft);
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 5px 8px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .card-actions {
+      padding: 10px 14px 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .action-grow { flex: 1 1 auto; }
+
+    .card-mini-tools {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+    }
+
+    .icon-tool {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: var(--text-soft);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .icon-tool:hover { color: var(--text); border-color: var(--border-strong); }
+    .icon-tool.danger:hover { color: var(--danger); border-color: var(--danger); background: var(--danger-soft); }
+
+    /* Compact Row Mode */
+    .compact-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    .compact-info {
+      flex: 1 1 140px;
+      min-width: 0;
+    }
+    .compact-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .compact-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .compact-url {
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .compact-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .compact-actions .icon-tool,
+    .compact-actions .btn-sm {
+      width: 32px;
+      height: 32px;
+      min-height: 32px;
+      padding: 0;
+    }
+
+    /* Desktop Browser Tab & Phone Home Screen Simulators */
+    .pc-stage {
+      background: #dee1e6;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      color: #202124;
+    }
+    .pc-stage.pc-dark {
+      background: #202124;
+      color: #e8eaed;
+    }
+    .pc-tabs-bar {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      padding: 8px 10px 0;
+      overflow: hidden;
+    }
+    .pc-win-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      padding: 0 8px 10px 2px;
+    }
+    .pc-win-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: block;
+    }
+    .pc-tab {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 10px 10px 0 0;
+      background: #ffffff;
+      color: #202124;
+      max-width: 240px;
+      min-width: 140px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      box-shadow: 0 -1px 4px rgba(0,0,0,0.08);
+    }
+    .pc-stage.pc-dark .pc-tab {
+      background: #35363a;
+      color: #e8eaed;
+    }
+    .pc-tab.inactive {
+      background: transparent;
+      box-shadow: none;
+      opacity: 0.6;
+      min-width: 90px;
+      max-width: 120px;
+    }
+    .pc-tab-fav {
+      width: 16px;
+      height: 16px;
+      border-radius: 3px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .pc-tab-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+    .pc-address-bar {
+      background: #ffffff;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+    .pc-stage.pc-dark .pc-address-bar {
+      background: #35363a;
+      border-bottom-color: rgba(255,255,255,0.08);
+    }
+    .pc-omnibox {
+      flex: 1;
+      background: #f1f3f4;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      color: #5f6368;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pc-stage.pc-dark .pc-omnibox {
+      background: #202124;
+      color: #bdc1c6;
+    }
+    .pc-compare {
+      display: flex;
+      gap: 12px;
+      padding: 14px;
+      background: var(--surface);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .pc-swatch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+    .pc-swatch.light { background: #ffffff; color: #0f172a; }
+    .pc-swatch.dark { background: #1e293b; color: #f8fafc; }
+    .pc-swatch img { width: 20px; height: 20px; object-fit: contain; border-radius: 4px; }
+
+    /* Mobile Home Screen App Icon Simulator */
+    .phone-stage {
+      background: linear-gradient(155deg, #0f172a 0%, #1e3a5f 50%, #0d9488 100%);
+      border-radius: 24px;
+      padding: 16px 18px 22px;
+      color: #ffffff;
+      border: 3px solid #1e293b;
+      max-width: 340px;
+      margin: 0 auto;
+      box-shadow: var(--shadow);
+    }
+    .phone-stage.wallpaper-light {
+      background: linear-gradient(155deg, #e0f2fe 0%, #f1f5f9 55%, #dbeafe 100%);
+      color: #0f172a;
+      border-color: #cbd5e1;
+    }
+    .phone-status {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 700;
+      opacity: 0.85;
+      margin-bottom: 18px;
+    }
+    .phone-icons-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      justify-items: center;
+    }
+    .phone-app-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: 92px;
+      text-align: center;
+    }
+    .phone-icon-frame {
+      width: 62px;
+      height: 62px;
+      background: transparent;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.28);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    .phone-icon-frame.ios { border-radius: 15px; }
+    .phone-icon-frame.android { border-radius: 50%; }
+    .phone-icon-frame.transparent-bg { background: transparent; box-shadow: none; }
+    .phone-icon-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .phone-app-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.45);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 88px;
+    }
+    .phone-stage.wallpaper-light .phone-app-label { text-shadow: none; }
+    .phone-subtag {
+      font-size: 0.66rem;
+      opacity: 0.75;
+    }
+
+    /* Apps Grid View Mode (all installed icons at once) */
+    .apps-wall {
+      background: linear-gradient(155deg, #0f172a 0%, #1e293b 50%, #134e4a 100%);
+      border-radius: 22px;
+      padding: 22px 16px;
+      border: 1px solid var(--border-strong);
+      color: #ffffff;
+      grid-column: 1 / -1;
+    }
+    .apps-wall-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 20px 12px;
+      justify-items: center;
+      margin-top: 14px;
+    }
+    .apps-wall-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      width: 92px;
+      text-align: center;
+      transition: transform 0.14s;
+    }
+    .apps-wall-item:hover { transform: translateY(-3px); }
+    .apps-wall-item:active { transform: scale(0.95); }
+
+    /* WhatsApp Bubble Grid Mode & Simulator */
+    .wa-stage {
+      background-color: #efeae2;
+      background-image: radial-gradient(rgba(11, 20, 26, 0.06) 1px, transparent 1px);
+      background-size: 16px 16px;
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wa-stage.wa-dark {
+      background-color: #0b141a;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    }
+
+    .wa-bubble {
+      background: #d9fdd3;
+      color: #111b21;
+      border-radius: 10px 0 10px 10px;
+      padding: 6px;
+      box-shadow: 0 1px 2px rgba(11, 20, 26, 0.14);
+      max-width: 100%;
+      width: 100%;
+      align-self: flex-end;
+      position: relative;
+    }
+
+    .wa-stage.wa-dark .wa-bubble {
+      background: #005c4b;
+      color: #e9edef;
+    }
+
+    .wa-preview-box {
+      background: rgba(11, 20, 26, 0.055);
+      border-radius: 7px;
+      overflow: hidden;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .wa-stage.wa-dark .wa-preview-box {
+      background: rgba(0, 0, 0, 0.22);
+    }
+
+    .wa-og-img {
+      width: 100%;
+      aspect-ratio: 1.91 / 1;
+      object-fit: cover;
+      display: block;
+      background: rgba(0,0,0,0.08);
+    }
+
+    .wa-og-meta {
+      padding: 8px 10px;
+    }
+
+    .wa-og-title {
+      font-size: 0.87rem;
+      font-weight: 700;
+      line-height: 1.28;
+      margin-bottom: 3px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .wa-og-desc {
+      font-size: 0.78rem;
+      opacity: 0.82;
+      line-height: 1.32;
+      margin-bottom: 4px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .wa-og-host {
+      font-size: 0.73rem;
+      opacity: 0.65;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .wa-og-host img {
+      width: 13px;
+      height: 13px;
+      border-radius: 2px;
+      object-fit: contain;
+    }
+
+    .wa-msg-text {
+      padding: 2px 6px 4px;
+      font-size: 0.85rem;
+      word-break: break-word;
+    }
+
+    .wa-msg-link {
+      color: #027eb5;
+      text-decoration: underline;
+    }
+    .wa-stage.wa-dark .wa-msg-link {
+      color: #53bdeb;
+    }
+
+    .wa-msg-time {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.68rem;
+      opacity: 0.7;
+      margin-top: 2px;
+    }
+
+    /* Telegram Preview */
+    .tg-stage {
+      background: #0e1621;
+      padding: 16px;
+      border-radius: var(--radius);
+      color: #f5f5f5;
+    }
+
+    .tg-bubble {
+      background: #2b5278;
+      border-radius: 12px 12px 4px 12px;
+      padding: 10px 12px;
+      max-width: 380px;
+      margin-left: auto;
+    }
+
+    .tg-link {
+      color: #6ab3f3;
+      font-size: 0.84rem;
+      word-break: break-all;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .tg-card {
+      border-left: 3px solid #6ab3f3;
+      background: rgba(106, 179, 243, 0.12);
+      border-radius: 0 8px 8px 0;
+      padding: 8px 10px;
+    }
+
+    .tg-site {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #6ab3f3;
+      margin-bottom: 2px;
+    }
+
+    .tg-title { font-size: 0.88rem; font-weight: 700; margin-bottom: 3px; }
+    .tg-desc { font-size: 0.8rem; color: #dbeafe; opacity: 0.9; margin-bottom: 8px; }
+    .tg-img { width: 100%; border-radius: 6px; aspect-ratio: 1.91/1; object-fit: cover; display: block; }
+
+    /* Social Card Preview (X / Facebook) */
+    .social-stage {
+      background: var(--surface-2);
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .social-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .social-img {
+      width: 100%;
+      aspect-ratio: 1.91 / 1;
+      object-fit: cover;
+      display: block;
+      background: var(--surface-2);
+    }
+
+    .social-meta { padding: 12px 14px; }
+    .social-host {
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .social-host img { width: 14px; height: 14px; border-radius: 2px; }
+    .social-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+    .social-desc { font-size: 0.82rem; color: var(--text-muted); }
+
+    /* Diagnostics Pills */
+    .diag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .diag-pill {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .diag-ok { background: var(--wa-soft); color: var(--wa); }
+    .diag-warn { background: var(--warn-soft); color: var(--warn); }
+
+    /* Modal / Drawer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      color: var(--text);
+      width: 100%;
+      max-width: 580px;
+      max-height: 92vh;
+      border-radius: 20px 20px 0 0;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    @media (min-width: 640px) {
+      .modal { border-radius: 18px; }
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-title { font-size: 1.02rem; font-weight: 800; }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-footer {
+      padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      background: var(--surface-2);
+    }
+
+    /* Form Controls */
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field-row { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 520px) {
+      .field-row { grid-template-columns: 1fr 1fr; }
+    }
+
+    .label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .textarea { resize: vertical; min-height: 70px; }
+
+    .url-fetch-row {
+      display: flex;
+      gap: 8px;
+    }
+    .url-fetch-row .input { flex: 1; }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .checkbox-row input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex-shrink: 0;
+      min-height: 44px;
+      align-items: center;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 1 0 auto;
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Mobile FAB */
+    .fab {
+      position: fixed;
+      right: 18px;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      z-index: 40;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.45);
+    }
+    @media (min-width: 640px) {
+      .fab { display: none; }
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text-soft);
+    }
+    .empty-state h3 { color: var(--text); margin: 10px 0 6px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 90;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .helper-text {
+      font-size: 0.76rem;
+      color: var(--text-soft);
+    }
+
+    .spin {
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Hub de Links · GermyCode</div>
+          <div class="brand-sub" id="statsSubtitle">Cargando páginas...</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn btn-icon" id="btnSync" title="Sincronizar / Respaldo (Celular ↔ PC)" aria-label="Sincronizar o respaldar links">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </button>
+        <button class="btn btn-icon" id="btnTheme" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema">
+          <svg id="iconTheme" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+        <button class="btn btn-primary" id="btnAddTop">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span class="hide-mobile">Agregar página</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Controls -->
+    <section class="controls" aria-label="Buscador y filtros">
+      <div class="search-row">
+        <div class="search-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="searchInput" class="search-input" placeholder="Buscar por nombre, dominio, rubro o nota..." autocomplete="off">
+          <button class="search-clear" id="searchClear" aria-label="Limpiar búsqueda">&times;</button>
+        </div>
+
+        <div class="view-switch" role="group" aria-label="Modo de vista">
+          <button class="view-btn active" data-view="cards" title="Vista tarjetas">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            <span>Tarjetas</span>
+          </button>
+          <button class="view-btn" data-view="compact" title="Vista compacta móvil">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+            <span>Lista</span>
+          </button>
+          <button class="view-btn" data-view="whatsapp" title="Ver todos como en WhatsApp">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>WhatsApp</span>
+          </button>
+          <button class="view-btn" data-view="apps" title="Ver cómo quedan instalados como App en el celular">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <span>Apps</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="filters-row" id="filtersRow" role="tablist" aria-label="Categorías"></div>
+    </section>
+
+    <!-- Links List / Grid -->
+    <section id="linksContainer" class="links-grid mode-cards" aria-live="polite"></section>
+  </main>
+
+  <!-- Mobile Floating Action Button -->
+  <button class="fab" id="btnAddFab" aria-label="Agregar nueva página" title="Agregar página">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+  </button>
+
+  <!-- Modal: Add / Edit Link -->
+  <div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="editModalTitle">Agregar página</h2>
+        <button class="btn-icon" data-close="editModal" aria-label="Cerrar">&times;</button>
+      </div>
+      <form id="linkForm" class="modal-body">
+        <input type="hidden" id="fId">
+
+        <div class="field">
+          <label class="label" for="fUrl">URL de la página *</label>
+          <div class="url-fetch-row">
+            <input type="text" inputmode="url" id="fUrl" class="input" placeholder="https://www.ejemplo.com.ar/" required>
+            <button type="button" class="btn btn-secondary" id="btnFetchMeta" title="Leer título, descripción, imagen OG y favicon desde la web">
+              <svg id="fetchIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+              <span>Auto-leer</span>
+            </button>
+          </div>
+          <span class="helper-text" id="fetchStatus">Pegá el link y tocá "Auto-leer" para traer título, descripción, imagen OG y favicon.</span>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="label" for="fTitle">Nombre / Título visible *</label>
+            <input type="text" id="fTitle" class="input" placeholder="Ej: Casa Auxiliadora" required>
+          </div>
+          <div class="field">
+            <label class="label" for="fCategory">Categoría</label>
+            <input type="text" id="fCategory" class="input" list="catSuggestions" placeholder="Clientes, Demos, Propios...">
+            <datalist id="catSuggestions">
+              <option value="Clientes">
+              <option value="Demos">
+              <option value="Propios">
+              <option value="Herramientas">
+            </datalist>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="fOgTitle">Título al compartir (og:title)</label>
+          <input type="text" id="fOgTitle" class="input" placeholder="Si se deja vacío usa el nombre principal">
+        </div>
+
+        <div class="field">
+          <label class="label" for="fDesc">Descripción al compartir (og:description)</label>
+          <textarea id="fDesc" class="textarea" placeholder="Resumen que aparece debajo del título en WhatsApp y redes..."></textarea>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="label" for="fOgImage">Imagen al compartir (og:image URL)</label>
+            <input type="text" inputmode="url" id="fOgImage" class="input" placeholder="https://.../og-image.jpg">
+          </div>
+          <div class="field">
+            <label class="label" for="fFavicon">Favicon navegador (pestaña PC)</label>
+            <input type="text" inputmode="url" id="fFavicon" class="input" placeholder="Auto-detectado o data:image/svg+xml">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="label" for="fAppIcon">Ícono App instalada (Celular / PWA)</label>
+            <input type="text" inputmode="url" id="fAppIcon" class="input" placeholder="apple-touch-icon.png o icon-192.png">
+          </div>
+          <div class="field">
+            <label class="label" for="fAppName">Nombre corto de App (short_name)</label>
+            <input type="text" id="fAppName" class="input" placeholder="Ej: GermyCode, Super DONAL">
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="fNote">Nota privada (solo para vos)</label>
+          <input type="text" id="fNote" class="input" placeholder="Ej: Ideal para mostrar a almacenes o ferreterías">
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="fFav">
+          <span>Marcar como favorito (aparece destacado)</span>
+        </label>
+      </form>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close="editModal">Cancelar</button>
+        <button type="submit" form="linkForm" class="btn btn-primary">Guardar página</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Share Preview Simulator -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="previewModalTitle">Cómo se ve al compartir</h2>
+        <button class="btn-icon" data-close="previewModal" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-platform="whatsapp">WhatsApp</button>
+          <button class="tab-btn" data-platform="pc">Pestaña PC</button>
+          <button class="tab-btn" data-platform="app">App Celular</button>
+          <button class="tab-btn" data-platform="telegram">Telegram</button>
+          <button class="tab-btn" data-platform="social">X / FB</button>
+        </div>
+
+        <div id="previewStage"></div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <label class="checkbox-row" id="waDarkToggleWrap" style="font-size:0.8rem;">
+            <input type="checkbox" id="waDarkToggle">
+            <span id="waDarkToggleLabel">Modo oscuro</span>
+          </label>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnRefreshPreviewMeta">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+            <span>Actualizar OG en vivo</span>
+          </button>
+        </div>
+
+        <div id="previewDiagnostics" class="diag-list"></div>
+      </div>
+      <div class="modal-footer" style="justify-content: space-between; flex-wrap: wrap;">
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="btnPreviewCopy">Copiar link</button>
+          <a href="#" target="_blank" rel="noopener" class="btn btn-wa btn-sm" id="btnPreviewWa">Enviar por WhatsApp</a>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" data-close="previewModal">Listo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Sync & Backup -->
+  <div class="modal-backdrop" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="syncModalTitle">Sincronizar Celular ↔ PC</h2>
+        <button class="btn-icon" data-close="syncModal" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="helper-text" style="font-size:0.85rem;">
+          Tus links se guardan automáticamente en este navegador. Para pasar tu lista entre el celular y la compu, podés exportar/importar un archivo JSON o copiar y pegar el código rápido.
+        </p>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" id="btnExportJson">Descargar respaldo (.json)</button>
+          <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+            Importar archivo (.json)
+            <input type="file" id="fileImportJson" accept=".json,application/json" style="display:none;">
+          </label>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnCopySyncCode">Copiar código rápido</button>
+        </div>
+
+        <div class="field">
+          <label class="label" for="syncTextarea">Pegar código o JSON para importar</label>
+          <textarea id="syncTextarea" class="textarea" rows="4" placeholder="Pegá aquí el JSON o código copiado desde otro dispositivo..."></textarea>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" id="btnImportText">Importar (combinar)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnReplaceText">Importar (reemplazar todo)</button>
+        </div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:4px 0;">
+
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <span class="helper-text">¿Querés volver a los 10 links iniciales de GermyCode?</span>
+          <button type="button" class="btn btn-danger btn-sm" id="btnResetDefaults">Restaurar iniciales</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close="syncModal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'germycode_hub_links_v1';
+      const THEME_KEY = 'germycode_hub_theme';
+      const VIEW_KEY = 'germycode_hub_view';
+
+      const DEFAULT_LINKS = [
+        {
+          id: 'gc-main',
+          title: 'GermyCode — Sitio Principal',
+          url: 'https://www.germycode.com.ar/',
+          category: 'Propios',
+          ogTitle: 'GermyCode | Diseño Web Profesional en Burzaco y Zona Sur',
+          description: 'Diseño web en Burzaco y Zona Sur. Webs ultra rápidas, tiendas y landing pages para negocios locales con WhatsApp directo y SEO local.',
+          ogImage: 'https://www.germycode.com.ar/assets/og-cover.jpg',
+          favicon: 'https://www.germycode.com.ar/assets/favicon-32x32.png',
+          appIcon: 'https://www.germycode.com.ar/assets/android-chrome-192x192.png',
+          appIconIos: 'https://www.germycode.com.ar/assets/apple-touch-icon.png',
+          appName: 'GermyCode',
+          note: 'Portfolio principal (ES/EN/ZH) + galería + demos',
+          favorite: true
+        },
+        {
+          id: 'cli-auxiliadora',
+          title: 'Ferretería Casa Auxiliadora',
+          url: 'https://www.casaauxiliadora.com.ar/',
+          category: 'Clientes',
+          ogTitle: 'Casa Auxiliadora | Ferretería y Pinturería en Burzaco',
+          description: 'Ferretería en Burzaco: pinturería, sanitarios, electricidad y más en Pedro Goyena 892. Envíos sin cargo en Zona Sur y consultas por WhatsApp.',
+          ogImage: 'https://www.casaauxiliadora.com.ar/assets/og-cover.jpg',
+          favicon: 'https://www.casaauxiliadora.com.ar/assets/favicon-32x32.png',
+          appIcon: 'https://www.casaauxiliadora.com.ar/assets/android-chrome-192x192.png',
+          appIconIos: 'https://www.casaauxiliadora.com.ar/assets/apple-touch-icon.png',
+          appName: 'Casa Auxiliadora',
+          note: 'Cliente real en producción · Ferretería y pinturería',
+          favorite: true
+        },
+        {
+          id: 'cli-superdonal',
+          title: 'Super DONAL (Burzaco)',
+          url: 'https://superdonal.pages.dev/',
+          category: 'Clientes',
+          ogTitle: 'Super DONAL | Ofertas y Almacén en Burzaco',
+          description: 'Mirá el folleto de ofertas vigentes en Pedro Goyena 964, Burzaco. Almacén, bebidas, fiambrería, limpieza y carnicería.',
+          ogImage: 'https://superdonal.pages.dev/assets/og-image.jpg',
+          favicon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='6' y='6' width='88' height='88' rx='20' fill='%230f3d91' stroke='%23facc15' stroke-width='6'/><text x='50' y='66' font-size='44' text-anchor='middle' fill='%23facc15' font-family='sans-serif' font-weight='bold'>SD</text></svg>",
+          appIcon: 'https://superdonal.pages.dev/assets/icon-192.png',
+          appIconIos: 'https://superdonal.pages.dev/assets/apple-touch-icon.png',
+          appName: 'Super DONAL',
+          note: 'Folleto digital con zoom + 74 ofertas + FotoApp',
+          favorite: true
+        },
+        {
+          id: 'cli-7colores',
+          title: 'Siete Colores — Equipo Terapéutico',
+          url: 'https://www.equipo7colores.com.ar/',
+          category: 'Clientes',
+          ogTitle: 'Siete Colores | Equipo Terapéutico en Burzaco y Zona Sur',
+          description: 'Equipo terapéutico en Burzaco para infancias y adultos. Terapia ocupacional, fonoaudiología y psicología con CUD. Solicitá tu entrevista por WhatsApp.',
+          ogImage: 'https://equipo7colores.com.ar/assets/og-image.jpg',
+          favicon: 'https://www.equipo7colores.com.ar/assets/apple-touch-icon.png',
+          appIcon: 'https://www.equipo7colores.com.ar/assets/apple-touch-icon.png',
+          appIconIos: 'https://www.equipo7colores.com.ar/assets/apple-touch-icon.png',
+          appName: 'Siete Colores',
+          note: 'Cliente real en producción · Salud / Consultorios',
+          favorite: true
+        },
+        {
+          id: 'cli-serpositivo',
+          title: 'Espacio Ser Positivo',
+          url: 'https://serpositivo.pages.dev/',
+          category: 'Clientes',
+          ogTitle: 'Ser Positivo | Espacio Interdisciplinario para la Salud en Adrogué',
+          description: 'Psicología, psicopedagogía, fonoaudiología, terapia ocupacional, musicoterapia, estimulación temprana, pediatría y ADOS-2/ADI-R. Dos sedes en Adrogué.',
+          ogImage: 'https://serpositivo.pages.dev/assets/og-image.png',
+          favicon: 'https://serpositivo.pages.dev/assets/favicon-64.png',
+          appIcon: 'https://serpositivo.pages.dev/assets/apple-touch-icon.png',
+          appIconIos: 'https://serpositivo.pages.dev/assets/apple-touch-icon.png',
+          appName: 'Ser Positivo',
+          note: 'Producción en Cloudflare Pages · Salud en Adrogué',
+          favorite: false
+        },
+        {
+          id: 'demo-panaderia',
+          title: 'Demo · Panadería El Maná',
+          url: 'https://www.germycode.com.ar/demos/panaderia-el-mana/',
+          category: 'Demos',
+          ogTitle: 'Panadería El Maná | Pan y Facturas Artesanales en Burzaco',
+          description: 'Horneado fresco todos los días desde las 06:30 hs en Burzaco. Consultá especialidades y encargá directo por WhatsApp.',
+          ogImage: 'https://www.germycode.com.ar/demos/panaderia-el-mana/assets/og-image.jpg',
+          favicon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%239a3412'/><text x='50' y='66' font-size='48' text-anchor='middle' fill='white' font-family='system-ui,sans-serif' font-weight='800'>EM</text></svg>",
+          appIcon: 'https://www.germycode.com.ar/demos/panaderia-el-mana/assets/apple-touch-icon.png',
+          appIconIos: 'https://www.germycode.com.ar/demos/panaderia-el-mana/assets/apple-touch-icon.png',
+          appName: 'El Maná',
+          note: 'Paquete 1 · Landing Page Vendedora',
+          favorite: false
+        },
+        {
+          id: 'demo-almacen',
+          title: 'Demo · Almacén Doña Rosa (Catálogo)',
+          url: 'https://www.germycode.com.ar/demos/almacen-dona-rosa/',
+          category: 'Demos',
+          ogTitle: 'Almacén Doña Rosa | Catálogo y Ofertas en Burzaco',
+          description: 'Despensa, lácteos, bebidas, verduras y limpieza con precios actualizados y pedidos rápidos por WhatsApp.',
+          ogImage: 'https://www.germycode.com.ar/demos/almacen-dona-rosa/assets/og-image.jpg',
+          favicon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2315803d'/><text x='50' y='66' font-size='48' text-anchor='middle' fill='white' font-family='system-ui,sans-serif' font-weight='800'>DR</text></svg>",
+          appIcon: 'https://www.germycode.com.ar/demos/almacen-dona-rosa/assets/apple-touch-icon.png',
+          appIconIos: 'https://www.germycode.com.ar/demos/almacen-dona-rosa/assets/apple-touch-icon.png',
+          appName: 'Doña Rosa',
+          note: 'Paquete 2 · Catálogo que Consulta por WhatsApp',
+          favorite: false
+        },
+        {
+          id: 'demo-tienda',
+          title: 'Demo · Almacén Doña Rosa (Tienda)',
+          url: 'https://www.germycode.com.ar/demos/almacen-dona-rosa-tienda/',
+          category: 'Demos',
+          ogTitle: 'Almacén Doña Rosa · Tienda Online en Burzaco',
+          description: 'Armá tu carrito, aplicá cupón BARRIO10 y pagá con Mercado Pago, transferencia o efectivo.',
+          ogImage: 'https://www.germycode.com.ar/demos/almacen-dona-rosa-tienda/assets/og-image.jpg',
+          favicon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2314532d'/><text x='50' y='66' font-size='46' text-anchor='middle' fill='white' font-family='system-ui,sans-serif' font-weight='800'>DR</text></svg>",
+          appIcon: 'https://www.germycode.com.ar/demos/almacen-dona-rosa-tienda/assets/apple-touch-icon.png',
+          appIconIos: 'https://www.germycode.com.ar/demos/almacen-dona-rosa-tienda/assets/apple-touch-icon.png',
+          appName: 'Tienda DR',
+          note: 'Paquete 4 · Tienda E-Commerce + Checkout + Admin',
+          favorite: false
+        },
+        {
+          id: 'demo-salud',
+          title: 'Demo · Centro Integral Salud Sur',
+          url: 'https://www.germycode.com.ar/demos/centro-salud-sur/',
+          category: 'Demos',
+          ogTitle: 'Centro Integral Salud Sur | Consultorios en Burzaco',
+          description: 'Equipo con Matrícula Nacional y Provincial habilitante. Solicitá turno presencial u online en Burzaco.',
+          ogImage: 'https://www.germycode.com.ar/demos/centro-salud-sur/assets/og-image.jpg',
+          favicon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f4c81'/><text x='50' y='66' font-size='44' text-anchor='middle' fill='white' font-family='system-ui,sans-serif' font-weight='800'>SS</text></svg>",
+          appIcon: 'https://www.germycode.com.ar/demos/centro-salud-sur/assets/apple-touch-icon.png',
+          appIconIos: 'https://www.germycode.com.ar/demos/centro-salud-sur/assets/apple-touch-icon.png',
+          appName: 'Salud Sur',
+          note: 'Paquete 3 · Turnos + Profesionales + Galería FotoApp',
+          favorite: false
+        },
+        {
+          id: 'demo-antes-despues',
+          title: 'Demo · Antes y Después de tu Negocio',
+          url: 'https://www.germycode.com.ar/demos/antes-despues-tu-negocio/',
+          category: 'Demos',
+          ogTitle: 'Antes y Después | Tu negocio hoy vs. Estándar GermyCode',
+          description: 'Comparativa interactiva y autodiagnóstico gratuito para comercios y profesionales de Zona Sur.',
+          ogImage: 'https://www.germycode.com.ar/demos/antes-despues-tu-negocio/assets/og-image.jpg',
+          favicon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230284c7'/><text x='50' y='66' font-size='44' text-anchor='middle' fill='white' font-family='system-ui,sans-serif' font-weight='900'>GC</text></svg>",
+          appIcon: 'https://www.germycode.com.ar/demos/antes-despues-tu-negocio/assets/apple-touch-icon.png',
+          appIconIos: 'https://www.germycode.com.ar/demos/antes-despues-tu-negocio/assets/apple-touch-icon.png',
+          appName: 'Antes/Después',
+          note: 'Herramienta comercial de cierre y diagnóstico',
+          favorite: true
+        },
+        {
+          id: 'tool-agenda',
+          title: 'Agenda GermyCode (Clientes)',
+          url: 'https://germycode-agenda.netlify.app/',
+          category: 'Herramientas',
+          ogTitle: 'GermyCode — Agenda y Gestión de Clientes',
+          description: 'Panel privado de agenda, seguimiento de clientes y tareas conectado al workspace de GermyCode.',
+          ogImage: '',
+          favicon: 'https://germycode-agenda.netlify.app/icon.svg',
+          appIcon: 'https://germycode-agenda.netlify.app/icon.svg',
+          appIconIos: 'https://germycode-agenda.netlify.app/icon.svg',
+          appName: 'Agenda GC',
+          note: 'App privada en Netlify · Gestión diaria de clientes',
+          favorite: true
+        },
+        {
+          id: 'tool-impriweb-panel',
+          title: 'ImpriWeb — Panel de Control',
+          url: 'https://copyshop-xi.vercel.app/',
+          category: 'Herramientas',
+          ogTitle: 'Panel de Control - ImpriWeb',
+          description: 'Panel operativo de recepción, producción, monitor y caja para centros de copiado ImpriWeb.',
+          ogImage: 'https://copyshop-xi.vercel.app/impriweb_logo.png',
+          favicon: 'https://copyshop-xi.vercel.app/impriweb_icono.png',
+          appIcon: 'https://copyshop-xi.vercel.app/impriweb_icono.png',
+          appIconIos: 'https://copyshop-xi.vercel.app/impriweb_icono.png',
+          appName: 'ImpriWeb Panel',
+          note: 'Panel administrativo CopyShop / ImpriWeb',
+          favorite: false
+        },
+        {
+          id: 'tool-impriweb-pedidos',
+          title: 'ImpriWeb — Pedidos Online',
+          url: 'https://copyshop-xi.vercel.app/impriweb.html',
+          category: 'Herramientas',
+          ogTitle: 'ImpriWeb - Pedidos Online',
+          description: 'Interfaz de cliente para enviar archivos e impresiones online en CopyShop / ImpriWeb.',
+          ogImage: 'https://copyshop-xi.vercel.app/impriweb_logo.png',
+          favicon: 'https://copyshop-xi.vercel.app/impriweb_icono.png',
+          appIcon: 'https://copyshop-xi.vercel.app/impriweb_icono.png',
+          appIconIos: 'https://copyshop-xi.vercel.app/impriweb_icono.png',
+          appName: 'ImpriWeb',
+          note: 'Vista cliente para pedidos de impresión online',
+          favorite: false
+        },
+        {
+          id: 'tool-qr-app',
+          title: 'QR & Barcode Pro (TownShop)',
+          url: 'https://townshop-one.vercel.app/qr-app.html',
+          category: 'Herramientas',
+          ogTitle: 'QR & Barcode Pro - Lector y Generador',
+          description: 'Lector y generador profesional de códigos QR y códigos de barras desde el celular o PC.',
+          ogImage: '',
+          favicon: 'https://townshop-one.vercel.app/favicon.svg',
+          appIcon: 'https://townshop-one.vercel.app/favicon.svg',
+          appIconIos: 'https://townshop-one.vercel.app/favicon.svg',
+          appName: 'QR App',
+          note: 'Herramienta TownShop · Lector y generador QR/Barcode',
+          favorite: false
+        },
+        {
+          id: 'tool-generador-qr',
+          title: 'Generador de Códigos QR (TownShop)',
+          url: 'https://townshop-one.vercel.app/generador-qr.html',
+          category: 'Herramientas',
+          ogTitle: 'Generador de Códigos QR',
+          description: 'Generador rápido de códigos QR listos para descargar e imprimir para comercios locales.',
+          ogImage: '',
+          favicon: 'https://townshop-one.vercel.app/favicon.svg',
+          appIcon: 'https://townshop-one.vercel.app/favicon.svg',
+          appIconIos: 'https://townshop-one.vercel.app/favicon.svg',
+          appName: 'Generador QR',
+          note: 'Herramienta TownShop · QR rápido para comercios',
+          favorite: false
+        },
+        {
+          id: 'tool-db-productos',
+          title: 'DB Productos — Inventario Inteligente',
+          url: 'https://townshop-one.vercel.app/db-productos/app-productos.html',
+          category: 'Herramientas',
+          ogTitle: 'Inventario Inteligente - ABM Catálogo Local (IndexedDB)',
+          description: 'ABM de catálogo de productos local con IndexedDB para carga, búsqueda y exportación.',
+          ogImage: '',
+          favicon: 'https://townshop-one.vercel.app/favicon.svg',
+          appIcon: 'https://townshop-one.vercel.app/favicon.svg',
+          appIconIos: 'https://townshop-one.vercel.app/favicon.svg',
+          appName: 'DB Productos',
+          note: 'Herramienta TownShop · Base de datos de productos',
+          favorite: false
+        },
+        {
+          id: 'tool-fotoapp-gc',
+          title: 'FotoApp — GermyCode',
+          url: 'https://www.germycode.com.ar/fotoapp.html',
+          category: 'Herramientas',
+          ogTitle: 'GermyCode · Foto App',
+          description: 'Publicador rápido de fotos y trabajos en la galería de GermyCode desde el celular.',
+          ogImage: 'https://www.germycode.com.ar/assets/og-cover.jpg',
+          favicon: 'https://www.germycode.com.ar/assets/favicon-32x32.png',
+          appIcon: 'https://www.germycode.com.ar/assets/apple-touch-icon.png',
+          appIconIos: 'https://www.germycode.com.ar/assets/apple-touch-icon.png',
+          appName: 'FotoApp GC',
+          note: 'Subida directa de capturas a la galería de GermyCode',
+          favorite: true
+        },
+        {
+          id: 'tool-fotoapp-donal',
+          title: 'FotoApp — Super DONAL',
+          url: 'https://superdonal.pages.dev/fotoapp.html',
+          category: 'Herramientas',
+          ogTitle: 'Super DONAL · Foto App',
+          description: 'Publicador de ofertas y fotos del día en Super DONAL (Burzaco) con clave PIN.',
+          ogImage: 'https://superdonal.pages.dev/assets/og-image.jpg',
+          favicon: 'https://superdonal.pages.dev/assets/apple-touch-icon.png',
+          appIcon: 'https://superdonal.pages.dev/assets/icon-192.png',
+          appIconIos: 'https://superdonal.pages.dev/assets/apple-touch-icon.png',
+          appName: 'FotoApp DONAL',
+          note: 'Carga rápida de ofertas en Cloudflare Pages (con PIN)',
+          favorite: false
+        }
+      ];
+
+      // State
+      let links = loadLinks();
+      let activeFilter = 'Todos';
+      let searchQuery = '';
+      let viewMode = localStorage.getItem(VIEW_KEY) || 'cards';
+      let currentPreviewId = null;
+      let currentPreviewPlatform = 'whatsapp';
+
+      // Elements
+      const elContainer = document.getElementById('linksContainer');
+      const elFilters = document.getElementById('filtersRow');
+      const elStats = document.getElementById('statsSubtitle');
+      const elSearch = document.getElementById('searchInput');
+      const elSearchClear = document.getElementById('searchClear');
+      const elToast = document.getElementById('toast');
+
+      // Official WhatsApp Logo SVG (complete icon)
+      const WA_SVG = '<svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2.6C8.6 2.6 2.6 8.6 2.6 16c0 2.4.6 4.7 1.8 6.7L2.5 29.5l7-1.8c2 1.1 4.2 1.7 6.5 1.7 7.4 0 13.4-6 13.4-13.4S23.4 2.6 16 2.6zm0 24.5c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-4.2 1.1 1.1-4.1-.3-.4c-1.1-1.8-1.7-3.8-1.7-5.9 0-6.2 5.1-11.3 11.3-11.3 3 0 5.8 1.2 8 3.3 2.1 2.1 3.3 5 3.3 8 0 6.2-5.1 11.1-11.3 11.1zm6.2-8.4c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7.2-.2.3-.4.5-.6.2-.2.2-.3.3-.6.1-.2.1-.4 0-.6-.1-.2-.8-1.9-1.1-2.6-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.2-.6-.4z"/></svg>';
+
+      // Helpers
+      function loadLinks() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return DEFAULT_LINKS.map(x => ({ ...x }));
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            const defMap = new Map(DEFAULT_LINKS.map(d => [d.id, d]));
+            let changed = false;
+            const migrated = parsed.map(item => {
+              const def = defMap.get(item.id);
+              if (def) {
+                const next = { ...item };
+                // Sync authentic browser favicon & PWA app icons for built-in items
+                if (!next.appIcon && def.appIcon) { next.appIcon = def.appIcon; changed = true; }
+                if (!next.appIconIos && def.appIconIos) { next.appIconIos = def.appIconIos; changed = true; }
+                if (!next.appName && def.appName) { next.appName = def.appName; changed = true; }
+                if (!next.favicon || next.favicon.includes('logo-horizontal') || (def.favicon.startsWith('data:image/svg+xml') && next.favicon.endsWith('apple-touch-icon.png'))) {
+                  next.favicon = def.favicon;
+                  changed = true;
+                }
+                return next;
+              }
+              return item;
+            });
+            const existingIds = new Set(migrated.map(x => x.id));
+            DEFAULT_LINKS.forEach(def => {
+              if (!existingIds.has(def.id)) {
+                migrated.push({ ...def });
+                changed = true;
+              }
+            });
+            if (changed) {
+              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated)); } catch {}
+            }
+            return migrated;
+          }
+        } catch (e) {}
+        return DEFAULT_LINKS.map(x => ({ ...x }));
+      }
+
+      function saveLinks() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(links));
+        } catch (e) {
+          showToast('No se pudo guardar en almacenamiento local');
+        }
+      }
+
+      function normalizeUrl(raw) {
+        const s = (raw || '').trim();
+        if (!s) return '';
+        if (/^https?:\/\//i.test(s)) return s;
+        return 'https://' + s;
+      }
+
+      function getHostname(url) {
+        try {
+          return new URL(normalizeUrl(url)).hostname.replace(/^www\./, '');
+        } catch {
+          return url || '';
+        }
+      }
+
+      function getFaviconCandidates(item) {
+        const list = [];
+        const add = (u) => { if (u && !list.includes(u)) list.push(u); };
+        if (item.favicon && item.favicon.trim()) add(item.favicon.trim());
+        try {
+          const parsed = new URL(normalizeUrl(item.url));
+          const origin = parsed.origin;
+          const host = parsed.hostname;
+          // Base directory of the page (handles subpath demos like /demos/panaderia-el-mana/)
+          let dirPath = parsed.pathname;
+          if (!dirPath.endsWith('/')) {
+            const lastSlash = dirPath.lastIndexOf('/');
+            dirPath = lastSlash >= 0 ? dirPath.slice(0, lastSlash + 1) : '/';
+          }
+          const base = origin + dirPath;
+
+          // Try standard assets/ paths relative to the page first (GermyCode convention)
+          add(base + 'assets/apple-touch-icon.png');
+          add(base + 'assets/favicon-64.png');
+          add(base + 'assets/favicon-32x32.png');
+          add(base + 'assets/favicon.ico');
+          if (base !== origin + '/') {
+            add(origin + '/assets/apple-touch-icon.png');
+            add(origin + '/assets/favicon-32x32.png');
+          }
+          add(origin + '/favicon.ico');
+          if (host) {
+            add('https://icons.duckduckgo.com/ip3/' + encodeURIComponent(host) + '.ico');
+            add('https://www.google.com/s2/favicons?domain=' + encodeURIComponent(host) + '&sz=64');
+          }
+        } catch {}
+        return list;
+      }
+
+      function colorForString(str) {
+        const palette = ['#0284c7', '#2563eb', '#7c3aed', '#0d9488', '#15803d', '#d97706', '#e11d48', '#4f46e5'];
+        let h = 0;
+        for (let i = 0; i < (str || '').length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
+        return palette[h % palette.length];
+      }
+
+      function escHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function buildFaviconHtml(item) {
+        const candidates = getFaviconCandidates(item);
+        const letter = escHtml((item.title || getHostname(item.url) || '?').trim().charAt(0).toUpperCase());
+        const bg = colorForString(item.title || item.url);
+        if (!candidates.length) {
+          return `<div class="favicon-box" style="background:${bg}">${letter}</div>`;
+        }
+        const encList = escHtml(JSON.stringify(candidates));
+        return `<div class="favicon-box" data-fallback-letter="${letter}" data-fallback-bg="${bg}">
+          <img src="${escHtml(candidates[0])}" alt="" loading="lazy" data-fallbacks="${encList}" data-fb-idx="0" onerror="window.__fbFavicon(this)">
+        </div>`;
+      }
+
+      window.__fbFavicon = function (img) {
+        try {
+          const list = JSON.parse(img.getAttribute('data-fallbacks') || '[]');
+          const next = Number(img.getAttribute('data-fb-idx') || '0') + 1;
+          if (next < list.length) {
+            img.setAttribute('data-fb-idx', String(next));
+            img.src = list[next];
+            return;
+          }
+        } catch {}
+        const box = img.parentElement;
+        if (box) {
+          box.style.background = box.getAttribute('data-fallback-bg') || '#0284c7';
+          box.textContent = box.getAttribute('data-fallback-letter') || 'L';
+        }
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        elToast.textContent = msg;
+        elToast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => elToast.classList.remove('show'), 2400);
+      }
+
+      function getWaShareUrl(item) {
+        const text = `${item.title}\n${item.url}`;
+        return 'https://wa.me/?text=' + encodeURIComponent(text);
+      }
+
+      async function copyText(text, label) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(label || 'Copiado al portapapeles');
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(label || 'Copiado al portapapeles');
+        }
+      }
+
+      async function nativeShare(item) {
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: item.ogTitle || item.title,
+              text: item.description || item.title,
+              url: item.url
+            });
+            return;
+          } catch (e) {
+            if (e && e.name === 'AbortError') return;
+          }
+        }
+        window.open(getWaShareUrl(item), '_blank', 'noopener');
+      }
+
+      // Metadata fetcher (Microlink public API with graceful fallback)
+      async function fetchRemoteMetadata(rawUrl) {
+        const url = normalizeUrl(rawUrl);
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 9000);
+        try {
+          const resp = await fetch('https://api.microlink.io/?url=' + encodeURIComponent(url), {
+            signal: controller.signal
+          });
+          clearTimeout(timer);
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const json = await resp.json();
+          if (json && json.status === 'success' && json.data) {
+            const d = json.data;
+            return {
+              ok: true,
+              title: d.title || '',
+              description: d.description || '',
+              ogImage: (d.image && d.image.url) || '',
+              favicon: (d.logo && d.logo.url) || ''
+            };
+          }
+          return { ok: false };
+        } catch (err) {
+          clearTimeout(timer);
+          return { ok: false, error: err && err.message };
+        }
+      }
+
+      // Filtering
+      function getCategories() {
+        const counts = new Map();
+        links.forEach(item => {
+          const cat = (item.category || 'Sin categoría').trim();
+          counts.set(cat, (counts.get(cat) || 0) + 1);
+        });
+        return Array.from(counts.entries());
+      }
+
+      function getFilteredLinks() {
+        const q = searchQuery.trim().toLowerCase();
+        return links.filter(item => {
+          if (activeFilter === 'Favoritos' && !item.favorite) return false;
+          if (activeFilter !== 'Todos' && activeFilter !== 'Favoritos') {
+            if ((item.category || 'Sin categoría').trim() !== activeFilter) return false;
+          }
+          if (!q) return true;
+          const hay = [item.title, item.ogTitle, item.url, item.description, item.category, item.note]
+            .join(' ')
+            .toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      // Render Filters
+      function renderFilters() {
+        const favCount = links.filter(x => x.favorite).length;
+        const cats = getCategories();
+        const chips = [
+          { key: 'Todos', label: 'Todos', count: links.length },
+          { key: 'Favoritos', label: '★ Favoritos', count: favCount },
+          ...cats.map(([name, count]) => ({ key: name, label: name, count }))
+        ];
+
+        if (!chips.some(c => c.key === activeFilter)) activeFilter = 'Todos';
+
+        elFilters.innerHTML = chips.map(c => `
+          <button class="chip ${activeFilter === c.key ? 'active' : ''}" data-cat="${escHtml(c.key)}" role="tab" aria-selected="${activeFilter === c.key}">
+            <span>${escHtml(c.label)}</span>
+            <span class="chip-count">${c.count}</span>
+          </button>
+        `).join('');
+      }
+
+      // Render WhatsApp Bubble HTML (reused in grid mode and preview modal)
+      function renderWhatsAppBubble(item, darkWa) {
+        const ogTitle = item.ogTitle || item.title;
+        const ogDesc = item.description || '';
+        const host = getHostname(item.url);
+        const favCandidates = getFaviconCandidates(item);
+        const favImg = favCandidates[0] ? `<img src="${escHtml(favCandidates[0])}" alt="" onerror="this.style.display='none'">` : '';
+        const now = new Date();
+        const hhmm = now.toTimeString().slice(0, 5);
+
+        return `
+          <div class="wa-stage ${darkWa ? 'wa-dark' : ''}">
+            <div class="wa-bubble">
+              <a class="wa-preview-box" href="${escHtml(item.url)}" target="_blank" rel="noopener">
+                ${item.ogImage ? `<img class="wa-og-img" src="${escHtml(item.ogImage)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ''}
+                <div class="wa-og-meta">
+                  <div class="wa-og-title">${escHtml(ogTitle)}</div>
+                  ${ogDesc ? `<div class="wa-og-desc">${escHtml(ogDesc)}</div>` : ''}
+                  <div class="wa-og-host">${favImg}<span>${escHtml(host)}</span></div>
+                </div>
+              </a>
+              <div class="wa-msg-text">
+                <a class="wa-msg-link" href="${escHtml(item.url)}" target="_blank" rel="noopener">${escHtml(item.url)}</a>
+                <div class="wa-msg-time">
+                  <span>${hhmm}</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#53bdeb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="1 13 6 18 15 7"/><polyline points="8 13 13 18 22 7"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Main Render
+      function render() {
+        renderFilters();
+        const list = getFilteredLinks();
+        elStats.textContent = `${links.length} ${links.length === 1 ? 'página' : 'páginas'} guardadas` + (list.length !== links.length ? ` · mostrando ${list.length}` : '');
+
+        // Update view switch buttons
+        document.querySelectorAll('.view-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.view === viewMode);
+        });
+
+        elContainer.className = 'links-grid mode-' + viewMode;
+
+        if (!list.length) {
+          elContainer.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1;">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <h3>No hay páginas para mostrar</h3>
+              <p>Probá con otro filtro o agregá un nuevo link con el botón "+ Agregar página".</p>
+            </div>
+          `;
+          return;
+        }
+
+        if (viewMode === 'apps') {
+          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          elContainer.innerHTML = `
+            <div class="apps-wall" style="${isDark ? '' : 'background:linear-gradient(155deg,#e0f2fe 0%,#f1f5f9 55%,#dbeafe 100%);color:#0f172a;'}">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <div>
+                  <div style="font-weight:800; font-size:0.95rem;">Vista de Apps Instaladas (Pantalla de Inicio)</div>
+                  <div style="font-size:0.78rem; opacity:0.78;">Tocá cualquier ícono para inspeccionar Android, iOS, pestaña PC y WhatsApp.</div>
+                </div>
+              </div>
+              <div class="apps-wall-grid">
+                ${list.map(item => {
+                  const iconSrc = item.appIcon || item.appIconIos || getFaviconCandidates(item)[0] || '';
+                  const shortName = item.appName || item.title.replace(/^Demo\s*·\s*/i, '').slice(0, 14);
+                  return `
+                    <div class="apps-wall-item" data-id="${escHtml(item.id)}" data-act="preview-app" title="Verificar ${escHtml(item.title)}">
+                      <div class="phone-icon-frame ios">
+                        <img src="${escHtml(iconSrc)}" alt="${escHtml(shortName)}" loading="lazy" onerror="this.src='${escHtml(getFaviconCandidates(item)[0] || '')}'">
+                      </div>
+                      <span class="phone-app-label" style="${isDark ? '' : 'text-shadow:none;'}">${escHtml(shortName)}</span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (viewMode === 'compact') {
+          elContainer.innerHTML = list.map(item => `
+            <article class="compact-row" data-id="${escHtml(item.id)}">
+              ${buildFaviconHtml(item)}
+              <div class="compact-info">
+                <div class="compact-top">
+                  <a href="${escHtml(item.url)}" target="_blank" rel="noopener" class="compact-title">${escHtml(item.title)}</a>
+                  <span class="cat-pill-inline">${escHtml(item.category || 'General')}</span>
+                </div>
+                <div class="compact-url">${escHtml(getHostname(item.url))}</div>
+              </div>
+              <div class="compact-actions">
+                <button class="icon-tool" data-act="preview" title="Ver cómo se comparte" aria-label="Vista previa al compartir">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+                <button class="icon-tool" data-act="copy" title="Copiar link" aria-label="Copiar link">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+                <button class="btn btn-wa btn-sm" data-act="share" title="Compartir" aria-label="Compartir por WhatsApp">
+                  ${WA_SVG}
+                </button>
+                <button class="icon-tool" data-act="edit" title="Editar" aria-label="Editar">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                </button>
+              </div>
+            </article>
+          `).join('');
+          return;
+        }
+
+        if (viewMode === 'whatsapp') {
+          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          elContainer.innerHTML = list.map(item => `
+            <article class="card" data-id="${escHtml(item.id)}">
+              <div style="padding:10px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; border-bottom:1px solid var(--border);">
+                <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+                  ${buildFaviconHtml(item)}
+                  <div style="min-width:0;">
+                    <div style="font-weight:700; font-size:0.88rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escHtml(item.title)}</div>
+                    <span class="cat-pill-inline">${escHtml(item.category || 'General')}</span>
+                  </div>
+                </div>
+                <button class="icon-tool" data-act="preview" title="Más redes (Telegram / X)" aria-label="Ver otras redes">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <div style="padding:10px;">
+                ${renderWhatsAppBubble(item, isDark)}
+              </div>
+              <div class="card-actions">
+                <a href="${escHtml(item.url)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm action-grow">Abrir</a>
+                <button class="btn btn-secondary btn-sm" data-act="copy">Copiar</button>
+                <button class="btn btn-wa btn-sm" data-act="share">${WA_SVG}<span>Enviar</span></button>
+                <button class="icon-tool" data-act="edit" title="Editar" aria-label="Editar">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                </button>
+              </div>
+            </article>
+          `).join('');
+          return;
+        }
+
+        // Default: Cards Mode
+        elContainer.innerHTML = list.map(item => `
+          <article class="card" data-id="${escHtml(item.id)}">
+            <div class="card-cover">
+              ${item.ogImage
+                ? `<img src="${escHtml(item.ogImage)}" alt="Vista previa de ${escHtml(item.title)}" loading="lazy" onerror="this.outerHTML='<div class=card-cover-placeholder>Sin imagen OG cargada</div>'">`
+                : `<div class="card-cover-placeholder">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    <span>Sin imagen OG · Tocá editar para auto-leer</span>
+                  </div>`
+              }
+              <div class="card-badges-top">
+                <span class="cat-pill">${escHtml(item.category || 'General')}</span>
+                <button class="fav-btn ${item.favorite ? 'is-fav' : ''}" data-act="fav" title="${item.favorite ? 'Quitar de favoritos' : 'Marcar favorito'}" aria-label="Favorito">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="${item.favorite ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <div class="card-head">
+                ${buildFaviconHtml(item)}
+                <div class="card-title-wrap">
+                  <a href="${escHtml(item.url)}" target="_blank" rel="noopener" class="card-title">${escHtml(item.title)}</a>
+                  <a href="${escHtml(item.url)}" target="_blank" rel="noopener" class="card-domain">${escHtml(getHostname(item.url))}</a>
+                </div>
+              </div>
+              ${item.description ? `<p class="card-desc">${escHtml(item.description)}</p>` : ''}
+              ${item.note ? `<div class="card-note">${escHtml(item.note)}</div>` : ''}
+            </div>
+
+            <div class="card-actions">
+              <a href="${escHtml(item.url)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm action-grow">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                <span>Abrir</span>
+              </a>
+              <button class="btn btn-wa btn-sm" data-act="share" title="Compartir por WhatsApp / Nativo">
+                ${WA_SVG}
+                <span>Compartir</span>
+              </button>
+              <button class="btn btn-secondary btn-sm" data-act="preview" title="Ver cómo se ve al compartir">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span>Preview</span>
+              </button>
+              <div class="card-mini-tools">
+                <button class="icon-tool" data-act="copy" title="Copiar URL" aria-label="Copiar URL">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+                <button class="icon-tool" data-act="edit" title="Editar" aria-label="Editar">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                </button>
+                <button class="icon-tool danger" data-act="delete" title="Eliminar" aria-label="Eliminar">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      // Share Preview Modal Logic
+      function openPreviewModal(id, initialPlatform) {
+        const item = links.find(x => x.id === id);
+        if (!item) return;
+        currentPreviewId = id;
+        if (initialPlatform) currentPreviewPlatform = initialPlatform;
+        document.getElementById('previewModalTitle').textContent = 'Verificar · ' + item.title;
+        document.getElementById('btnPreviewWa').href = getWaShareUrl(item);
+        document.getElementById('waDarkToggle').checked = document.documentElement.getAttribute('data-theme') === 'dark';
+        renderPreviewStage();
+        openModal('previewModal');
+      }
+
+      function renderPreviewStage() {
+        const item = links.find(x => x.id === currentPreviewId);
+        if (!item) return;
+        const stage = document.getElementById('previewStage');
+        const waDark = document.getElementById('waDarkToggle').checked;
+        const supportsDarkToggle = ['whatsapp', 'pc', 'app'].includes(currentPreviewPlatform);
+        document.getElementById('waDarkToggleWrap').style.display = supportsDarkToggle ? 'flex' : 'none';
+        const darkLabels = { whatsapp: 'WhatsApp modo oscuro', pc: 'Chrome modo oscuro', app: 'Fondo celular oscuro' };
+        document.getElementById('waDarkToggleLabel').textContent = darkLabels[currentPreviewPlatform] || 'Modo oscuro';
+
+        document.querySelectorAll('#previewModal .tab-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.platform === currentPreviewPlatform);
+        });
+
+        const ogTitle = item.ogTitle || item.title;
+        const ogDesc = item.description || 'Sin descripción configurada (og:description).';
+        const host = getHostname(item.url);
+        const favUrl = getFaviconCandidates(item)[0] || '';
+        const appIconAndroid = item.appIcon || item.appIconIos || favUrl;
+        const appIconIos = item.appIconIos || item.appIcon || favUrl;
+        const shortName = item.appName || item.title.replace(/^Demo\s*·\s*/i, '').slice(0, 14);
+
+        if (currentPreviewPlatform === 'whatsapp') {
+          stage.innerHTML = renderWhatsAppBubble(item, waDark);
+        } else if (currentPreviewPlatform === 'pc') {
+          stage.innerHTML = `
+            <div class="pc-stage ${waDark ? 'pc-dark' : ''}">
+              <div class="pc-tabs-bar">
+                <div class="pc-win-dots" aria-hidden="true">
+                  <span style="background:#ff5f56"></span>
+                  <span style="background:#ffbd2e"></span>
+                  <span style="background:#27c93f"></span>
+                </div>
+                <div class="pc-tab">
+                  <img class="pc-tab-fav" src="${escHtml(favUrl)}" alt="">
+                  <span class="pc-tab-title">${escHtml(ogTitle)}</span>
+                  <span style="opacity:0.55;">&times;</span>
+                </div>
+                <div class="pc-tab inactive">
+                  <span class="pc-tab-title">Nueva pestaña</span>
+                </div>
+              </div>
+              <div class="pc-address-bar">
+                <div class="pc-omnibox">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <span>${escHtml(item.url)}</span>
+                </div>
+              </div>
+              <div class="pc-compare">
+                <div class="pc-swatch light">
+                  <img src="${escHtml(favUrl)}" alt="">
+                  <span>Pestaña clara (16–20px)</span>
+                </div>
+                <div class="pc-swatch dark">
+                  <img src="${escHtml(favUrl)}" alt="">
+                  <span>Pestaña oscura (16–20px)</span>
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (currentPreviewPlatform === 'app') {
+          stage.innerHTML = `
+            <div class="phone-stage ${waDark ? '' : 'wallpaper-light'}">
+              <div class="phone-status">
+                <span>09:41</span>
+                <span>5G · 100%</span>
+              </div>
+              <div class="phone-icons-row">
+                <div class="phone-app-tile">
+                  <div class="phone-icon-frame ios">
+                    <img src="${escHtml(appIconIos)}" alt="${escHtml(shortName)}">
+                  </div>
+                  <div class="phone-app-label">${escHtml(shortName)}</div>
+                  <div class="phone-subtag">iOS / Squircle</div>
+                </div>
+                <div class="phone-app-tile">
+                  <div class="phone-icon-frame android">
+                    <img src="${escHtml(appIconAndroid)}" alt="${escHtml(shortName)}">
+                  </div>
+                  <div class="phone-app-label">${escHtml(shortName)}</div>
+                  <div class="phone-subtag">Android / Círculo</div>
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (currentPreviewPlatform === 'telegram') {
+          stage.innerHTML = `
+            <div class="tg-stage">
+              <div class="tg-bubble">
+                <a class="tg-link" href="${escHtml(item.url)}" target="_blank" rel="noopener">${escHtml(item.url)}</a>
+                <div class="tg-card">
+                  <div class="tg-site">${escHtml(host)}</div>
+                  <div class="tg-title">${escHtml(ogTitle)}</div>
+                  <div class="tg-desc">${escHtml(ogDesc)}</div>
+                  ${item.ogImage ? `<img class="tg-img" src="${escHtml(item.ogImage)}" alt="" onerror="this.style.display='none'">` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          stage.innerHTML = `
+            <div class="social-stage">
+              <div class="social-card">
+                ${item.ogImage
+                  ? `<img class="social-img" src="${escHtml(item.ogImage)}" alt="" onerror="this.style.display='none'">`
+                  : `<div class="card-cover-placeholder" style="aspect-ratio:1.91/1;">Sin imagen og:image</div>`
+                }
+                <div class="social-meta">
+                  <div class="social-host">
+                    ${favUrl ? `<img src="${escHtml(favUrl)}" alt="" onerror="this.style.display='none'">` : ''}
+                    <span>${escHtml(host)}</span>
+                  </div>
+                  <div class="social-title">${escHtml(ogTitle)}</div>
+                  <div class="social-desc">${escHtml(ogDesc)}</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        // OG Diagnostics
+        const diags = [
+          { ok: Boolean(item.ogImage), text: item.ogImage ? '✓ Imagen OG lista' : '⚠ Sin imagen OG' },
+          { ok: Boolean(item.favicon), text: item.favicon && item.favicon.startsWith('data:image/svg') ? '✓ Favicon SVG inline' : (item.favicon ? '✓ Favicon navegador' : '⚠ Favicon por defecto') },
+          { ok: Boolean(item.appIcon || item.appIconIos), text: (item.appIcon || item.appIconIos) ? '✓ Ícono App PWA' : '⚠ Sin ícono App' },
+          { ok: shortName.length <= 14, text: `App: "${shortName}" (${shortName.length} car.)` }
+        ];
+        document.getElementById('previewDiagnostics').innerHTML = diags.map(d =>
+          `<span class="diag-pill ${d.ok ? 'diag-ok' : 'diag-warn'}">${escHtml(d.text)}</span>`
+        ).join('');
+      }
+
+      // Modals
+      function openModal(id) {
+        document.getElementById(id).classList.add('open');
+      }
+      function closeModal(id) {
+        document.getElementById(id).classList.remove('open');
+      }
+
+      function openEditModal(item) {
+        const isNew = !item;
+        document.getElementById('editModalTitle').textContent = isNew ? 'Agregar nueva página' : 'Editar página';
+        document.getElementById('fId').value = item ? item.id : '';
+        document.getElementById('fUrl').value = item ? item.url : '';
+        document.getElementById('fTitle').value = item ? item.title : '';
+        document.getElementById('fCategory').value = item ? (item.category || 'Clientes') : 'Clientes';
+        document.getElementById('fOgTitle').value = item ? (item.ogTitle || '') : '';
+        document.getElementById('fDesc').value = item ? (item.description || '') : '';
+        document.getElementById('fOgImage').value = item ? (item.ogImage || '') : '';
+        document.getElementById('fFavicon').value = item ? (item.favicon || '') : '';
+        document.getElementById('fAppIcon').value = item ? (item.appIcon || item.appIconIos || '') : '';
+        document.getElementById('fAppName').value = item ? (item.appName || '') : '';
+        document.getElementById('fNote').value = item ? (item.note || '') : '';
+        document.getElementById('fFav').checked = Boolean(item && item.favorite);
+        document.getElementById('fetchStatus').textContent = 'Pegá el link y tocá "Auto-leer" para traer título, descripción, imagen OG y favicon.';
+        openModal('editModal');
+        setTimeout(() => document.getElementById('fUrl').focus(), 80);
+      }
+
+      // Theme
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem(THEME_KEY, theme);
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#0b1120' : '#0284c7');
+        if (viewMode === 'whatsapp' || viewMode === 'apps') render();
+      }
+
+      const savedTheme = localStorage.getItem(THEME_KEY) || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      applyTheme(savedTheme);
+
+      // Event Listeners
+      document.getElementById('btnTheme').addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        applyTheme(cur === 'dark' ? 'light' : 'dark');
+      });
+
+      document.getElementById('btnAddTop').addEventListener('click', () => openEditModal(null));
+      document.getElementById('btnAddFab').addEventListener('click', () => openEditModal(null));
+      document.getElementById('btnSync').addEventListener('click', () => {
+        document.getElementById('syncTextarea').value = '';
+        openModal('syncModal');
+      });
+
+      // Close modal buttons & backdrop click
+      document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.close));
+      });
+      document.querySelectorAll('.modal-backdrop').forEach(bd => {
+        bd.addEventListener('click', (e) => {
+          if (e.target === bd) closeModal(bd.id);
+        });
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+        }
+      });
+
+      // Search
+      elSearch.addEventListener('input', () => {
+        searchQuery = elSearch.value;
+        elSearchClear.classList.toggle('visible', searchQuery.length > 0);
+        render();
+      });
+      elSearchClear.addEventListener('click', () => {
+        elSearch.value = '';
+        searchQuery = '';
+        elSearchClear.classList.remove('visible');
+        render();
+        elSearch.focus();
+      });
+
+      // View mode switch
+      document.querySelectorAll('.view-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          viewMode = btn.dataset.view;
+          localStorage.setItem(VIEW_KEY, viewMode);
+          render();
+        });
+      });
+
+      // Filter clicks
+      elFilters.addEventListener('click', (e) => {
+        const chip = e.target.closest('.chip');
+        if (!chip) return;
+        activeFilter = chip.dataset.cat;
+        render();
+      });
+
+      // Card actions delegation
+      elContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-act]');
+        if (!btn) return;
+        const card = btn.closest('[data-id]');
+        if (!card) return;
+        const id = card.dataset.id;
+        const item = links.find(x => x.id === id);
+        if (!item) return;
+
+        const act = btn.dataset.act;
+        if (act === 'copy') {
+          copyText(item.url, 'Link copiado: ' + getHostname(item.url));
+        } else if (act === 'share') {
+          nativeShare(item);
+        } else if (act === 'preview') {
+          openPreviewModal(id);
+        } else if (act === 'preview-app') {
+          openPreviewModal(id, 'app');
+        } else if (act === 'edit') {
+          openEditModal(item);
+        } else if (act === 'fav') {
+          item.favorite = !item.favorite;
+          saveLinks();
+          render();
+        } else if (act === 'delete') {
+          if (confirm(`¿Eliminar "${item.title}" de tu lista?`)) {
+            links = links.filter(x => x.id !== id);
+            saveLinks();
+            render();
+            showToast('Página eliminada');
+          }
+        }
+      });
+
+      // Auto-fetch metadata in Add/Edit form
+      document.getElementById('btnFetchMeta').addEventListener('click', async () => {
+        const urlInput = document.getElementById('fUrl');
+        const raw = urlInput.value.trim();
+        if (!raw) {
+          showToast('Primero ingresá una URL');
+          urlInput.focus();
+          return;
+        }
+        const normalized = normalizeUrl(raw);
+        urlInput.value = normalized;
+        const status = document.getElementById('fetchStatus');
+        const icon = document.getElementById('fetchIcon');
+        status.textContent = 'Leyendo metadatos Open Graph y favicon...';
+        icon.classList.add('spin');
+
+        const res = await fetchRemoteMetadata(normalized);
+        icon.classList.remove('spin');
+
+        if (res.ok) {
+          if (res.title && !document.getElementById('fTitle').value.trim()) {
+            document.getElementById('fTitle').value = res.title;
+          }
+          if (res.title) document.getElementById('fOgTitle').value = res.title;
+          if (res.description) document.getElementById('fDesc').value = res.description;
+          if (res.ogImage) document.getElementById('fOgImage').value = res.ogImage;
+          if (res.favicon) document.getElementById('fFavicon').value = res.favicon;
+          status.textContent = '✓ Datos leídos correctamente desde la web.';
+          showToast('Metadatos cargados');
+        } else {
+          if (!document.getElementById('fTitle').value.trim()) {
+            document.getElementById('fTitle').value = getHostname(normalized);
+          }
+          status.textContent = 'No se pudo leer en vivo (sin conexión o sitio bloqueado). El favicon igual se cargará por dominio.';
+        }
+      });
+
+      // Save form
+      document.getElementById('linkForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('fId').value;
+        const url = normalizeUrl(document.getElementById('fUrl').value);
+        const title = document.getElementById('fTitle').value.trim() || getHostname(url);
+        const category = document.getElementById('fCategory').value.trim() || 'General';
+        const ogTitle = document.getElementById('fOgTitle').value.trim();
+        const description = document.getElementById('fDesc').value.trim();
+        const ogImage = document.getElementById('fOgImage').value.trim();
+        const favicon = document.getElementById('fFavicon').value.trim();
+        const appIcon = document.getElementById('fAppIcon').value.trim();
+        const appName = document.getElementById('fAppName').value.trim();
+        const note = document.getElementById('fNote').value.trim();
+        const favorite = document.getElementById('fFav').checked;
+
+        if (id) {
+          const idx = links.findIndex(x => x.id === id);
+          if (idx !== -1) {
+            links[idx] = { ...links[idx], title, url, category, ogTitle, description, ogImage, favicon, appIcon, appIconIos: appIcon || links[idx].appIconIos || '', appName, note, favorite };
+          }
+          showToast('Página actualizada');
+        } else {
+          links.unshift({
+            id: 'lnk-' + Date.now(),
+            title, url, category, ogTitle, description, ogImage, favicon, appIcon, appIconIos: appIcon, appName, note, favorite
+          });
+          showToast('Página agregada');
+        }
+        saveLinks();
+        closeModal('editModal');
+        render();
+      });
+
+      // Preview modal tabs & live refresh
+      document.querySelectorAll('#previewModal .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentPreviewPlatform = btn.dataset.platform;
+          renderPreviewStage();
+        });
+      });
+
+      document.getElementById('waDarkToggle').addEventListener('change', renderPreviewStage);
+
+      document.getElementById('btnPreviewCopy').addEventListener('click', () => {
+        const item = links.find(x => x.id === currentPreviewId);
+        if (item) copyText(item.url, 'Link copiado');
+      });
+
+      document.getElementById('btnRefreshPreviewMeta').addEventListener('click', async () => {
+        const item = links.find(x => x.id === currentPreviewId);
+        if (!item) return;
+        showToast('Consultando metadatos en vivo...');
+        const res = await fetchRemoteMetadata(item.url);
+        if (res.ok) {
+          if (res.title) item.ogTitle = res.title;
+          if (res.description) item.description = res.description;
+          if (res.ogImage) item.ogImage = res.ogImage;
+          if (res.favicon) item.favicon = res.favicon;
+          saveLinks();
+          renderPreviewStage();
+          render();
+          showToast('Vista previa actualizada desde la web');
+        } else {
+          showToast('No se pudieron leer los metadatos en vivo');
+        }
+      });
+
+      // Sync / Backup actions
+      document.getElementById('btnExportJson').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(links, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'mis-links-germycode.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('Respaldo descargado');
+      });
+
+      document.getElementById('btnCopySyncCode').addEventListener('click', () => {
+        copyText(JSON.stringify(links), 'Código copiado · Pegalo en tu otro dispositivo');
+      });
+
+      function importPayload(raw, replaceAll) {
+        try {
+          const parsed = JSON.parse(raw.trim());
+          if (!Array.isArray(parsed)) throw new Error('Formato inválido');
+          const valid = parsed.filter(x => x && x.url && x.title);
+          if (!valid.length) throw new Error('Lista vacía');
+
+          if (replaceAll) {
+            links = valid.map((x, i) => ({ ...x, id: x.id || ('imp-' + Date.now() + '-' + i) }));
+          } else {
+            const existingUrls = new Set(links.map(x => normalizeUrl(x.url).toLowerCase()));
+            let added = 0;
+            valid.forEach((x, i) => {
+              const norm = normalizeUrl(x.url).toLowerCase();
+              if (!existingUrls.has(norm)) {
+                links.push({ ...x, id: x.id || ('imp-' + Date.now() + '-' + i) });
+                existingUrls.add(norm);
+                added++;
+              }
+            });
+            showToast(added ? `Se agregaron ${added} páginas nuevas` : 'Todas las páginas ya existían');
+          }
+          saveLinks();
+          render();
+          closeModal('syncModal');
+          if (replaceAll) showToast(`Lista reemplazada (${links.length} páginas)`);
+        } catch {
+          showToast('Error: el JSON o código pegado no es válido');
+        }
+      }
+
+      document.getElementById('fileImportJson').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => importPayload(String(reader.result || ''), false);
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('btnImportText').addEventListener('click', () => {
+        importPayload(document.getElementById('syncTextarea').value, false);
+      });
+      document.getElementById('btnReplaceText').addEventListener('click', () => {
+        if (confirm('¿Reemplazar toda tu lista actual con los datos pegados?')) {
+          importPayload(document.getElementById('syncTextarea').value, true);
+        }
+      });
+
+      document.getElementById('btnResetDefaults').addEventListener('click', () => {
+        if (confirm('¿Restaurar los 10 links iniciales de GermyCode? Se perderán los cambios locales.')) {
+          links = DEFAULT_LINKS.map(x => ({ ...x }));
+          saveLinks();
+          render();
+          closeModal('syncModal');
+          showToast('Lista inicial restaurada');
+        }
+      });
+
+      // Initial render
+      render();
+    })();
+  </script>
+</body>
+</html>

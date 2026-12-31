@@ -1,4 +1,4 @@
-const CACHE_NAME = 'germycode-v17';
+const CACHE_NAME = 'germycode-v18';
 const OFFLINE_URLS = [
   './',
   './index.html',
@@ -59,7 +59,8 @@ self.addEventListener('fetch', (event) => {
     (url.pathname.startsWith('/api/') ||
       url.pathname.startsWith('/_vercel/') ||
       url.pathname === '/galeria/galeria.json' ||
-      url.pathname === '/fotoapp.html')
+      url.pathname === '/fotoapp.html' ||
+      url.pathname.startsWith('/links'))
   ) {
     event.respondWith(fetch(event.request, { cache: 'no-store' }));
     return;
