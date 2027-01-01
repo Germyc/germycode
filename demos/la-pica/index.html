@@ -325,32 +325,32 @@
             <a href="https://wa.me/5491161079845?text=%5BDEMO%20GERMYCODE%5D%20Hola%20La%20Pi-Ca%2C%20%C2%BFme%20pas%C3%A1s%20los%20precios%20de%20hoy%20de%20la%20pizarra%3F" target="_blank" rel="noopener nofollow" class="btn btn-whatsapp btn-sm">Consultar precios de hoy</a>
           </div>
 
-          <div class="pizarra-photos">
-            <button type="button" class="pizarra-photo-card" data-lb-src="./assets/pizarra-1.webp" data-lb-cap="Pizarra de precios en el frente — Papas, cebollas, ajo y promos del día">
-              <img src="./assets/pizarra-1.webp" alt="Foto de la pizarra de precios del local La Pi-Ca" loading="lazy" width="800" height="600">
+          <div class="pizarra-photos" id="pizarraGrid">
+            <button type="button" class="pizarra-photo-card" id="pzCard1" data-lb-src="./assets/pizarra-1.webp" data-lb-cap="Pizarra de precios en el frente — Papas, cebollas, ajo y promos del día">
+              <img id="pzImg1" src="./assets/pizarra-1.webp" alt="Foto de la pizarra de precios del local La Pi-Ca" loading="lazy" width="800" height="600">
               <div class="pizarra-photo-meta">
                 <div>
-                  <strong>Foto 1 · Pizarra de Precios</strong>
-                  <span>Papas, cebollas, ajo y ofertas de la semana</span>
+                  <strong id="pzTitle1">Foto 1 · Pizarra de Precios</strong>
+                  <span id="pzDesc1">Papas, cebollas, ajo y ofertas de la semana</span>
                 </div>
                 <span class="pizarra-badge">Ampliar 🔍</span>
               </div>
             </button>
 
-            <button type="button" class="pizarra-photo-card" data-lb-src="./assets/pizarra-2.webp" data-lb-cap="Plantines, aromáticas y novedades con precios del día en La Pi-Ca">
-              <img src="./assets/pizarra-2.webp" alt="Foto de plantines y carteles de precios del local La Pi-Ca" loading="lazy" width="800" height="600">
+            <button type="button" class="pizarra-photo-card" id="pzCard2" data-lb-src="./assets/pizarra-2.webp" data-lb-cap="Plantines, aromáticas y novedades con precios del día en La Pi-Ca">
+              <img id="pzImg2" src="./assets/pizarra-2.webp" alt="Foto de plantines y carteles de precios del local La Pi-Ca" loading="lazy" width="800" height="600">
               <div class="pizarra-photo-meta">
                 <div>
-                  <strong>Foto 2 · Destacados del Frente</strong>
-                  <span>Plantines, aromáticas, alimento y packs de papel</span>
+                  <strong id="pzTitle2">Foto 2 · Destacados del Frente</strong>
+                  <span id="pzDesc2">Plantines, aromáticas, alimento y packs de papel</span>
                 </div>
                 <span class="pizarra-badge">Ampliar 🔍</span>
               </div>
             </button>
           </div>
 
-          <p class="pizarra-note">
-            ✨ Espacio preparado para actualizar 1 o 2 fotos de la pizarra directamente desde el celular cuando cambien los precios.
+          <p class="pizarra-note" id="pzUpdatedNote">
+            ✨ ¿Sos el dueño? <a href="./pizarra.html" style="color:#fde68a; text-decoration:underline; font-weight:700;">Probar actualizar estas 1 o 2 fotos desde el celular →</a>
           </p>
         </div>
       </div>
@@ -480,6 +480,36 @@
 
   <script>
     (function () {
+      // Cargar fotos personalizadas de la pizarra (si fueron actualizadas desde pizarra.html)
+      try {
+        var pz = JSON.parse(localStorage.getItem('lapica_pizarra_v1') || 'null');
+        if (pz && pz.slot1) {
+          var c1 = document.getElementById('pzCard1');
+          document.getElementById('pzImg1').src = pz.slot1.src;
+          document.getElementById('pzTitle1').textContent = pz.slot1.title;
+          document.getElementById('pzDesc1').textContent = pz.slot1.desc || '';
+          c1.setAttribute('data-lb-src', pz.slot1.src);
+          c1.setAttribute('data-lb-cap', pz.slot1.title + (pz.slot1.desc ? ' — ' + pz.slot1.desc : ''));
+        }
+        if (pz && pz.slot2) {
+          var c2 = document.getElementById('pzCard2');
+          if (pz.slot2.enabled === false) {
+            c2.style.display = 'none';
+            document.getElementById('pizarraGrid').style.gridTemplateColumns = 'minmax(0, 520px)';
+            document.getElementById('pizarraGrid').style.justifyContent = 'center';
+          } else {
+            document.getElementById('pzImg2').src = pz.slot2.src;
+            document.getElementById('pzTitle2').textContent = pz.slot2.title;
+            document.getElementById('pzDesc2').textContent = pz.slot2.desc || '';
+            c2.setAttribute('data-lb-src', pz.slot2.src);
+            c2.setAttribute('data-lb-cap', pz.slot2.title + (pz.slot2.desc ? ' — ' + pz.slot2.desc : ''));
+          }
+        }
+        if (pz && pz.updatedAt) {
+          document.getElementById('pzUpdatedNote').innerHTML = '✓ Pizarra actualizada (' + pz.updatedAt + ') · <a href="./pizarra.html" style="color:#fde68a; text-decoration:underline; font-weight:700;">Cambiar fotos →</a>';
+        }
+      } catch (e) {}
+
       var lb = document.getElementById('pizarraLightbox');
       var lbImg = document.getElementById('lbImg');
       var lbCap = document.getElementById('lbCap');

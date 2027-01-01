@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Actualizar Pizarra · La Pi-Ca</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1f2933">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23b44c44'/><text x='50' y='66' font-size='46' text-anchor='middle' fill='white' font-family='system-ui,sans-serif' font-weight='900'>LP</text></svg>">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #111827;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #b44c44;
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --accent: #38bdf8;
+      --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: calc(90px + env(safe-area-inset-bottom));
+    }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .topbar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .title { font-size: 1rem; font-weight: 800; }
+    .sub { font-size: 0.76rem; color: var(--muted); }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .demo-banner {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.82rem;
+    }
+
+    .slot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .slot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .slot-head h2 { font-size: 1rem; }
+
+    .toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .toggle input { width: 18px; height: 18px; accent-color: var(--green); }
+
+    .preview-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-2);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .size-badge {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #e2e8f0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-camera {
+      flex: 1 1 200px;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-save {
+      background: var(--green);
+      color: #fff;
+      width: 100%;
+      min-height: 50px;
+      font-size: 1rem;
+      box-shadow: 0 8px 22px rgba(22, 163, 74, 0.35);
+    }
+    .btn-save:hover { background: var(--green-dark); }
+    .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 0.82rem; }
+
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .label { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+    .input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .input:focus { border-color: var(--accent); }
+
+    .sticky-save {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    }
+    .sticky-save-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(16px);
+      background: #22c55e;
+      color: #052e16;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="title">📷 Actualizar Pizarra · La Pi-Ca</div>
+        <div class="sub">Reemplazá 1 o 2 fotos directo desde el celular</div>
+      </div>
+      <a href="./index.html#pizarra" class="btn btn-secondary btn-sm">Ver página →</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="demo-banner">
+      <strong>Modo Demo (sin tocar GitHub):</strong> sacá una foto con la cámara o elegila de tu galería. Se comprime automáticamente a WebP liviano y se actualiza en la página al instante. En producción se guarda en nube (Cloudflare KV/R2 o Vercel Blob) con PIN.
+    </div>
+
+    <!-- Foto 1 -->
+    <section class="slot-card">
+      <div class="slot-head">
+        <h2>Foto 1 · Pizarra Principal</h2>
+        <span style="font-size:0.76rem; color:#fde68a; font-weight:700;">Siempre visible</span>
+      </div>
+      <div class="preview-box">
+        <img id="img1" src="./assets/pizarra-1.webp" alt="Vista previa Foto 1">
+        <span class="size-badge" id="size1">Foto original</span>
+      </div>
+      <div class="btn-row">
+        <label class="btn btn-camera">
+          <span>📷 Sacar foto / Galería</span>
+          <input type="file" id="file1" accept="image/*" style="display:none;">
+        </label>
+        <button type="button" class="btn btn-secondary" id="reset1">Restaurar</button>
+      </div>
+      <div class="field">
+        <label class="label" for="title1">Título</label>
+        <input type="text" id="title1" class="input" value="Foto 1 · Pizarra de Precios">
+      </div>
+      <div class="field">
+        <label class="label" for="desc1">Descripción corta</label>
+        <input type="text" id="desc1" class="input" value="Papas, cebollas, ajo y ofertas de la semana">
+      </div>
+    </section>
+
+    <!-- Foto 2 -->
+    <section class="slot-card">
+      <div class="slot-head">
+        <h2>Foto 2 · Opcional</h2>
+        <label class="toggle">
+          <input type="checkbox" id="enabled2" checked>
+          <span>Mostrar Foto 2</span>
+        </label>
+      </div>
+      <div class="preview-box" id="box2">
+        <img id="img2" src="./assets/pizarra-2.webp" alt="Vista previa Foto 2">
+        <span class="size-badge" id="size2">Foto original</span>
+      </div>
+      <div class="btn-row">
+        <label class="btn btn-camera">
+          <span>📷 Sacar foto / Galería</span>
+          <input type="file" id="file2" accept="image/*" style="display:none;">
+        </label>
+        <button type="button" class="btn btn-secondary" id="reset2">Restaurar</button>
+      </div>
+      <div class="field">
+        <label class="label" for="title2">Título</label>
+        <input type="text" id="title2" class="input" value="Foto 2 · Destacados del Frente">
+      </div>
+      <div class="field">
+        <label class="label" for="desc2">Descripción corta</label>
+        <input type="text" id="desc2" class="input" value="Plantines, aromáticas, alimento y packs de papel">
+      </div>
+    </section>
+  </main>
+
+  <div class="sticky-save">
+    <div class="sticky-save-inner">
+      <button type="button" class="btn btn-save" id="btnSave">💾 Guardar cambios y ver en la página</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var KEY = 'lapica_pizarra_v1';
+      var DEFAULTS = {
+        slot1: { src: './assets/pizarra-1.webp', title: 'Foto 1 · Pizarra de Precios', desc: 'Papas, cebollas, ajo y ofertas de la semana' },
+        slot2: { enabled: true, src: './assets/pizarra-2.webp', title: 'Foto 2 · Destacados del Frente', desc: 'Plantines, aromáticas, alimento y packs de papel' }
+      };
+
+      var state = JSON.parse(JSON.stringify(DEFAULTS));
+      try {
+        var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (saved && saved.slot1 && saved.slot2) state = saved;
+      } catch (e) {}
+
+      var img1 = document.getElementById('img1');
+      var img2 = document.getElementById('img2');
+      var size1 = document.getElementById('size1');
+      var size2 = document.getElementById('size2');
+      var title1 = document.getElementById('title1');
+      var desc1 = document.getElementById('desc1');
+      var title2 = document.getElementById('title2');
+      var desc2 = document.getElementById('desc2');
+      var enabled2 = document.getElementById('enabled2');
+      var box2 = document.getElementById('box2');
+      var toast = document.getElementById('toast');
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(function () { toast.classList.remove('show'); }, 2200);
+      }
+
+      function syncUI() {
+        img1.src = state.slot1.src;
+        title1.value = state.slot1.title;
+        desc1.value = state.slot1.desc;
+        size1.textContent = state.slot1.src.startsWith('data:') ? ('WebP · ' + Math.round((state.slot1.src.length * 0.75) / 1024) + ' KB') : 'Foto original';
+
+        enabled2.checked = state.slot2.enabled !== false;
+        box2.style.opacity = enabled2.checked ? '1' : '0.35';
+        img2.src = state.slot2.src;
+        title2.value = state.slot2.title;
+        desc2.value = state.slot2.desc;
+        size2.textContent = state.slot2.src.startsWith('data:') ? ('WebP · ' + Math.round((state.slot2.src.length * 0.75) / 1024) + ' KB') : 'Foto original';
+      }
+
+      function compressImage(file, cb) {
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var img = new Image();
+          img.onload = function () {
+            var maxW = 1000;
+            var w = img.width, h = img.height;
+            if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+            var canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            var out = canvas.toDataURL('image/webp', 0.8);
+            if (!out.startsWith('data:image/webp')) out = canvas.toDataURL('image/jpeg', 0.8);
+            cb(out);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      document.getElementById('file1').addEventListener('change', function (e) {
+        var f = e.target.files[0];
+        if (!f) return;
+        compressImage(f, function (dataUrl) {
+          state.slot1.src = dataUrl;
+          syncUI();
+          showToast('Foto 1 lista · Tocá Guardar');
+        });
+        e.target.value = '';
+      });
+
+      document.getElementById('file2').addEventListener('change', function (e) {
+        var f = e.target.files[0];
+        if (!f) return;
+        compressImage(f, function (dataUrl) {
+          state.slot2.src = dataUrl;
+          state.slot2.enabled = true;
+          syncUI();
+          showToast('Foto 2 lista · Tocá Guardar');
+        });
+        e.target.value = '';
+      });
+
+      document.getElementById('reset1').addEventListener('click', function () {
+        state.slot1 = JSON.parse(JSON.stringify(DEFAULTS.slot1));
+        syncUI();
+        showToast('Foto 1 restaurada');
+      });
+
+      document.getElementById('reset2').addEventListener('click', function () {
+        state.slot2 = JSON.parse(JSON.stringify(DEFAULTS.slot2));
+        syncUI();
+        showToast('Foto 2 restaurada');
+      });
+
+      enabled2.addEventListener('change', function () {
+        state.slot2.enabled = enabled2.checked;
+        syncUI();
+      });
+
+      document.getElementById('btnSave').addEventListener('click', function () {
+        state.slot1.title = title1.value.trim() || DEFAULTS.slot1.title;
+        state.slot1.desc = desc1.value.trim();
+        state.slot2.title = title2.value.trim() || DEFAULTS.slot2.title;
+        state.slot2.desc = desc2.value.trim();
+        state.slot2.enabled = enabled2.checked;
+        state.updatedAt = new Date().toLocaleString('es-AR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+        try {
+          localStorage.setItem(KEY, JSON.stringify(state));
+          showToast('✓ Pizarra actualizada');
+          setTimeout(function () { window.location.href = './index.html#pizarra'; }, 600);
+        } catch (err) {
+          alert('No se pudo guardar en el navegador (imagen demasiado grande). Probá con otra foto.');
+        }
+      });
+
+      syncUI();
+    })();
+  </script>
+</body>
+</html>
