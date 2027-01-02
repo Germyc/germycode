@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Normalización de barra final para subdirectorios -->
+  <script>
+    if (window.location.protocol !== 'file:' && !window.location.pathname.endsWith('/') && !window.location.pathname.includes('.')) {
+      window.location.replace(window.location.pathname + '/' + window.location.search + window.location.hash);
+    }
+  </script>
+
+  <title>Fabián Argento - Fotógrafo | Eventos y Estudio en Burzaco</title>
+  <meta name="description" content="Fabián Argento - Fotógrafo en Av. Espora 2888, Burzaco. Fotografía profesional de bodas, 15 años, foto estudio, cumpleaños y eventos empresariales. Consultá tu fecha por WhatsApp.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0c0f14">
+
+  <!-- Geo Tags locales -->
+  <meta name="geo.region" content="AR-B">
+  <meta name="geo.placename" content="Burzaco, Almirante Brown, Buenos Aires">
+  <meta name="geo.position" content="-34.8245;-58.3935">
+  <meta name="ICBM" content="-34.8245, -58.3935">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fabián Argento - Fotógrafo | Eventos y Estudio en Burzaco">
+  <meta property="og:description" content="Bodas, 15 años, foto estudio, cumpleaños y empresariales en Burzaco y Zona Sur. Reservá tu fecha por WhatsApp.">
+  <meta property="og:image" content="assets/og-image.jpg">
+
+  <!-- Iconos y PWA -->
+  <link rel="icon" type="image/svg+xml" href="assets/isotipo.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Estilos locales Zero-CDN -->
+  <link rel="stylesheet" href="./estilos.css?v=1.0.0">
+
+  <!-- Sincronización temprana PWA -->
+  <script>
+    if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
+      if ('caches' in window) {
+        caches.keys().then(function(names) {
+          names.forEach(function(name) {
+            if (name !== 'fabian-argento-demo-v1') caches.delete(name);
+          });
+        });
+      }
+      navigator.serviceWorker.register('./sw.js').then(function(reg) {
+        reg.update();
+      }).catch(function() {});
+      var refreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function() {
+        if (!refreshing) {
+          refreshing = true;
+          window.location.reload();
+        }
+      });
+      document.addEventListener('visibilitychange', function() {
+        if (document.visibilityState === 'visible') {
+          navigator.serviceWorker.getRegistration().then(function(reg) {
+            if (reg) reg.update();
+          });
+        }
+      });
+    }
+  </script>
+
+  <!-- Schema.org LocalBusiness -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Fabián Argento - Fotógrafo",
+    "description": "Fotografía profesional de eventos sociales, bodas, fiestas de 15 años, foto estudio, cumpleaños y eventos empresariales en Burzaco y Zona Sur.",
+    "image": "assets/hero-fotografia.webp",
+    "telephone": "+5491159249114",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. Tomás Espora 2888",
+      "addressLocality": "Burzaco",
+      "addressRegion": "Buenos Aires",
+      "postalCode": "B1852",
+      "addressCountry": "AR"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": -34.8245,
+      "longitude": -58.3935
+    },
+    "areaServed": ["Burzaco", "Adrogué", "Longchamps", "Temperley", "Lomas de Zamora", "Almirante Brown", "Zona Sur GBA"]
+  }
+  </script>
+
+  <!-- Schema.org FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Con cuánta anticipación conviene reservar fecha para bodas o 15 años?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Para bodas y fiestas de 15 años recomendamos consultar con 3 a 6 meses de anticipación para asegurar disponibilidad de fecha, aunque también cubrimos eventos próximos según agenda."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Trabajan solo en Burzaco o cubren toda Zona Sur?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nuestro estudio está en Av. Tomás Espora 2888, Burzaco, y realizamos coberturas en salones, quintas e iglesias de todo Almirante Brown, Adrogué, Temperley, Lomas de Zamora, Quilmes, Lanús y CABA."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo se entregan las fotografías del evento?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Las fotos se entregan editadas en alta resolución mediante galería digital privada lista para descargar y compartir, con opciones adicionales de fotolibro impreso, ampliaciones y copias en papel."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Realizan sesiones de foto estudio con turno previo?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí. Podés coordinar turno por WhatsApp para books de 15 años, retratos profesionales, sesiones familiares, infantiles o fotografía de estudio en nuestro local de Burzaco."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Aviso de demostración -->
+  <div class="demo-ribbon" role="note">
+    <strong>DEMO INTERACTIVA GERMYCODE</strong> · Maqueta de presentación para Fabián Argento - Fotógrafo
+  </div>
+
+  <!-- Cabecera fija -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-link" aria-label="Inicio Fabián Argento - Fotógrafo">
+        <img src="assets/isotipo.svg" alt="Isotipo Fabián Argento - Fotógrafo" class="brand-logo" width="38" height="38">
+        <span class="brand-text">
+          <span class="brand-title">Fabián Argento</span>
+          <span class="brand-subtitle">Fotógrafo · Eventos y Estudio</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="#especialidades">Especialidades</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#cotizar">Cotizar</a>
+        <a href="#ubicacion">Ubicación</a>
+      </nav>
+
+      <a href="https://wa.me/5491159249114?text=%5BDEMO%20GERMYCODE%5D%20Hola%20Fabi%C3%A1n!%20Quiero%20consultar%20disponibilidad%20de%20fecha%20para%20un%20evento."
+         target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 18.08c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a7.892 7.892 0 0 1-1.22-4.31c0-4.38 3.56-7.94 7.95-7.94 2.12 0 4.12.83 5.62 2.33a7.886 7.886 0 0 1 2.32 5.61c-.01 4.38-3.57 7.94-7.96 7.94zm4.35-5.95c-.24-.12-1.41-.7-1.63-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.19-.71-.64-1.19-1.42-1.33-1.66-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.47-.39-.41-.54-.42l-.46-.01c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.51.1.46-.07 1.41-.58 1.61-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28z"/></svg>
+        <span>Consultar fecha</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="inicio" class="hero-section">
+      <div class="hero-bg-wrap" aria-hidden="true">
+        <img src="assets/hero-fotografia.webp" alt="Pareja celebrando su boda fotografiada por Fabián Argento en Burzaco" width="1280" height="720" fetchpriority="high" class="hero-bg-img">
+        <div class="hero-bg-overlay"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="badge-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Av. Tomás Espora 2888 · Burzaco y Zona Sur</span>
+        </div>
+
+        <h1 class="hero-title">Fotografía de eventos que guarda <span>cada instante real</span></h1>
+
+        <p class="hero-subtitle">
+          Soy <strong>Fabián Argento - Fotógrafo</strong>. Cobertura profesional para bodas, fiestas de 15 años, foto estudio, cumpleaños y eventos empresariales en Burzaco y Zona Sur con atención directa y entrega de alta calidad.
+        </p>
+
+        <div class="cta-group">
+          <a href="https://wa.me/5491159249114?text=%5BDEMO%20GERMYCODE%5D%20Hola%20Fabi%C3%A1n!%20Vi%20tu%20sitio%20web%20y%20quiero%20pedir%20presupuesto%20para%20mi%20evento."
+             target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 18.08c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a7.892 7.892 0 0 1-1.22-4.31c0-4.38 3.56-7.94 7.95-7.94 2.12 0 4.12.83 5.62 2.33a7.886 7.886 0 0 1 2.32 5.61c-.01 4.38-3.57 7.94-7.96 7.94zm4.35-5.95c-.24-.12-1.41-.7-1.63-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.19-.71-.64-1.19-1.42-1.33-1.66-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.47-.39-.41-.54-.42l-.46-.01c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.51.1.46-.07 1.41-.58 1.61-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28z"/></svg>
+            <span>Pedir presupuesto por WhatsApp</span>
+          </a>
+          <a href="#portfolio" class="btn btn-outline-light">
+            <span>Explorar portfolio</span>
+          </a>
+        </div>
+
+        <div class="hero-highlights">
+          <div class="hero-stat">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <span>Equipamiento profesional y respaldo</span>
+          </div>
+          <div class="hero-stat">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Estudio propio en Burzaco</span>
+          </div>
+          <div class="hero-stat">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <span>Trato directo con el fotógrafo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESPECIALIDADES / SERVICIOS -->
+    <section id="especialidades" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Especialidades</span>
+          <h2 class="section-title">Coberturas a medida para cada celebración</h2>
+          <p class="section-lead">Desde el registro documental de tu boda o fiesta de 15 hasta retratos en estudio y cobertura corporativa en Burzaco y toda Zona Sur.</p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Bodas (Destacada 2 cols en desktop) -->
+          <article class="service-card service-card-featured">
+            <div class="service-media">
+              <img src="assets/servicio-bodas.webp" alt="Cobertura fotográfica profesional de bodas en Burzaco y Zona Sur" width="960" height="720" loading="lazy">
+              <span class="service-tag">Más solicitado</span>
+            </div>
+            <div class="service-body">
+              <h3>Bodas</h3>
+              <p>Acompañamos cada emoción sin poses forzadas: civil, ceremonia religiosa, exteriores y fiesta completa hasta el último brindis.</p>
+              <ul class="service-list">
+                <li>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Pre-boda, ceremonia y cobertura integral del salón</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Entrega digital en alta definición + opción fotolibro</span>
+                </li>
+              </ul>
+              <div class="service-footer">
+                <a href="https://wa.me/5491159249114?text=%5BDEMO%20GERMYCODE%5D%20Hola%20Fabi%C3%A1n!%20Quiero%20presupuestar%20cobertura%20de%20Boda."
+                   target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
+                  Presupuestar cobertura de Boda
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 15 Años -->
+          <article class="service-card">
+            <div class="service-media">
+              <img src="assets/servicio-quince.webp" alt="Sesión y fiesta de 15 años con fotografía editorial" width="800" height="600" loading="lazy">
+              <span class="service-tag">Book + Fiesta</span>
+            </div>
+            <div class="service-body">
+              <h3>15 Años</h3>
+              <p>Sesiones de exteriores o estudio con estilo moderno y natural, más cobertura completa de la fiesta, vals, carnaval carioca y familia.</p>
+              <ul class="service-list">
+                <li>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Book previo en estudio o exteriores</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Fotos para gigantografía, libro de firmas y redes</span>
+                </li>
+              </ul>
+              <div class="service-footer">
+                <a href="https://wa.me/5491159249114?text=%5BDEMO%20GERMYCODE%5D%20Hola%20Fabi%C3%A1n!%20Quiero%20cotizar%20fotograf%C3%ADa%20para%20Fiesta%20de%2015%20A%C3%B1os."
+                   target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm">
+                  Cotizar fiesta de 15 Años
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Foto Estudio -->
+          <article class="service-card">
+            <div class="service-media">
+              <img src="assets/servicio-estudio.webp" alt="Retrato profesional en estudio fotográfico en Burzaco" width="800" height="600" loading="lazy">
+              <span class="service-tag">En Av. Espora 2888</span>
+            </div>
+            <div class="service-body">
+              <h3>Foto Estudio</h3>
+              <p>Iluminación controlada y dirección relajada para retratos profesionales, books personales, sesiones familiares, embarazo e infantiles.</p>
+              <ul class="service-list">
+                <li>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Retratos corporativos, LinkedIn y books</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Edición profesional y copias listas para enmarcar</span>
+                </li>
+              </ul>
+              <div class="service-footer">
+                <a href="https://wa.me/5491159249114?text=%5BDEMO%20GERMYCODE%5D%20Hola%20Fabi%C3%A1n!%20Quiero%20reservar%20una%20sesi%C3%B3n%20en%20Foto%20Estudio."
+                   target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm">
+                  Reservar sesión en Foto Estudio
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Cumpleaños y Sociales -->
+          <article class="service-card">
+            <div class="service-media">
+              <img src="assets/servicio-cumpleanos.webp" alt="Cobertura fotográfica de cumpleaños y eventos sociales familiares" width="800" height="600" loading="lazy">
+              <span class="service-tag">Sociales</span>
+            </div>
+            <div class="service-body">
+              <h3>Cumpleaños y Sociales</h3>
+              <p>Capturamos la alegría espontánea de cumpleaños infantiles, bautismos, comuniones, aniversarios y reuniones familiares en salón o quinta.</p>
+              <ul class="service-list">
+                <li>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Fotos espontáneas de invitados, mesa dulce y shows</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Opciones flexibles por horas de cobertura</span>
+                </li>
+              </ul>
+              <div class="service-footer">
+                <a href="https://wa.me/5491159249114?text=%5BDEMO%20GERMYCODE%5D%20Hola%20Fabi%C3%A1n!%20Quiero%20consultar%20por%20cobertura%20de%20Cumplea%C3%B1os%20o%20Evento%20Social."
+                   target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm">
+                  Consultar Cumpleaños y Sociales
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Empresariales -->
+          <article class="service-card">
+            <div class="service-media">
+              <img src="assets/servicio-empresarial.webp" alt="Fotografía corporativa para eventos empresariales y conferencias" width="800" height="600" loading="lazy">
+              <span class="service-tag">Corporativo</span>
+            </div>
+            <div class="service-body">
+              <h3>Eventos Empresariales</h3>
+              <p>Imagen profesional para lanzamientos, inauguraciones, jornadas, brindis de fin de año y retratos de equipos para prensa y redes.</p>
+              <ul class="service-list">
+                <li>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Entrega ágil para difusión en redes y medios</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Discreción, puntualidad y encuadre institucional</span>
+                </li>
+              </ul>
+              <div class="service-footer">
+                <a href="https://wa.me/5491159249114?text=%5BDEMO%20GERMYCODE%5D%20Hola%20Fabi%C3%A1n!%20Quiero%20solicitar%20presupuesto%20para%20un%20Evento%20Empresarial."
+                   target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm">
+                  Solicitar cobertura Empresarial
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO INTERACTIVO CON LIGHTBOX -->
+    <section id="portfolio" class="section section-dark">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Muestra visual</span>
+          <h2 class="section-title">Portfolio de eventos y estudio</h2>
+          <p class="section-lead">Filtrá por tipo de cobertura y hacé clic en cualquier fotografía para verla en pantalla completa con zoom de detalle.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filtrar portfolio por categoría">
+          <button type="button" class="filter-btn active" data-filter="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="filter-btn" data-filter="bodas" aria-pressed="false">Bodas</button>
+          <button type="button" class="filter-btn" data-filter="quince" aria-pressed="false">15 Años</button>
+          <button type="button" class="filter-btn" data-filter="estudio" aria-pressed="false">Foto Estudio</button>
+          <button type="button" class="filter-btn" data-filter="sociales" aria-pressed="false">Cumpleaños</button>
+          <button type="button" class="filter-btn" data-filter="empresarial" aria-pressed="false">Empresariales</button>
+        </div>
+
+        <div class="gallery-grid">
+          <button type="button" class="gallery-item" data-category="bodas" data-title="Boda · Sesión en hora dorada">
+            <img src="assets/hero-fotografia.webp" alt="Pareja de novios en exterior durante la hora dorada" width="800" height="600" loading="lazy">
+            <span class="gallery-caption">
+              <span><strong>Sesión de exteriores</strong><span>Bodas</span></span>
+              <span class="gallery-zoom-badge" aria-hidden="true">+</span>
+            </span>
+          </button>
+
+          <button type="button" class="gallery-item" data-category="bodas" data-title="Boda · Primer baile en salón">
+            <img src="assets/servicio-bodas.webp" alt="Novios bailando en salón con iluminación cálida" width="800" height="600" loading="lazy">
+            <span class="gallery-caption">
+              <span><strong>Primer baile en salón</strong><span>Bodas</span></span>
+              <span class="gallery-zoom-badge" aria-hidden="true">+</span>
+            </span>
+          </button>
+
+          <button type="button" class="gallery-item" data-category="quince" data-title="15 Años · Book al atardecer">
+            <img src="assets/servicio-quince.webp" alt="Quinceañera con vestido de gala en jardín al atardecer" width="800" height="600" loading="lazy">
+            <span class="gallery-caption">
+              <span><strong>Book de exteriores</strong><span>15 Años</span></span>
+              <span class="gallery-zoom-badge" aria-hidden="true">+</span>
+            </span>
+          </button>
+
+          <button type="button" class="gallery-item" data-category="estudio" data-title="Foto Estudio · Retrato profesional">
+            <img src="assets/servicio-estudio.webp" alt="Retrato en estudio con iluminación Rembrandt profesional" width="800" height="600" loading="lazy">
+            <span class="gallery-caption">
+              <span><strong>Retrato con luz controlada</strong><span>Foto Estudio</span></span>
+              <span class="gallery-zoom-badge" aria-hidden="true">+</span>
+            </span>
+          </button>
+
+          <button type="button" class="gallery-item" data-category="sociales" data-title="Cumpleaños y Sociales · Momentos espontáneos">
+            <img src="assets/servicio-cumpleanos.webp" alt="Celebración familiar y cumpleaños en salón" width="800" height="600" loading="lazy">
+            <span class="gallery-caption">
+              <span><strong>Festejos y familia</strong><span>Cumpleaños</span></span>
+              <span class="gallery-zoom-badge" aria-hidden="true">+</span>
+            </span>
+          </button>
+
+          <button type="button" class="gallery-item" data-category="empresarial" data-title="Empresariales · Cobertura corporativa">
+            <img src="assets/servicio-empresarial.webp" alt="Evento corporativo y brindis empresarial" width="800" height="600" loading="lazy">
+            <span class="gallery-caption">
+              <span><strong>Eventos corporativos</strong><span>Empresariales</span></span>
+              <span class="gallery-zoom-badge" aria-hidden="true">+</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- COTIZADOR CONTEXTUAL A WHATSAPP -->
+    <section id="cotizar" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Disponibilidad y presupuesto</span>
+          <h2 class="section-title">Reservá tu fecha en 3 pasos simples</h2>
+          <p class="section-lead">Completá los datos básicos de tu evento y te enviamos una propuesta clara directamente por WhatsApp.</p>
+        </div>
+
+        <div class="quote-layout">
+          <div class="process-steps">
+            <div class="process-step">
+              <span class="step-num" aria-hidden="true">1</span>
+              <div>
+                <h3>Nos contás qué celebrás</h3>
+                <p>Indicás el tipo de evento, la fecha estimada y la zona o salón para verificar agenda al instante.</p>
+              </div>
+            </div>
+            <div class="process-step">
+              <span class="step-num" aria-hidden="true">2</span>
+              <div>
+                <h3>Armamos tu cobertura a medida</h3>
+                <p>Definimos horas de cobertura, sesión previa en estudio o exteriores y formato de entrega (digital e impreso).</p>
+              </div>
+            </div>
+            <div class="process-step">
+              <span class="step-num" aria-hidden="true">3</span>
+              <div>
+                <h3>Bloqueás tu fecha sin vueltas</h3>
+                <p>Podés pasar por nuestro estudio en Av. Espora 2888, Burzaco, o coordinar todo de forma directa por WhatsApp.</p>
+              </div>
+            </div>
+          </div>
+
+          <form id="quote-form" class="quote-card">
+            <h3>Consultá disponibilidad ahora</h3>
+            <p>Al presionar el botón se abrirá WhatsApp con tu consulta ordenada lista para enviar a Fabián Argento.</p>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="q-tipo">Tipo de evento o sesión</label>
+                <select id="q-tipo" name="tipo" required>
+                  <option value="Boda (Civil / Ceremonia / Fiesta)">Boda (Civil / Ceremonia / Fiesta)</option>
+                  <option value="Fiesta de 15 Años (Book + Fiesta)">Fiesta de 15 Años (Book + Fiesta)</option>
+                  <option value="Sesión de Foto Estudio">Sesión de Foto Estudio</option>
+                  <option value="Cumpleaños / Bautismo / Evento Social">Cumpleaños / Bautismo / Evento Social</option>
+                  <option value="Evento Empresarial / Corporativo">Evento Empresarial / Corporativo</option>
+                </select>
+              </div>
+
+              <div class="form-grid form-grid-2">
+                <div class="field">
+                  <label for="q-fecha">Fecha estimada</label>
+                  <input type="text" id="q-fecha" name="fecha" placeholder="Ej. Sábado 18 de octubre">
+                </div>
+                <div class="field">
+                  <label for="q-zona">Localidad o salón</label>
+                  <input type="text" id="q-zona" name="zona" placeholder="Ej. Burzaco / Adrogué">
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="q-detalles">Comentarios opcionales</label>
+                <textarea id="q-detalles" name="detalles" rows="3" placeholder="Cantidad aproximada de invitados, horarios o si buscás fotolibro..."></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-whatsapp quote-submit">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 18.08c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a7.892 7.892 0 0 1-1.22-4.31c0-4.38 3.56-7.94 7.95-7.94 2.12 0 4.12.83 5.62 2.33a7.886 7.886 0 0 1 2.32 5.61c-.01 4.38-3.57 7.94-7.96 7.94zm4.35-5.95c-.24-.12-1.41-.7-1.63-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.19-.71-.64-1.19-1.42-1.33-1.66-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.47-.39-.41-.54-.42l-.46-.01c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.51.1.46-.07 1.41-.58 1.61-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28z"/></svg>
+              <span>Enviar consulta por WhatsApp</span>
+            </button>
+            <p class="quote-note">Respuesta directa al 11 5924-9114 · Sin compromiso.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES -->
+    <section id="preguntas" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Dudas frecuentes</span>
+          <h2 class="section-title">Información útil antes de reservar</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>¿Con cuánta anticipación conviene reservar fecha para bodas o 15 años?</summary>
+            <p>Para bodas y fiestas de 15 años recomendamos consultar con 3 a 6 meses de anticipación para asegurar tu fecha, aunque también cubrimos eventos próximos según disponibilidad de agenda.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Trabajan solo en Burzaco o cubren toda Zona Sur?</summary>
+            <p>Nuestro estudio está en Av. Tomás Espora 2888, Burzaco, y realizamos coberturas en salones, quintas e iglesias de Almirante Brown, Adrogué, Temperley, Lomas de Zamora, Lanús, Quilmes y CABA.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo se entregan las fotografías del evento?</summary>
+            <p>Entregamos todas las fotos seleccionadas y editadas en alta resolución mediante galería digital privada lista para descargar y compartir, con opciones adicionales de fotolibro impreso y ampliaciones.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Realizan sesiones de foto estudio con turno previo?</summary>
+            <p>Sí. Podés coordinar turno por WhatsApp para books de 15 años, retratos profesionales, sesiones familiares, infantiles o fotografía de estudio en nuestro local de Burzaco.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESTUDIO Y UBICACIÓN -->
+    <section id="ubicacion" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Estudio y contacto</span>
+          <h2 class="section-title">Visitanos en Burzaco o escribinos directo</h2>
+          <p class="section-lead">Atención personalizada de Fabián Argento para ver muestras de trabajos, fotolibros y planificar la cobertura de tu evento.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="info-card">
+            <div class="info-row">
+              <span class="info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <div>
+                <h3>Dirección del estudio</h3>
+                <p>Av. Tomás Espora 2888, Burzaco (Almirante Brown, Buenos Aires)</p>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <span class="info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <div>
+                <h3>WhatsApp y Teléfono</h3>
+                <p>15-5924-9114 (11 5924-9114) · Atención directa con Fabián Argento</p>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <span class="info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+              <div>
+                <h3>Atención y entrevistas</h3>
+                <p>Consultas por WhatsApp todos los días · Entrevistas en estudio y sesiones con turno previo</p>
+              </div>
+            </div>
+
+            <div class="contact-actions">
+              <a href="https://wa.me/5491159249114?text=%5BDEMO%20GERMYCODE%5D%20Hola%20Fabi%C3%A1n!%20Quiero%20coordinar%20una%20entrevista%20en%20el%20estudio%20de%20Burzaco."
+                 target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 18.08c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a7.892 7.892 0 0 1-1.22-4.31c0-4.38 3.56-7.94 7.95-7.94 2.12 0 4.12.83 5.62 2.33a7.886 7.886 0 0 1 2.32 5.61c-.01 4.38-3.57 7.94-7.96 7.94zm4.35-5.95c-.24-.12-1.41-.7-1.63-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.19-.71-.64-1.19-1.42-1.33-1.66-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.47-.39-.41-.54-.42l-.46-.01c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.51.1.46-.07 1.41-.58 1.61-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28z"/></svg>
+                <span>Escribir por WhatsApp</span>
+              </a>
+
+              <a href="tel:+5491159249114" class="btn btn-outline-dark btn-sm">
+                <span>Llamar al estudio</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <iframe
+              class="map-frame"
+              title="Mapa de ubicación del estudio de Fabián Argento en Av. Tomás Espora 2888"
+              src="https://www.google.com/maps?q=Av.+Tom%C3%A1s+Espora+2888,+Burzaco,+Buenos+Aires&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+            <div class="map-footer">
+              <span>Av. Tomás Espora 2888 · Burzaco</span>
+              <a href="https://maps.google.com/?q=Av.+Tom%C3%A1s+Espora+2888,+Burzaco,+Buenos+Aires"
+                 target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm">
+                Abrir en Google Maps
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER OBLIGATORIO CON ATRIBUCIÓN GERMYCODE -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="current-year"></span> Fabián Argento - Fotógrafo. Todos los derechos reservados.</p>
+      <p class="footer-attribution">
+        <span>Desarrollado por</span>
+        <a href="https://germycode.com.ar" target="_blank" rel="noopener noreferrer">GermyCode</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX CON ZOOM REAL (width) + DRAG-TO-PAN -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-toolbar">
+      <span id="lightbox-title" class="lightbox-title">Vista ampliada</span>
+      <div class="lightbox-controls">
+        <button type="button" id="lightbox-zoom" class="lightbox-btn">Zoom 100%</button>
+        <button type="button" id="lightbox-close" class="lightbox-btn" aria-label="Cerrar vista ampliada">Cerrar ✕</button>
+      </div>
+    </div>
+    <div id="lightbox-stage" class="lightbox-stage">
+      <img id="lightbox-img" class="lightbox-img" src="" alt="">
+    </div>
+  </div>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <a href="https://wa.me/5491159249114?text=%5BDEMO%20GERMYCODE%5D%20Hola%20Fabi%C3%A1n!%20Vi%20tu%20p%C3%A1gina%20web%20y%20quiero%20hacer%20una%20consulta."
+     target="_blank" rel="noopener noreferrer" class="btn-whatsapp-floating" aria-label="Consultar por WhatsApp con Fabián Argento">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 18.08c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a7.892 7.892 0 0 1-1.22-4.31c0-4.38 3.56-7.94 7.95-7.94 2.12 0 4.12.83 5.62 2.33a7.886 7.886 0 0 1 2.32 5.61c-.01 4.38-3.57 7.94-7.96 7.94zm4.35-5.95c-.24-.12-1.41-.7-1.63-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.19-.71-.64-1.19-1.42-1.33-1.66-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.47-.39-.41-.54-.42l-.46-.01c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.51.1.46-.07 1.41-.58 1.61-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28z"/></svg>
+  </a>
+
+  <!-- BARRA DE NAVEGACIÓN INFERIOR MÓVIL (sin duplicar WhatsApp ni textos ancla) -->
+  <nav class="bottom-app-nav" aria-label="Accesos rápidos móvil">
+    <a href="#inicio" class="nav-item active">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>Portada</span>
+    </a>
+    <a href="#especialidades" class="nav-item">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      <span>Coberturas</span>
+    </a>
+    <a href="#portfolio" class="nav-item">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <span>Galería</span>
+    </a>
+    <a href="#ubicacion" class="nav-item">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span>Estudio</span>
+    </a>
+  </nav>
+
+  <script src="./app.js?v=1.0.0" defer></script>
+</body>
+</html>

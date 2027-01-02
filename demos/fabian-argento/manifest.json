@@ -1,0 +1,24 @@
+{
+  "name": "Fabián Argento - Fotógrafo",
+  "short_name": "Fabián Argento",
+  "description": "Fotografía profesional de eventos en Burzaco y Zona Sur: Bodas, 15 Años, Foto Estudio, Cumpleaños y Empresariales.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c0f14",
+  "theme_color": "#0c0f14",
+  "lang": "es-AR",
+  "icons": [
+    {
+      "src": "assets/isotipo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
