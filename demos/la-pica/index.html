@@ -467,35 +467,44 @@
 
   <script>
     (function () {
-      // Cargar fotos personalizadas de la pizarra (si fueron actualizadas desde pizarra.html)
-      try {
-        var pz = JSON.parse(localStorage.getItem('lapica_pizarra_v1') || 'null');
-        if (pz && pz.slot1) {
-          var c1 = document.getElementById('pzCard1');
-          document.getElementById('pzImg1').src = pz.slot1.src;
-          document.getElementById('pzTitle1').textContent = pz.slot1.title;
-          document.getElementById('pzDesc1').textContent = pz.slot1.desc || '';
-          c1.setAttribute('data-lb-src', pz.slot1.src);
-          c1.setAttribute('data-lb-cap', pz.slot1.title + (pz.slot1.desc ? ' — ' + pz.slot1.desc : ''));
-        }
-        if (pz && pz.slot2) {
-          var c2 = document.getElementById('pzCard2');
-          if (pz.slot2.enabled === false) {
-            c2.style.display = 'none';
-            document.getElementById('pizarraGrid').style.gridTemplateColumns = 'minmax(0, 520px)';
-            document.getElementById('pizarraGrid').style.justifyContent = 'center';
-          } else {
-            document.getElementById('pzImg2').src = pz.slot2.src;
-            document.getElementById('pzTitle2').textContent = pz.slot2.title;
-            document.getElementById('pzDesc2').textContent = pz.slot2.desc || '';
-            c2.setAttribute('data-lb-src', pz.slot2.src);
-            c2.setAttribute('data-lb-cap', pz.slot2.title + (pz.slot2.desc ? ' — ' + pz.slot2.desc : ''));
+      function applySavedPizarra() {
+        try {
+          var pz = JSON.parse(localStorage.getItem('lapica_pizarra_v1') || 'null');
+          if (!pz) return;
+          if (pz.slot1) {
+            var c1 = document.getElementById('pzCard1');
+            document.getElementById('pzImg1').src = pz.slot1.src;
+            document.getElementById('pzTitle1').textContent = pz.slot1.title;
+            document.getElementById('pzDesc1').textContent = pz.slot1.desc || '';
+            c1.setAttribute('data-lb-src', pz.slot1.src);
+            c1.setAttribute('data-lb-cap', pz.slot1.title + (pz.slot1.desc ? ' — ' + pz.slot1.desc : ''));
           }
-        }
-        if (pz && pz.updatedAt) {
-          document.getElementById('pzUpdatedNote').innerHTML = '✓ Pizarra actualizada (' + pz.updatedAt + ') · <a href="./pizarra.html" style="color:#fde68a; text-decoration:underline; font-weight:700;">Cambiar fotos →</a>';
-        }
-      } catch (e) {}
+          if (pz.slot2) {
+            var c2 = document.getElementById('pzCard2');
+            var grid = document.getElementById('pizarraGrid');
+            if (pz.slot2.enabled === false) {
+              c2.style.display = 'none';
+              grid.style.gridTemplateColumns = 'minmax(0, 520px)';
+              grid.style.justifyContent = 'center';
+            } else {
+              c2.style.display = '';
+              grid.style.gridTemplateColumns = '';
+              grid.style.justifyContent = '';
+              document.getElementById('pzImg2').src = pz.slot2.src;
+              document.getElementById('pzTitle2').textContent = pz.slot2.title;
+              document.getElementById('pzDesc2').textContent = pz.slot2.desc || '';
+              c2.setAttribute('data-lb-src', pz.slot2.src);
+              c2.setAttribute('data-lb-cap', pz.slot2.title + (pz.slot2.desc ? ' — ' + pz.slot2.desc : ''));
+            }
+          }
+          if (pz.updatedAt) {
+            document.getElementById('pzUpdatedNote').innerHTML = '✓ Pizarra actualizada (' + pz.updatedAt + ') · <a href="./pizarra.html" style="color:#fde68a; text-decoration:underline; font-weight:700;">Cambiar fotos →</a>';
+          }
+        } catch (e) {}
+      }
+
+      applySavedPizarra();
+      window.addEventListener('pageshow', applySavedPizarra);
 
       var lb = document.getElementById('pizarraLightbox');
       var lbImg = document.getElementById('lbImg');
