@@ -126,6 +126,14 @@
       border-radius: 8px;
     }
 
+    .hidden-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
     .btn-row {
       display: flex;
       gap: 8px;
@@ -214,13 +222,16 @@
   </style>
 </head>
 <body>
+  <input class="hidden-input" type="file" id="file1" accept="image/*">
+  <input class="hidden-input" type="file" id="file2" accept="image/*">
+
   <header class="topbar">
     <div class="topbar-inner">
       <div>
         <div class="title">📷 Actualizar Pizarra · La Pi-Ca</div>
         <div class="sub">Reemplazá 1 o 2 fotos directo desde el celular</div>
       </div>
-      <a href="./index.html#pizarra" class="btn btn-secondary btn-sm">Ver página →</a>
+      <a href="./#pizarra" class="btn btn-secondary btn-sm">Ver página →</a>
     </div>
   </header>
 
@@ -240,9 +251,8 @@
         <span class="size-badge" id="size1">Foto original</span>
       </div>
       <div class="btn-row">
-        <label class="btn btn-camera">
+        <label class="btn btn-camera" for="file1">
           <span>📷 Sacar foto / Galería</span>
-          <input type="file" id="file1" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;">
         </label>
         <button type="button" class="btn btn-secondary" id="reset1">Restaurar</button>
       </div>
@@ -270,9 +280,8 @@
         <span class="size-badge" id="size2">Foto original</span>
       </div>
       <div class="btn-row">
-        <label class="btn btn-camera">
+        <label class="btn btn-camera" for="file2">
           <span>📷 Sacar foto / Galería</span>
-          <input type="file" id="file2" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;">
         </label>
         <button type="button" class="btn btn-secondary" id="reset2">Restaurar</button>
       </div>
@@ -298,17 +307,14 @@
   <script>
     (function () {
       var KEY = 'lapica_pizarra_v1';
+      var DB_NAME = 'lapica_pizarra_db';
+      var MAX_SIDE = 960;
       var DEFAULTS = {
         slot1: { src: './assets/pizarra-1.webp', title: 'Foto 1 · Pizarra de Precios', desc: 'Papas, cebollas, ajo y ofertas de la semana' },
         slot2: { enabled: true, src: './assets/pizarra-2.webp', title: 'Foto 2 · Destacados del Frente', desc: 'Plantines, aromáticas, alimento y packs de papel' }
       };
 
       var state = JSON.parse(JSON.stringify(DEFAULTS));
-      try {
-        var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
-        if (saved && saved.slot1 && saved.slot2) state = saved;
-      } catch (e) {}
-
       var img1 = document.getElementById('img1');
       var img2 = document.getElementById('img2');
       var size1 = document.getElementById('size1');
@@ -320,29 +326,50 @@
       var enabled2 = document.getElementById('enabled2');
       var box2 = document.getElementById('box2');
       var toast = document.getElementById('toast');
+      var btnSave = document.getElementById('btnSave');
+      var isProcessing = false;
+
+      function openDb() {
+        return new Promise(function (resolve, reject) {
+          if (!window.indexedDB) return reject(new Error('no-idb'));
+          var req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = function () {
+            if (!req.result.objectStoreNames.contains('store')) {
+              req.result.createObjectStore('store');
+            }
+          };
+          req.onsuccess = function () { resolve(req.result); };
+          req.onerror = function () { reject(req.error); };
+        });
+      }
+
+      async function idbGet(k) {
+        try {
+          var db = await openDb();
+          return await new Promise(function (resolve, reject) {
+            var tx = db.transaction('store', 'readonly');
+            var r = tx.objectStore('store').get(k);
+            r.onsuccess = function () { resolve(r.result || null); };
+            r.onerror = function () { reject(r.error); };
+          });
+        } catch (e) { return null; }
+      }
+
+      async function idbSet(k, val) {
+        var db = await openDb();
+        return await new Promise(function (resolve, reject) {
+          var tx = db.transaction('store', 'readwrite');
+          tx.objectStore('store').put(val, k);
+          tx.oncomplete = function () { resolve(true); };
+          tx.onerror = function () { reject(tx.error); };
+        });
+      }
 
       function showToast(msg) {
         toast.textContent = msg;
         toast.classList.add('show');
         setTimeout(function () { toast.classList.remove('show'); }, 2200);
       }
-
-      function syncUI() {
-        img1.src = state.slot1.src;
-        title1.value = state.slot1.title;
-        desc1.value = state.slot1.desc;
-        size1.textContent = state.slot1.src.startsWith('data:') ? ('WebP · ' + Math.round((state.slot1.src.length * 0.75) / 1024) + ' KB') : 'Foto original';
-
-        enabled2.checked = state.slot2.enabled !== false;
-        box2.style.opacity = enabled2.checked ? '1' : '0.35';
-        img2.src = state.slot2.src;
-        title2.value = state.slot2.title;
-        desc2.value = state.slot2.desc;
-        size2.textContent = state.slot2.src.startsWith('data:') ? ('WebP · ' + Math.round((state.slot2.src.length * 0.75) / 1024) + ' KB') : 'Foto original';
-      }
-
-      var isProcessing = false;
-      var btnSave = document.getElementById('btnSave');
 
       function setBusy(busy, label) {
         isProcessing = busy;
@@ -351,80 +378,91 @@
         btnSave.textContent = busy ? (label || '⏳ Procesando foto...') : '💾 Guardar cambios y ver en la página';
       }
 
-      function compressImage(file, cb) {
-        setBusy(true, '⏳ Comprimiendo foto...');
-        function renderToDataUrl(imgSource, origW, origH, cleanup) {
+      function syncUI() {
+        img1.src = state.slot1.src;
+        title1.value = state.slot1.title;
+        desc1.value = state.slot1.desc;
+        size1.textContent = state.slot1.src.startsWith('data:') ? ('Foto nueva · ' + Math.round((state.slot1.src.length * 0.75) / 1024) + ' KB') : 'Foto original';
+
+        enabled2.checked = state.slot2.enabled !== false;
+        box2.style.opacity = enabled2.checked ? '1' : '0.35';
+        img2.src = state.slot2.src;
+        title2.value = state.slot2.title;
+        desc2.value = state.slot2.desc;
+        size2.textContent = state.slot2.src.startsWith('data:') ? ('Foto nueva · ' + Math.round((state.slot2.src.length * 0.75) / 1024) + ' KB') : 'Foto original';
+      }
+
+      // Exact FotoApp mobile-safe decoder (handles EXIF orientation & portrait photos)
+      async function fileToResizedDataUrl(file) {
+        var source = null, width = 0, height = 0, cleanup = function () {};
+        if (typeof createImageBitmap === 'function') {
           try {
-            var maxW = 840;
-            var w = origW, h = origH;
-            if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
-            var canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            var ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, w, h);
-            ctx.drawImage(imgSource, 0, 0, w, h);
-            if (cleanup) cleanup();
-            var out = canvas.toDataURL('image/jpeg', 0.78);
-            setBusy(false);
-            cb(out);
-          } catch (err) {
-            if (cleanup) cleanup();
-            setBusy(false);
-            alert('No se pudo procesar esta imagen en el dispositivo. Probá con otra foto.');
+            var bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+            source = bmp; width = bmp.width; height = bmp.height;
+            cleanup = function () { bmp.close(); };
+          } catch (e1) {
+            try {
+              var bmp2 = await createImageBitmap(file);
+              source = bmp2; width = bmp2.width; height = bmp2.height;
+              cleanup = function () { bmp2.close(); };
+            } catch (e2) {}
           }
         }
-
-        if (window.createImageBitmap) {
-          createImageBitmap(file).then(function (bmp) {
-            renderToDataUrl(bmp, bmp.width, bmp.height, function () { if (bmp.close) bmp.close(); });
-          }).catch(function () {
-            loadWithObjectUrl(file, renderToDataUrl);
-          });
-        } else {
-          loadWithObjectUrl(file, renderToDataUrl);
+        if (!source) {
+          var url = URL.createObjectURL(file);
+          try {
+            var img = await new Promise(function (resolve, reject) {
+              var i = new Image();
+              i.onload = function () { resolve(i); };
+              i.onerror = function () { reject(new Error('No se pudo leer la imagen.')); };
+              i.src = url;
+            });
+            source = img;
+            width = img.naturalWidth || img.width;
+            height = img.naturalHeight || img.height;
+            cleanup = function () { URL.revokeObjectURL(url); };
+          } catch (err) {
+            URL.revokeObjectURL(url);
+            throw err;
+          }
+        }
+        try {
+          var scale = Math.min(1, MAX_SIDE / Math.max(width, height));
+          var targetW = Math.max(1, Math.round(width * scale));
+          var targetH = Math.max(1, Math.round(height * scale));
+          var canvas = document.createElement('canvas');
+          canvas.width = targetW;
+          canvas.height = targetH;
+          var ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, targetW, targetH);
+          ctx.drawImage(source, 0, 0, targetW, targetH);
+          return canvas.toDataURL('image/jpeg', 0.8);
+        } finally {
+          cleanup();
         }
       }
 
-      function loadWithObjectUrl(file, renderFn) {
-        var objUrl = URL.createObjectURL(file);
-        var img = new Image();
-        img.onload = function () {
-          renderFn(img, img.naturalWidth || img.width, img.naturalHeight || img.height, function () {
-            URL.revokeObjectURL(objUrl);
-          });
-        };
-        img.onerror = function () {
-          URL.revokeObjectURL(objUrl);
+      async function handleSlotFile(slotKey, event) {
+        var file = event.target.files && event.target.files[0];
+        event.target.value = '';
+        if (!file) return;
+        setBusy(true, '⏳ Procesando foto...');
+        try {
+          var dataUrl = await fileToResizedDataUrl(file);
+          state[slotKey].src = dataUrl;
+          if (slotKey === 'slot2') state.slot2.enabled = true;
+          syncUI();
+          showToast('✓ Foto lista · Tocá Guardar');
+        } catch (err) {
+          alert('No se pudo leer la foto seleccionada. Probá con otra imagen JPG/PNG.');
+        } finally {
           setBusy(false);
-          alert('No se pudo leer la foto seleccionada. Probá elegir una foto JPG/PNG.');
-        };
-        img.src = objUrl;
+        }
       }
 
-      document.getElementById('file1').addEventListener('change', function (e) {
-        var f = e.target.files && e.target.files[0];
-        if (!f) return;
-        compressImage(f, function (dataUrl) {
-          state.slot1.src = dataUrl;
-          syncUI();
-          showToast('✓ Foto 1 cargada · Tocá Guardar');
-        });
-        e.target.value = '';
-      });
-
-      document.getElementById('file2').addEventListener('change', function (e) {
-        var f = e.target.files && e.target.files[0];
-        if (!f) return;
-        compressImage(f, function (dataUrl) {
-          state.slot2.src = dataUrl;
-          state.slot2.enabled = true;
-          syncUI();
-          showToast('✓ Foto 2 cargada · Tocá Guardar');
-        });
-        e.target.value = '';
-      });
+      document.getElementById('file1').addEventListener('change', function (e) { handleSlotFile('slot1', e); });
+      document.getElementById('file2').addEventListener('change', function (e) { handleSlotFile('slot2', e); });
 
       document.getElementById('reset1').addEventListener('click', function () {
         state.slot1 = JSON.parse(JSON.stringify(DEFAULTS.slot1));
@@ -443,30 +481,50 @@
         syncUI();
       });
 
-      btnSave.addEventListener('click', function () {
+      btnSave.addEventListener('click', async function () {
         if (isProcessing) return;
+        setBusy(true, '💾 Guardando...');
         state.slot1.title = title1.value.trim() || DEFAULTS.slot1.title;
         state.slot1.desc = desc1.value.trim();
         state.slot2.title = title2.value.trim() || DEFAULTS.slot2.title;
         state.slot2.desc = desc2.value.trim();
         state.slot2.enabled = enabled2.checked;
         state.updatedAt = new Date().toLocaleString('es-AR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+
+        var savedOk = false;
         try {
-          var payload = JSON.stringify(state);
-          localStorage.setItem(KEY, payload);
-          // Verificar escritura real antes de volver
-          var check = localStorage.getItem(KEY);
-          if (!check) throw new Error('storage-empty');
+          await idbSet(KEY, state);
+          savedOk = true;
+        } catch (e) {}
+        try {
+          localStorage.setItem(KEY, JSON.stringify(state));
+          savedOk = true;
+        } catch (e) {}
+
+        if (savedOk) {
           showToast('✓ Pizarra guardada');
           setTimeout(function () {
-            window.location.replace('./index.html?v=' + Date.now() + '#pizarra');
-          }, 350);
-        } catch (err) {
-          alert('No se pudo guardar en el almacenamiento del navegador (' + (err && err.message ? err.message : 'cuota llena') + '). Probá con una sola foto o más liviana.');
+            window.location.replace('./?v=' + Date.now() + '#pizarra');
+          }, 300);
+        } else {
+          setBusy(false);
+          alert('No se pudo guardar en este navegador.');
         }
       });
 
-      syncUI();
+      // Carga inicial desde IndexedDB o localStorage
+      (async function init() {
+        var fromIdb = await idbGet(KEY);
+        if (fromIdb && fromIdb.slot1 && fromIdb.slot2) {
+          state = fromIdb;
+        } else {
+          try {
+            var fromLs = JSON.parse(localStorage.getItem(KEY) || 'null');
+            if (fromLs && fromLs.slot1 && fromLs.slot2) state = fromLs;
+          } catch (e) {}
+        }
+        syncUI();
+      })();
     })();
   </script>
 </body>
